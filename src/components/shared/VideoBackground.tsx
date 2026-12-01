@@ -13,6 +13,7 @@ interface VideoBackgroundProps {
   priority?: boolean;
   className?: string;
   objectPosition?: string;
+  objectFit?: "cover" | "contain";
 }
 
 /**
@@ -29,6 +30,7 @@ export function VideoBackground({
   priority = false,
   className = "",
   objectPosition = "object-center",
+  objectFit = "cover",
 }: VideoBackgroundProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const isDesktop = useMediaQuery("(min-width: 768px)");
@@ -58,6 +60,8 @@ export function VideoBackground({
     return () => observer.disconnect();
   }, [allowVideo, shouldLoadVideo]);
 
+  const fitClass = objectFit === "contain" ? "object-contain" : "object-cover";
+
   return (
     <div
       ref={containerRef}
@@ -70,7 +74,7 @@ export function VideoBackground({
         priority={priority}
         loading={priority ? "eager" : "lazy"}
         sizes="100vw"
-        className={`object-cover ${objectPosition}`}
+        className={`${fitClass} ${objectPosition}`}
       />
 
       {allowVideo && shouldLoadVideo ? (
@@ -83,7 +87,7 @@ export function VideoBackground({
           poster={poster}
           aria-hidden="true"
           onCanPlay={() => setVideoReady(true)}
-          className={`absolute inset-0 h-full w-full object-cover ${objectPosition} transition-opacity duration-1000 ${
+          className={`absolute inset-0 h-full w-full ${fitClass} ${objectPosition} transition-opacity duration-1000 ${
             videoReady ? "opacity-100" : "opacity-0"
           }`}
         >

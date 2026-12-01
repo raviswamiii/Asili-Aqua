@@ -144,7 +144,8 @@ export function HeroSection() {
           mobileFallbackImage={hero.video.mobileFallbackImage}
           alt={hero.imageAlt}
           priority
-          objectPosition="object-[68%_center] sm:object-[72%_center] lg:object-right"
+          objectFit="contain"
+          objectPosition="object-top sm:object-right"
         />
         {/* Left & bottom atmospheric vignettes preserving typography legibility */}
         <div

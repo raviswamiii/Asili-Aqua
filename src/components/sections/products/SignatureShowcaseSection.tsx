@@ -37,9 +37,9 @@ export function SignatureShowcaseSection() {
       if (bottleCardRef.current) {
         gsap.fromTo(
           bottleCardRef.current,
-          { y: 24 },
+          { y: 16 },
           {
-            y: -18,
+            y: -12,
             ease: "none",
             scrollTrigger: {
               trigger: section,
@@ -54,15 +54,15 @@ export function SignatureShowcaseSection() {
       if (macroFrameRef.current) {
         gsap.fromTo(
           macroFrameRef.current,
-          { clipPath: "inset(6% 0% 6% 0%)", opacity: 0.65 },
+          { scale: 1.03 },
           {
-            clipPath: "inset(0% 0% 0% 0%)",
-            opacity: 1,
-            duration: 1.1,
-            ease: "power3.out",
+            scale: 1,
+            duration: 1,
+            ease: "power2.out",
+            clearProps: "transform",
             scrollTrigger: {
               trigger: macroFrameRef.current,
-              start: "top 82%",
+              start: "top 90%",
               once: true,
             },
           }
@@ -106,7 +106,7 @@ export function SignatureShowcaseSection() {
                   alt={featured.primaryImageAlt}
                   fill
                   sizes="(max-width: 1024px) 50vw, 24vw"
-                  className="object-cover"
+                  className="object-contain object-center"
                 />
               </div>
               <div className="space-y-3">

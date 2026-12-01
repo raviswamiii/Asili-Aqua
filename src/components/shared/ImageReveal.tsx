@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { registerGsap } from "@/animations/gsapConfig";
 import { animateImageCurtain } from "@/animations/scrollAnimations";
 import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
@@ -13,6 +13,7 @@ interface ImageRevealProps {
   priority?: boolean;
   aspectClass?: string;
   objectPosition?: string;
+  objectFit?: "cover" | "contain";
   className?: string;
   imageClassName?: string;
   caption?: string;
@@ -25,13 +26,13 @@ export function ImageReveal({
   priority = false,
   aspectClass = "aspect-[4/3]",
   objectPosition = "object-center",
+  objectFit = "cover",
   className = "",
   imageClassName = "",
   caption,
 }: ImageRevealProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const imageWrapRef = useRef<HTMLDivElement | null>(null);
-  const [loaded, setLoaded] = useState(false);
 
   useIsomorphicLayoutEffect(() => {
     const container = containerRef.current;
@@ -45,11 +46,13 @@ export function ImageReveal({
     return () => ctx.revert();
   }, [priority]);
 
+  const fitClass = objectFit === "contain" ? "object-contain" : "object-cover";
+
   return (
     <figure className={`relative ${className}`}>
       <div
         ref={containerRef}
-        className={`relative overflow-hidden bg-[#1B1814] border border-[#B18A52]/15 ${aspectClass}`}
+        className={`relative overflow-hidden bg-[#11100E] border border-[#B18A52]/20 ${aspectClass}`}
       >
         <div
           ref={imageWrapRef}
@@ -62,18 +65,9 @@ export function ImageReveal({
             sizes={sizes}
             priority={priority}
             loading={priority ? "eager" : "lazy"}
-            onLoad={() => setLoaded(true)}
-            className={`object-cover ${objectPosition} transition-opacity duration-700 ${
-              loaded ? "opacity-100" : "opacity-0"
-            } ${imageClassName}`}
+            className={`${fitClass} ${objectPosition} ${imageClassName}`}
           />
         </div>
-        {!loaded ? (
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-br from-[#1B1814] via-[#252019] to-[#11100E]"
-          />
-        ) : null}
       </div>
 
       {caption ? (

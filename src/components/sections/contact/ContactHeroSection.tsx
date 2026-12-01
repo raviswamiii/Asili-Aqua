@@ -8,7 +8,7 @@ export function ContactHeroSection() {
   const { hero } = companyData.contactPage;
 
   return (
-    <section className="relative min-h-[62svh] flex items-end overflow-hidden bg-[#11100E] pt-32 pb-16 sm:pb-24">
+    <section className="relative min-h-[92svh] sm:min-h-[100svh] flex items-end overflow-hidden bg-[#11100E] pt-32 pb-16 sm:pb-24">
       <div className="absolute inset-0">
         <Image
           src={hero.image}
@@ -16,11 +16,15 @@ export function ContactHeroSection() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center opacity-55"
+          className="object-cover object-center"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#11100E] via-[#11100E]/68 to-[#11100E]/50"
+          className="absolute inset-0 bg-gradient-to-t from-[#11100E] via-[#11100E]/45 to-[#11100E]/30"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#11100E]/80 via-[#11100E]/30 to-transparent"
         />
       </div>
 

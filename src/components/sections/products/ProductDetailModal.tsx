@@ -108,7 +108,7 @@ export function ProductDetailModal({
                       alt={activePhoto.alt}
                       fill
                       sizes="(max-width: 1024px) 100vw, 40vw"
-                      className="object-cover"
+                      className="object-contain object-center"
                     />
                   ) : null}
                 </div>
@@ -133,7 +133,7 @@ export function ProductDetailModal({
                             setSelection({ productId: product.id, index: idx })
                           }
                           aria-label={item.alt}
-                          className={`relative aspect-[4/3] overflow-hidden border transition-all cursor-pointer ${
+                          className={`relative aspect-[3/4] overflow-hidden border bg-[#11100E] transition-all cursor-pointer ${
                             idx === activeImageIndex
                               ? "border-[#B18A52] opacity-100"
                               : "border-[#B18A52]/20 opacity-55 hover:opacity-85"
@@ -144,7 +144,7 @@ export function ProductDetailModal({
                             alt={item.alt}
                             fill
                             sizes="120px"
-                            className="object-cover"
+                            className="object-contain object-center"
                           />
                         </button>
                       ))}

@@ -204,7 +204,7 @@ export function CraftsmanshipJourneySection() {
                 key={stage.number}
                 className="border border-[#B18A52]/20 bg-[#1B1814]/75 overflow-hidden"
               >
-                <div className="relative aspect-[16/10] w-full bg-[#11100E]">
+                <div className="relative aspect-[16/9] w-full bg-[#11100E]">
                   <Image
                     src={stage.image}
                     alt={stage.imageAlt}

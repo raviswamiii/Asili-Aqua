@@ -2,7 +2,6 @@
 
 import { Suspense, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { motion } from "motion/react";
 import { companyData } from "@/data/companyData";
 import { productsData } from "@/data/productsData";
 import type { WhiskyProduct } from "@/types/product";
@@ -131,26 +130,16 @@ export function ProductsCatalogSections() {
           />
 
           {filteredProducts.length > 0 ? (
-            <motion.div
-              layout
-              className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-12"
-            >
+            <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-4 lg:gap-8">
               {filteredProducts.map((product) => (
-                <motion.div
+                <ProductCard
                   key={product.id}
-                  layout
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.35 }}
-                >
-                  <ProductCard
-                    product={product}
-                    exploreLabel={collection.exploreLabel}
-                    onExplore={(item) => setSelectedProduct(item)}
-                  />
-                </motion.div>
+                  product={product}
+                  exploreLabel={collection.exploreLabel}
+                  onExplore={(item) => setSelectedProduct(item)}
+                />
               ))}
-            </motion.div>
+            </div>
           ) : (
             <div className="mt-12 border border-[#B18A52]/20 bg-[#1B1814] p-10 text-center">
               <p className="text-sm text-[#A69B89]">

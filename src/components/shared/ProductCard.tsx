@@ -39,12 +39,12 @@ export function ProductCard({
           src={product.primaryImage}
           alt={product.primaryImageAlt}
           fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+          className="object-contain object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11100E]/80 via-transparent to-transparent opacity-70"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11100E]/55 via-transparent to-transparent opacity-60"
         />
         <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
           <span className="text-[10px] tracking-[0.22em] uppercase text-[#D8C29B] bg-[#11100E]/85 border border-[#B18A52]/25 px-3 py-1">

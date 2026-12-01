@@ -106,7 +106,7 @@ export function CraftsmanshipStorySection() {
 
             {/* Right Framed Documentary Plate */}
             <div className="col-span-7">
-              <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#B18A52]/25 bg-[#1B1814]">
+              <div className="relative aspect-[16/9] w-full overflow-hidden border border-[#B18A52]/25 bg-[#1B1814]">
                 {stages.map((stage, idx) => (
                   <div
                     key={stage.number}
@@ -150,7 +150,7 @@ export function CraftsmanshipStorySection() {
                 key={stage.number}
                 className="border border-[#B18A52]/20 bg-[#1B1814]"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden">
+                <div className="relative aspect-[16/9] w-full overflow-hidden">
                   <Image
                     src={stage.image}
                     alt={stage.imageAlt}

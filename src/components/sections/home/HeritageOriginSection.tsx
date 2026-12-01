@@ -30,7 +30,7 @@ export function HeritageOriginSection() {
 
         {/* Wide Cinematic Atmospheric Landscape */}
         <SectionTransition className="mt-12 sm:mt-16">
-          <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[21/9] w-full overflow-hidden border border-[#B18A52]/25 bg-[#11100E]">
+          <div className="relative aspect-[16/9] max-h-[78vh] w-full overflow-hidden border border-[#B18A52]/25 bg-[#11100E]">
             <VideoBackground
               src={heritageOrigin.video.src}
               poster={heritageOrigin.video.poster}

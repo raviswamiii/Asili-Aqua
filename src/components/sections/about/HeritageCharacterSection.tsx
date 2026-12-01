@@ -51,7 +51,7 @@ export function HeritageCharacterSection() {
             <ImageReveal
               src={heritageCharacter.image}
               alt={heritageCharacter.imageAlt}
-              aspectClass="aspect-[16/10]"
+              aspectClass="aspect-[16/9]"
               sizes="(max-width: 1024px) 100vw, 50vw"
             />
           </div>
