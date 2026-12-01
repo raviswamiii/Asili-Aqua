@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useLayoutEffect, useRef } from "react";
+import { useRef } from "react";
 import { companyData } from "@/data/companyData";
 import { productsData } from "@/data/productsData";
 import { registerGsap } from "@/animations/gsapConfig";
+import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
 import { Container } from "@/components/shared/Container";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { VideoBackground } from "@/components/shared/VideoBackground";
@@ -20,7 +21,7 @@ export function SignatureShowcaseSection() {
   const bottleCardRef = useRef<HTMLDivElement | null>(null);
   const macroFrameRef = useRef<HTMLDivElement | null>(null);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
 

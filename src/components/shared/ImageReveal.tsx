@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { registerGsap } from "@/animations/gsapConfig";
 import { animateImageCurtain } from "@/animations/scrollAnimations";
+import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
 
 interface ImageRevealProps {
   src: string;
@@ -32,7 +33,7 @@ export function ImageReveal({
   const imageWrapRef = useRef<HTMLDivElement | null>(null);
   const [loaded, setLoaded] = useState(false);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const container = containerRef.current;
     if (!container || priority) return;
 

@@ -68,22 +68,22 @@ export function AgeVerification() {
     setSessionOverride("declined");
   };
 
-  if (!config.enabled || gateState === "checking" || gateState === "verified") {
-    return null;
-  }
+  const isVisible =
+    config.enabled && gateState !== "checking" && gateState !== "verified";
 
   return (
     <AnimatePresence>
-      <motion.div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="age-gate-heading"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.35 }}
-        className="fixed inset-0 z-50 flex items-center justify-center bg-[#11100E]/96 backdrop-blur-md px-5 py-8"
-      >
+      {isVisible ? (
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="age-gate-heading"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.35 }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#11100E]/96 backdrop-blur-md px-5 py-8"
+        >
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -155,6 +155,7 @@ export function AgeVerification() {
           )}
         </motion.div>
       </motion.div>
+      ) : null}
     </AnimatePresence>
   );
 }

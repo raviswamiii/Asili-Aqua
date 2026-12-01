@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { Suspense, useMemo, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { motion } from "motion/react";
 import { companyData } from "@/data/companyData";
 import { productsData } from "@/data/productsData";
@@ -10,7 +11,33 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 import { ProductCard } from "@/components/shared/ProductCard";
 import { ProductDetailModal } from "@/components/sections/products/ProductDetailModal";
 
-const noopSubscribe = () => () => {};
+function ExpressionQueryModal({
+  sortedProducts,
+  hasManualSelection,
+}: {
+  sortedProducts: WhiskyProduct[];
+  hasManualSelection: boolean;
+}) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const querySlug = searchParams.get("expression") ?? "";
+
+  const matchedProduct = useMemo(() => {
+    if (hasManualSelection || !querySlug) return null;
+    return sortedProducts.find((item) => item.slug === querySlug) ?? null;
+  }, [hasManualSelection, querySlug, sortedProducts]);
+
+  return (
+    <ProductDetailModal
+      product={matchedProduct}
+      onClose={() => {
+        if (querySlug) {
+          router.replace("/products", { scroll: false });
+        }
+      }}
+    />
+  );
+}
 
 export function ProductsCatalogSections() {
   const { categories: categoryConfig, collection } = companyData.productsPage;
@@ -31,23 +58,9 @@ export function ProductsCatalogSections() {
   const [selectedCategory, setSelectedCategory] = useState<string>(
     categoryConfig.allLabel
   );
-  const [selectedProductOverride, setSelectedProductOverride] = useState<
-    WhiskyProduct | null | undefined
-  >(undefined);
-
-  const urlExpressionSlug = useSyncExternalStore(
-    noopSubscribe,
-    () => new URLSearchParams(window.location.search).get("expression") ?? "",
-    () => ""
+  const [selectedProduct, setSelectedProduct] = useState<WhiskyProduct | null>(
+    null
   );
-
-  const selectedProduct = useMemo(() => {
-    if (selectedProductOverride !== undefined) {
-      return selectedProductOverride;
-    }
-    if (!urlExpressionSlug) return null;
-    return sortedProducts.find((item) => item.slug === urlExpressionSlug) ?? null;
-  }, [selectedProductOverride, urlExpressionSlug, sortedProducts]);
 
   const filteredProducts = useMemo(() => {
     if (selectedCategory === categoryConfig.allLabel) {
@@ -133,7 +146,7 @@ export function ProductsCatalogSections() {
                   <ProductCard
                     product={product}
                     exploreLabel={collection.exploreLabel}
-                    onExplore={(item) => setSelectedProductOverride(item)}
+                    onExplore={(item) => setSelectedProduct(item)}
                   />
                 </motion.div>
               ))}
@@ -150,8 +163,15 @@ export function ProductsCatalogSections() {
 
       <ProductDetailModal
         product={selectedProduct}
-        onClose={() => setSelectedProductOverride(null)}
+        onClose={() => setSelectedProduct(null)}
       />
+
+      <Suspense fallback={null}>
+        <ExpressionQueryModal
+          sortedProducts={sortedProducts}
+          hasManualSelection={Boolean(selectedProduct)}
+        />
+      </Suspense>
     </>
   );
 }

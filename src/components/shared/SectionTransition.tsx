@@ -1,9 +1,10 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useLayoutEffect, useRef } from "react";
+import { useRef } from "react";
 import { registerGsap } from "@/animations/gsapConfig";
 import { animateEditorialReveal } from "@/animations/scrollAnimations";
+import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
 
 interface SectionTransitionProps {
   children: ReactNode;
@@ -20,7 +21,7 @@ export function SectionTransition({
 }: SectionTransitionProps) {
   const ref = useRef<HTMLDivElement | null>(null);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
 

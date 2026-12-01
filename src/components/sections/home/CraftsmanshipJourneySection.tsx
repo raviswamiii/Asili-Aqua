@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { companyData } from "@/data/companyData";
 import { registerGsap } from "@/animations/gsapConfig";
+import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
 import { Container } from "@/components/shared/Container";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 
@@ -14,7 +15,7 @@ export function CraftsmanshipJourneySection() {
   const pinWrapperRef = useRef<HTMLDivElement | null>(null);
   const [activeStage, setActiveStage] = useState(0);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const wrapper = pinWrapperRef.current;
     if (!wrapper) return;
 

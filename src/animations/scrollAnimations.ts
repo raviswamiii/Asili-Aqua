@@ -22,7 +22,7 @@ export function animateEditorialReveal(
   if (prefersReduced) return;
 
   const gsap = registerGsap();
-  const { y = 26, duration = 0.95, delay = 0, start = "top 85%" } = options;
+  const { y = 26, duration = 0.95, delay = 0, start = "top 90%" } = options;
 
   return gsap.fromTo(
     element,

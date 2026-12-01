@@ -27,7 +27,6 @@
 html {
   background-color: var(--bg-main);
   color: var(--text-main);
-  scroll-behavior: smooth;
   overflow-x: clip;
 }
 

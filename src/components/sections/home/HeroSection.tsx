@@ -1,9 +1,10 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useRef } from "react";
 import { ArrowDown } from "lucide-react";
 import { companyData } from "@/data/companyData";
 import { registerGsap } from "@/animations/gsapConfig";
+import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
 import { VideoBackground } from "@/components/shared/VideoBackground";
 import { Button } from "@/components/shared/Button";
 import { Container } from "@/components/shared/Container";
@@ -11,6 +12,7 @@ import { Container } from "@/components/shared/Container";
 export function HeroSection() {
   const { hero } = companyData.home;
   const sectionRef = useRef<HTMLElement | null>(null);
+  const mediaParallaxRef = useRef<HTMLDivElement | null>(null);
   const mediaLayerRef = useRef<HTMLDivElement | null>(null);
   const eyebrowRef = useRef<HTMLParagraphElement | null>(null);
   const lineRefs = useRef<(HTMLSpanElement | null)[]>([]);
@@ -19,7 +21,7 @@ export function HeroSection() {
   const ctaRef = useRef<HTMLDivElement | null>(null);
   const scrollHintRef = useRef<HTMLDivElement | null>(null);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
 
@@ -102,11 +104,11 @@ export function HeroSection() {
         );
       }
 
-      // 2. Subtle pinned/scroll-linked hero bottle transformation on desktop
+      // 2. Subtle pinned/scroll-linked hero bottle transformation on separate outer wrapper
       const mm = gsap.matchMedia();
       mm.add("(min-width: 1024px)", () => {
-        if (!mediaLayerRef.current) return;
-        gsap.to(mediaLayerRef.current, {
+        if (!mediaParallaxRef.current) return;
+        gsap.to(mediaParallaxRef.current, {
           scale: 1.07,
           yPercent: 4,
           opacity: 0.45,
@@ -132,9 +134,10 @@ export function HeroSection() {
     >
       {/* Background Video / Bottle Layer positioned slightly right */}
       <div
-        ref={mediaLayerRef}
+        ref={mediaParallaxRef}
         className="absolute inset-0 will-change-transform"
       >
+        <div ref={mediaLayerRef} className="relative h-full w-full will-change-transform">
         <VideoBackground
           src={hero.video.src}
           poster={hero.video.poster}
@@ -152,6 +155,7 @@ export function HeroSection() {
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-[#11100E] via-[#11100E]/35 to-[#11100E]/45"
         />
+        </div>
       </div>
 
       {/* Left Negative Space Editorial Copy */}
