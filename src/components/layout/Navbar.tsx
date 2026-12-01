@@ -56,7 +56,7 @@ export function Navbar() {
 
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-9"
+            className="hidden md:flex items-center gap-5 lg:gap-9"
           >
             {items.map((item) => {
               const isActive =
@@ -68,7 +68,7 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`group relative py-2 text-xs tracking-[0.22em] uppercase transition-colors duration-300 ${
+                  className={`group relative py-2 text-[11px] lg:text-xs tracking-[0.18em] lg:tracking-[0.22em] uppercase transition-colors duration-300 whitespace-nowrap ${
                     isActive
                       ? "text-[#D8C29B]"
                       : "text-[#F2EBDD]/80 hover:text-[#F2EBDD]"
@@ -89,7 +89,7 @@ export function Navbar() {
           <div className="hidden md:flex items-center">
             <Link
               href={cta.href}
-              className="border border-[#B18A52]/55 bg-[#1B1814]/65 px-5 py-2.5 text-[11px] tracking-[0.22em] uppercase text-[#D8C29B] transition-colors duration-300 hover:border-[#D8C29B] hover:bg-[#B18A52]/15 hover:text-[#F2EBDD]"
+              className="border border-[#B18A52]/55 bg-[#1B1814]/65 px-3.5 py-2 lg:px-5 lg:py-2.5 text-[10px] lg:text-[11px] tracking-[0.18em] lg:tracking-[0.22em] uppercase text-[#D8C29B] whitespace-nowrap transition-colors duration-300 hover:border-[#D8C29B] hover:bg-[#B18A52]/15 hover:text-[#F2EBDD]"
             >
               {cta.label}
             </Link>

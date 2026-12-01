@@ -8,27 +8,44 @@ export function ProductsHeroSection() {
   const { hero } = companyData.productsPage;
 
   return (
-    <section className="relative min-h-[92svh] sm:min-h-[100svh] flex items-end lg:items-center overflow-hidden bg-[#11100E] pt-28 pb-16 sm:pb-24 lg:py-28">
-      <div className="absolute inset-0 bg-[#11100E]">
+    <section className="relative lg:min-h-[100svh] flex flex-col justify-start gap-8 lg:gap-0 lg:justify-center overflow-hidden bg-[#11100E] pt-20 pb-14 sm:pb-20 lg:py-28">
+      {/* Mobile & Tablet Clean Uncropped Bottle Frame */}
+      <div className="relative aspect-[16/9] w-full overflow-hidden lg:hidden bg-[#11100E]">
         <Image
           src={hero.image}
           alt={hero.imageAlt}
           fill
           priority
           sizes="100vw"
-          className="object-contain object-top sm:object-right-bottom lg:object-contain lg:object-right"
+          className="object-contain object-center"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#11100E] via-[#11100E]/70 to-transparent lg:via-[#11100E]/45"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#11100E] via-[#11100E]/35 to-transparent"
+          className="absolute inset-0 bg-gradient-to-t from-[#11100E] via-transparent to-[#11100E]/35"
         />
       </div>
 
-      <Container size="wide" className="relative z-10">
+      {/* Desktop Full-Viewport Right-Aligned Bottle Stage */}
+      <div className="hidden lg:block absolute inset-0 bg-[#11100E]">
+        <Image
+          src={hero.image}
+          alt={hero.imageAlt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-contain object-right"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#11100E] via-[#11100E]/50 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#11100E] via-[#11100E]/30 to-transparent"
+        />
+      </div>
+
+      <Container size="wide" className="relative z-10 mt-4 lg:mt-0">
         <SectionTransition className="max-w-2xl">
           <SectionHeading
             eyebrow={hero.eyebrow}

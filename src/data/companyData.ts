@@ -307,55 +307,55 @@ export const companyData: CompanyData = {
       ],
     },
     craftsmanshipStory: {
-      eyebrow: "Documentary Sequence",
-      heading: "Four chapters of making.",
+      eyebrow: "Distillery Monograph",
+      heading: "Technical discipline behind the glass.",
       description:
-        "A closer technical look at the stages shaping Cairnvoor’s fictional house style.",
+        "Beyond the broad story of making, these four archival studies examine the physical craft choices that define our fictional house profile.",
       stages: [
         {
           number: "I",
-          title: "Ingredients & Malting",
-          subtitle: "Plump two-row barley and granite-filtered spring water",
+          title: "Malting & Kiln Restraint",
+          subtitle: "Low-temperature drying & unhurried mashing",
           description:
-            "Grains are steeped, turned on cool flagstone floors, and kilned gently to preserve cereal sweetness before mashing.",
+            "Gently kilned barley preserves delicate cereal sweetness while extended mashing draws clear, sweet wort free of harsh husk tannins.",
           detail:
-            "Long, cool fermentations cultivate delicate ester complexity prior to copper distillation.",
+            "Long, cool washbacks encourage gentle orchard-ester formation before the stills are ever charged.",
           image: "/images/craft-ingredients.webp",
           imageAlt:
             "Malted barley and aged brass scoop in warm directional light on stone",
         },
         {
           number: "II",
-          title: "Copper Pot Distillation",
-          subtitle: "Slow reflux in hammered swan-neck stills",
+          title: "Lyne-Arm Reflux Control",
+          subtitle: "Measured vapour pace & narrow heart cuts",
           description:
-            "Gentle steam heating preserves nutty texture while tall lyne arms encourage clean copper interaction.",
+            "Moderate steam charge inside hammered copper encourages continuous reflux, refining spirit texture without stripping body.",
           detail:
-            "Only the luminous central spirit cut enters oak—rich enough for long sleep, clean enough to stay expressive.",
+            "Only the narrowest central spirit fraction is collected for long-term wood maturation.",
           image: "/images/craft-distillation.webp",
           imageAlt:
             "Hammered copper stills inside a traditional stone distillery stillhouse",
         },
         {
           number: "III",
-          title: "Dunnage Maturation",
-          subtitle: "Seasoned sherry butts and charred American oak",
+          title: "Low-Tier Warehouse Rest",
+          subtitle: "Cool earthen humidity & seasoned oak porosity",
           description:
-            "Barrels rest three high on packed earth and stone runners, breathing softly with coastal mist and mountain cold.",
+            "Resting close to damp stone runners moderates seasonal swings, allowing spirit and oak toast to exchange softly across years.",
           detail:
-            "Years of slow oxidation soften fiery edges into dried orchard fruit, cedar, and warm spice.",
+            "Natural evaporation concentrates texture slowly while preserving bright fruit beneath dark wood.",
           image: "/images/craft-maturation.webp",
           imageAlt:
             "Aged oak barrels stacked in dark dunnage warehouse light",
         },
         {
           number: "IV",
-          title: "Final Craftsmanship",
-          subtitle: "Hand selection at peak equilibrium",
+          title: "Marriage & Equilibrium",
+          subtitle: "Sensory evaluation prior to bottling",
           description:
-            "When nosing samples reveal complete integration between spirit and stave, casks are married and rested before bottling.",
+            "Individual casks are nosed side by side and wedded in neutral oak only when spice, honey, and tannin sit in quiet harmony.",
           detail:
-            "Illustrative house standard: bottled without hurry so every dram preserves its cellar character.",
+            "Illustrative house standard: rested after marriage so flavours settle completely before bottling.",
           image: "/images/craft-craftsmanship.webp",
           imageAlt:
             "Master distiller drawing golden whisky with a copper valinch in the cellar",

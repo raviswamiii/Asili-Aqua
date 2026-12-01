@@ -101,7 +101,7 @@ export function ProductDetailModal({
             <div className="grid grid-cols-1 lg:grid-cols-12">
               {/* Left Gallery Column */}
               <div className="lg:col-span-5 bg-[#11100E] p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#B18A52]/20">
-                <div className="relative aspect-[3/4] w-full overflow-hidden border border-[#B18A52]/20 bg-[#11100E]">
+                <div className="relative aspect-[3/4] w-full max-h-[360px] mx-auto overflow-hidden border border-[#B18A52]/20 bg-[#11100E]">
                   {activePhoto ? (
                     <Image
                       src={activePhoto.src}
