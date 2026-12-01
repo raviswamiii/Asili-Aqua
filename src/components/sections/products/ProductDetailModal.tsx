@@ -1,0 +1,258 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { X } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import type { WhiskyProduct } from "@/types/product";
+import { companyData } from "@/data/companyData";
+import { Button } from "@/components/shared/Button";
+
+interface ProductDetailModalProps {
+  product: WhiskyProduct | null;
+  onClose: () => void;
+}
+
+export function ProductDetailModal({
+  product,
+  onClose,
+}: ProductDetailModalProps) {
+  const { modalLabels } = companyData.productsPage.collection;
+  const [selection, setSelection] = useState<{ productId: string; index: number }>({
+    productId: "",
+    index: 0,
+  });
+
+  const activeImageIndex =
+    product && selection.productId === product.id ? selection.index : 0;
+
+  useEffect(() => {
+    if (!product) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [product, onClose]);
+
+  const gallery =
+    product && product.gallery.length > 0
+      ? product.gallery
+      : product
+        ? [{ src: product.primaryImage, alt: product.primaryImageAlt }]
+        : [];
+
+  const activePhoto = gallery[activeImageIndex] ?? gallery[0];
+
+  const optionalSpecs = product
+    ? [
+        { label: modalLabels.age, value: product.ageStatement },
+        { label: modalLabels.abv, value: product.alcoholPercentage },
+        { label: modalLabels.volume, value: product.volume },
+        { label: modalLabels.origin, value: product.origin },
+        { label: modalLabels.ingredients, value: product.ingredients },
+        { label: modalLabels.process, value: product.productionProcess },
+        { label: modalLabels.availability, value: product.availability },
+      ].filter((spec): spec is { label: string; value: string } => Boolean(spec.value))
+    : [];
+
+  return (
+    <AnimatePresence>
+      {product ? (
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="product-dossier-title"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.25 }}
+          onClick={onClose}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#11100E]/92 backdrop-blur-md p-4 sm:p-6 lg:p-10 overflow-y-auto"
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 18, scale: 0.99 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.99 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            onClick={(event) => event.stopPropagation()}
+            className="relative my-auto w-full max-w-5xl max-h-[90vh] overflow-y-auto border border-[#B18A52]/35 bg-[#1B1814] text-[#F2EBDD] shadow-2xl"
+          >
+            {/* Close Button */}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={modalLabels.close}
+              className="sticky top-4 float-right z-20 mr-4 mt-4 inline-flex h-11 w-11 items-center justify-center border border-[#B18A52]/35 bg-[#11100E]/90 text-[#F2EBDD] transition-colors hover:border-[#D8C29B] hover:text-[#D8C29B] cursor-pointer"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12">
+              {/* Left Gallery Column */}
+              <div className="lg:col-span-5 bg-[#11100E] p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#B18A52]/20">
+                <div className="relative aspect-[3/4] w-full overflow-hidden border border-[#B18A52]/20 bg-[#11100E]">
+                  {activePhoto ? (
+                    <Image
+                      src={activePhoto.src}
+                      alt={activePhoto.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="object-cover"
+                    />
+                  ) : null}
+                </div>
+
+                {activePhoto?.caption ? (
+                  <p className="mt-3 text-xs tracking-[0.14em] uppercase text-[#A69B89]">
+                    {activePhoto.caption}
+                  </p>
+                ) : null}
+
+                {gallery.length > 1 ? (
+                  <div className="mt-5">
+                    <p className="text-[10px] tracking-[0.22em] uppercase text-[#B18A52] mb-2.5">
+                      {modalLabels.gallery}
+                    </p>
+                    <div className="grid grid-cols-3 gap-2.5">
+                      {gallery.map((item, idx) => (
+                        <button
+                          key={item.src}
+                          type="button"
+                          onClick={() =>
+                            setSelection({ productId: product.id, index: idx })
+                          }
+                          aria-label={item.alt}
+                          className={`relative aspect-[4/3] overflow-hidden border transition-all cursor-pointer ${
+                            idx === activeImageIndex
+                              ? "border-[#B18A52] opacity-100"
+                              : "border-[#B18A52]/20 opacity-55 hover:opacity-85"
+                          }`}
+                        >
+                          <Image
+                            src={item.src}
+                            alt={item.alt}
+                            fill
+                            sizes="120px"
+                            className="object-cover"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+
+              {/* Right Sensory & Dossier Column */}
+              <div className="lg:col-span-7 p-6 sm:p-10 space-y-7">
+                <div>
+                  <span className="text-eyebrow text-[#B18A52]">
+                    {product.category}
+                  </span>
+                  <h2
+                    id="product-dossier-title"
+                    className="mt-2 font-editorial text-3xl sm:text-5xl text-[#F2EBDD] leading-tight"
+                  >
+                    {product.name}
+                  </h2>
+                  <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#A69B89]">
+                    {product.fullDescription}
+                  </p>
+                </div>
+
+                {/* Tasting Notes Tags */}
+                {product.tastingNotes.length > 0 ? (
+                  <div>
+                    <p className="text-eyebrow text-[#B18A52] mb-3">
+                      {modalLabels.tastingNotes}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {product.tastingNotes.map((note) => (
+                        <span
+                          key={note}
+                          className="border border-[#B18A52]/25 bg-[#252019] px-3 py-1.5 text-xs tracking-[0.12em] uppercase text-[#D8C29B]"
+                        >
+                          {note}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+
+                {/* Aroma / Palate / Finish */}
+                <div className="divide-y divide-[#B18A52]/15 border-y border-[#B18A52]/15">
+                  <div className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2">
+                    <span className="sm:col-span-3 text-xs tracking-[0.2em] uppercase text-[#B18A52]">
+                      {modalLabels.aroma}
+                    </span>
+                    <span className="sm:col-span-9 text-sm text-[#F2EBDD]/90">
+                      {product.aroma}
+                    </span>
+                  </div>
+                  <div className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2">
+                    <span className="sm:col-span-3 text-xs tracking-[0.2em] uppercase text-[#B18A52]">
+                      {modalLabels.flavour}
+                    </span>
+                    <span className="sm:col-span-9 text-sm text-[#F2EBDD]/90">
+                      {product.flavour}
+                    </span>
+                  </div>
+                  <div className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2">
+                    <span className="sm:col-span-3 text-xs tracking-[0.2em] uppercase text-[#B18A52]">
+                      {modalLabels.finish}
+                    </span>
+                    <span className="sm:col-span-9 text-sm text-[#F2EBDD]/90">
+                      {product.finish}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Optional Expression Specifications */}
+                {optionalSpecs.length > 0 ? (
+                  <div>
+                    <p className="text-eyebrow text-[#B18A52] mb-3">
+                      {modalLabels.details}
+                    </p>
+                    <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+                      {optionalSpecs.map((spec) => (
+                        <div
+                          key={spec.label}
+                          className="border-b border-[#B18A52]/10 pb-2"
+                        >
+                          <dt className="text-[11px] tracking-[0.16em] uppercase text-[#A69B89]">
+                            {spec.label}
+                          </dt>
+                          <dd className="mt-0.5 text-[#F2EBDD]">{spec.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                ) : null}
+
+                <div className="pt-2 flex flex-wrap items-center gap-4">
+                  <Button
+                    href={modalLabels.inquireHref}
+                    variant="primary"
+                    showArrow
+                  >
+                    {modalLabels.inquireCta}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      ) : null}
+    </AnimatePresence>
+  );
+}

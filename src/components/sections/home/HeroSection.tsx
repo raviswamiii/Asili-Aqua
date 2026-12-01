@@ -1,0 +1,221 @@
+"use client";
+
+import { useLayoutEffect, useRef } from "react";
+import { ArrowDown } from "lucide-react";
+import { companyData } from "@/data/companyData";
+import { registerGsap } from "@/animations/gsapConfig";
+import { VideoBackground } from "@/components/shared/VideoBackground";
+import { Button } from "@/components/shared/Button";
+import { Container } from "@/components/shared/Container";
+
+export function HeroSection() {
+  const { hero } = companyData.home;
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const mediaLayerRef = useRef<HTMLDivElement | null>(null);
+  const eyebrowRef = useRef<HTMLParagraphElement | null>(null);
+  const lineRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const supportingRef = useRef<HTMLParagraphElement | null>(null);
+  const bodyRef = useRef<HTMLParagraphElement | null>(null);
+  const ctaRef = useRef<HTMLDivElement | null>(null);
+  const scrollHintRef = useRef<HTMLDivElement | null>(null);
+
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReduced) return;
+
+    const gsap = registerGsap();
+    const ctx = gsap.context(() => {
+      // 1. Entrance sequence: background/bottle -> headline lines -> supporting copy -> CTA -> scroll hint
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+      if (mediaLayerRef.current) {
+        tl.fromTo(
+          mediaLayerRef.current,
+          { scale: 1.07, opacity: 0.25 },
+          { scale: 1, opacity: 1, duration: 1.35, ease: "power2.out" }
+        );
+      }
+
+      if (eyebrowRef.current) {
+        tl.fromTo(
+          eyebrowRef.current,
+          { autoAlpha: 0, y: 14 },
+          { autoAlpha: 1, y: 0, duration: 0.7 },
+          0.25
+        );
+      }
+
+      const validLines = lineRefs.current.filter(Boolean);
+      if (validLines.length > 0) {
+        tl.fromTo(
+          validLines,
+          { yPercent: 108, autoAlpha: 0 },
+          {
+            yPercent: 0,
+            autoAlpha: 1,
+            duration: 0.95,
+            stagger: 0.14,
+            ease: "power3.out",
+          },
+          0.38
+        );
+      }
+
+      if (supportingRef.current) {
+        tl.fromTo(
+          supportingRef.current,
+          { autoAlpha: 0, y: 18 },
+          { autoAlpha: 1, y: 0, duration: 0.85 },
+          0.72
+        );
+      }
+
+      if (bodyRef.current) {
+        tl.fromTo(
+          bodyRef.current,
+          { autoAlpha: 0, y: 16 },
+          { autoAlpha: 1, y: 0, duration: 0.85 },
+          0.84
+        );
+      }
+
+      if (ctaRef.current) {
+        tl.fromTo(
+          ctaRef.current,
+          { autoAlpha: 0, y: 16 },
+          { autoAlpha: 1, y: 0, duration: 0.8 },
+          0.95
+        );
+      }
+
+      if (scrollHintRef.current) {
+        tl.fromTo(
+          scrollHintRef.current,
+          { autoAlpha: 0 },
+          { autoAlpha: 1, duration: 0.7 },
+          1.12
+        );
+      }
+
+      // 2. Subtle pinned/scroll-linked hero bottle transformation on desktop
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 1024px)", () => {
+        if (!mediaLayerRef.current) return;
+        gsap.to(mediaLayerRef.current, {
+          scale: 1.07,
+          yPercent: 4,
+          opacity: 0.45,
+          ease: "none",
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      aria-label={hero.eyebrow}
+      className="relative min-h-[100svh] flex items-end lg:items-center overflow-hidden bg-[#11100E] pt-24 pb-16 sm:pb-20 lg:py-28"
+    >
+      {/* Background Video / Bottle Layer positioned slightly right */}
+      <div
+        ref={mediaLayerRef}
+        className="absolute inset-0 will-change-transform"
+      >
+        <VideoBackground
+          src={hero.video.src}
+          poster={hero.video.poster}
+          mobileFallbackImage={hero.video.mobileFallbackImage}
+          alt={hero.imageAlt}
+          priority
+          objectPosition="object-[68%_center] sm:object-[72%_center] lg:object-right"
+        />
+        {/* Left & bottom atmospheric vignettes preserving typography legibility */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#11100E] via-[#11100E]/72 to-transparent lg:via-[#11100E]/55"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#11100E] via-[#11100E]/35 to-[#11100E]/45"
+        />
+      </div>
+
+      {/* Left Negative Space Editorial Copy */}
+      <Container size="wide" className="relative z-10">
+        <div className="max-w-2xl">
+          <p
+            ref={eyebrowRef}
+            className="text-eyebrow text-[#B18A52] mb-5 inline-flex items-center gap-3"
+          >
+            <span className="h-px w-8 bg-[#B18A52]/70" aria-hidden="true" />
+            <span>{hero.eyebrow}</span>
+          </p>
+
+          <h1 className="text-hero text-[#F2EBDD]">
+            {hero.headlineLines.map((line, index) => (
+              <span key={line} className="block overflow-hidden pb-1">
+                <span
+                  ref={(el) => {
+                    lineRefs.current[index] = el;
+                  }}
+                  className="block will-change-transform"
+                >
+                  {line}
+                </span>
+              </span>
+            ))}
+          </h1>
+
+          <p
+            ref={supportingRef}
+            className="mt-6 font-editorial italic text-2xl sm:text-3xl text-[#D8C29B] leading-snug"
+          >
+            {hero.supportingHeadline}
+          </p>
+
+          <p
+            ref={bodyRef}
+            className="mt-4 max-w-md text-sm sm:text-base leading-relaxed text-[#A69B89]"
+          >
+            {hero.description}
+          </p>
+
+          <div
+            ref={ctaRef}
+            className="mt-9 flex flex-wrap items-center gap-4"
+          >
+            <Button href={hero.primaryCta.href} variant="primary" showArrow>
+              {hero.primaryCta.label}
+            </Button>
+            <Button href={hero.secondaryCta.href} variant="secondary">
+              {hero.secondaryCta.label}
+            </Button>
+          </div>
+        </div>
+      </Container>
+
+      {/* Minimal Scroll Indicator */}
+      <div
+        ref={scrollHintRef}
+        className="pointer-events-none absolute bottom-6 left-5 sm:left-8 lg:left-12 z-10 hidden sm:flex items-center gap-3 text-[10px] tracking-[0.26em] uppercase text-[#A69B89]"
+      >
+        <ArrowDown className="h-3.5 w-3.5 text-[#B18A52] animate-bounce" aria-hidden="true" />
+        <span>{hero.scrollLabel}</span>
+      </div>
+    </section>
+  );
+}

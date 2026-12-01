@@ -1,0 +1,63 @@
+import { companyData } from "@/data/companyData";
+import { Container } from "@/components/shared/Container";
+import { SectionHeading } from "@/components/shared/SectionHeading";
+import { ImageReveal } from "@/components/shared/ImageReveal";
+import { SectionTransition } from "@/components/shared/SectionTransition";
+
+export function OurPhilosophySection() {
+  const { philosophy } = companyData.about;
+
+  return (
+    <section className="relative border-t border-[#B18A52]/15 bg-[#1B1814] py-24 sm:py-32 lg:py-40">
+      <Container size="wide">
+        <SectionTransition className="max-w-5xl">
+          <SectionHeading
+            eyebrow={philosophy.eyebrow}
+            heading={philosophy.heading}
+          />
+
+          <blockquote className="mt-10 border-l border-[#B18A52] pl-6 sm:pl-10 font-editorial italic text-2xl sm:text-4xl leading-snug text-[#D8C29B]">
+            {philosophy.quote}
+          </blockquote>
+        </SectionTransition>
+
+        <div className="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-start">
+          <div className="lg:col-span-5">
+            <ImageReveal
+              src={philosophy.image}
+              alt={philosophy.imageAlt}
+              aspectClass="aspect-[3/4]"
+              sizes="(max-width: 1024px) 100vw, 40vw"
+            />
+          </div>
+
+          <SectionTransition className="lg:col-span-7 space-y-10">
+            <div className="space-y-5 text-sm sm:text-base leading-relaxed text-[#A69B89]">
+              {philosophy.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+
+            <div className="divide-y divide-[#B18A52]/20 border-y border-[#B18A52]/20">
+              {philosophy.principles.map((item, idx) => (
+                <div key={item.title} className="py-6 grid grid-cols-1 gap-2 sm:grid-cols-12">
+                  <span className="sm:col-span-2 text-xs tracking-[0.22em] uppercase text-[#B18A52]">
+                    0{idx + 1}
+                  </span>
+                  <div className="sm:col-span-10">
+                    <h3 className="font-editorial text-2xl text-[#F2EBDD]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#A69B89]">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </SectionTransition>
+        </div>
+      </Container>
+    </section>
+  );
+}

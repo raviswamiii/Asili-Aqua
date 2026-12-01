@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+:root {
+  --bg-main: #11100e;
+  --bg-secondary: #1b1814;
+  --bg-surface: #252019;
+  --accent-primary: #b18a52;
+  --accent-champagne: #d8c29b;
+  --text-main: #f2ebdd;
+  --text-secondary: #a69b89;
+  --border-subtle: rgba(177, 138, 82, 0.22);
+  --border-faint: rgba(216, 194, 155, 0.12);
+}
+
+@theme inline {
+  --color-obsidian: var(--bg-main);
+  --color-walnut: var(--bg-secondary);
+  --color-espresso: var(--bg-surface);
+  --color-bronze: var(--accent-primary);
+  --color-champagne: var(--accent-champagne);
+  --color-parchment: var(--text-main);
+  --color-stone: var(--text-secondary);
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-manrope), system-ui, sans-serif;
+}
+
+html {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: clamp(0.9375rem, 0.9rem + 0.18vw, 1.0625rem);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Editorial typography hierarchy using CSS clamp() */
+.font-editorial {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+.text-hero {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7.2vw, 7rem);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+
+.text-section {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4.4vw, 4.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  font-weight: 400;
+}
+
+.text-product {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.7vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+
+.text-eyebrow {
+  font-family: var(--font-body);
+  font-size: clamp(0.625rem, 0.6rem + 0.12vw, 0.75rem);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Subtle film grain texture overlay */
+.film-grain-overlay {
+  background-image: radial-gradient(rgba(216, 194, 155, 0.06) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+/* Editorial hairlines */
+.hairline-bronze {
+  border-color: var(--border-subtle);
+}
+
+.hairline-faint {
+  border-color: var(--border-faint);
+}
+
+/* Custom selection & scrollbar */
+::selection {
+  background-color: rgba(177, 138, 82, 0.32);
+  color: #f2ebdd;
+}
+
+:focus-visible {
+  outline: 1px solid #d8c29b;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

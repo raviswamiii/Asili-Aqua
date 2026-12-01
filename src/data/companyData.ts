@@ -1,0 +1,637 @@
+import type { CompanyData } from "@/types/company";
+
+export const companyData: CompanyData = {
+  brand: {
+    name: "CAIRNVOOR",
+    shortName: "Cairnvoor",
+    tagline: "Where time becomes character.",
+    description:
+      "A fictional independent Scotch whisky house devoted to slow maturation, quiet restraint, and unhurried craft.",
+    philosophy:
+      "Time is not an ingredient we accelerate. Every cask is left to speak at its own pace in stone silence.",
+    story:
+      "Conceived as a fictional Highland reserve house, Cairnvoor explores the dialogue between malted barley, copper, oak, and decades of unhurried stillness.",
+    originLabel: "Glenvoor Valley · Fictional Placeholder Estate",
+    logo: {
+      mark: "CV",
+      wordmark: "CAIRNVOOR",
+      submark: "SCOTCH WHISKY HOUSE",
+      alt: "Cairnvoor Scotch Whisky House Crest",
+    },
+    favicon: "/favicon/favicon.svg",
+    socialLinks: [
+      {
+        platform: "Instagram",
+        label: "Instagram",
+        href: "https://instagram.com/cairnvoor-placeholder",
+        handle: "@cairnvoor.house",
+      },
+      {
+        platform: "Journal",
+        label: "Editorial Journal",
+        href: "/about",
+        handle: "House Notes",
+      },
+      {
+        platform: "LinkedIn",
+        label: "LinkedIn",
+        href: "https://linkedin.com/company/cairnvoor-placeholder",
+        handle: "Cairnvoor House",
+      },
+    ],
+  },
+  theme: {
+    palette: {
+      mainBackground: "#11100E",
+      secondaryBackground: "#1B1814",
+      surface: "#252019",
+      primaryAccent: "#B18A52",
+      champagneAccent: "#D8C29B",
+      mainText: "#F2EBDD",
+      secondaryText: "#A69B89",
+      borderSubtle: "rgba(177, 138, 82, 0.22)",
+    },
+    fonts: {
+      display: "Cormorant Garamond",
+      body: "Manrope",
+    },
+    visualSettings: {
+      enableFilmGrain: true,
+      enableSubtleVignette: true,
+    },
+  },
+  navigation: {
+    items: [
+      { label: "Home", href: "/" },
+      { label: "About", href: "/about" },
+      { label: "Products", href: "/products" },
+      { label: "Contact", href: "/contact" },
+    ],
+    cta: {
+      label: "The Collection",
+      href: "/products",
+    },
+    mobileOpenLabel: "Open navigation menu",
+    mobileCloseLabel: "Close navigation menu",
+  },
+  home: {
+    hero: {
+      eyebrow: "Fictional Single Malt Reserve",
+      headlineLines: ["THE ART", "OF TIME"],
+      supportingHeadline: "Some spirits are made to be remembered.",
+      description:
+        "Shaped in stone warehouses and patient oak, Cairnvoor honours stillness above haste.",
+      image: "/images/hero-bottle.webp",
+      imageAlt:
+        "Cairnvoor single malt Scotch whisky bottle lit by warm amber shadows on dark slate",
+      video: {
+        src: "/videos/hero-bottle-loop.mp4",
+        poster: "/images/hero-bottle.webp",
+        mobileFallbackImage: "/images/hero-bottle.webp",
+        alt: "Ambient candlelit motion across the Cairnvoor flagship bottle",
+      },
+      primaryCta: {
+        label: "Explore Collection",
+        href: "/products",
+      },
+      secondaryCta: {
+        label: "Our Craft",
+        href: "/about",
+      },
+      scrollLabel: "Scroll to discover",
+    },
+    brandIntroduction: {
+      eyebrow: "The House Philosophy",
+      heading: "Some things cannot be rushed.",
+      statement:
+        "Crafted with patience. Defined by character. Drawn only when the wood has finished its quiet work.",
+      body: "Inside dark stone walls, spirit and oak enter a slow conversation measured in seasons rather than schedules. Our fictional house exists to celebrate measured restraint, natural colour, and unhurried balance.",
+      image: "/images/editorial-intro.webp",
+      imageAlt:
+        "Charred oak cask stave beside a crystal nosing glass filled with amber Scotch whisky",
+      caption: "Oak char & crystal · Illustrative house study",
+      cta: {
+        label: "Read the House Story",
+        href: "/about",
+      },
+    },
+    signatureCollection: {
+      eyebrow: "Signature Expressions",
+      heading: "A quiet study in amber and oak.",
+      description:
+        "Each release represents a distinct dialogue between spirit weight, cask wood, and time in warehouse silence.",
+      cta: {
+        label: "View Full Collection",
+        href: "/products",
+      },
+      exploreActionLabel: "Explore Expression",
+    },
+    craftsmanshipJourney: {
+      eyebrow: "The Craftsmanship Journey",
+      heading: "Where time becomes character.",
+      description:
+        "Four unhurried disciplines govern every drop, from cold highland water to the final hand-drawn sample.",
+      video: {
+        src: "/videos/craftsmanship-loop.mp4",
+        poster: "/images/craft-distillation.webp",
+        mobileFallbackImage: "/images/craft-distillation.webp",
+        alt: "Hammered copper pot stills gleaming softly inside a stone stillhouse",
+      },
+      stages: [
+        {
+          number: "01",
+          title: "Ingredients",
+          subtitle: "Barley, spring water & mountain air",
+          description:
+            "Golden malted barley meets soft mineral water drawn across ancient granite slopes.",
+          detail:
+            "Illustrative stage: Floor-malted grain and soft highland water form the quiet foundation of spirit texture.",
+          image: "/images/craft-ingredients.webp",
+          imageAlt:
+            "Golden malted barley grains piled on a dark stone malting floor beside a brass scoop",
+        },
+        {
+          number: "02",
+          title: "Distillation",
+          subtitle: "Copper, vapour & unhurried cuts",
+          description:
+            "Tall copper swan-neck stills coax delicate orchard warmth and gentle oiliness from the wash.",
+          detail:
+            "Illustrative stage: Slow distillation favours copper contact and narrow heart cuts for clarity.",
+          image: "/images/craft-distillation.webp",
+          imageAlt:
+            "Tall copper pot stills glowing warmly inside a shadowy stone distillery stillhouse",
+        },
+        {
+          number: "03",
+          title: "Maturation",
+          subtitle: "Oak, cellar damp & stillness",
+          description:
+            "Charred American and European oak casks rest on earth floors where seasons breathe softly through staves.",
+          detail:
+            "Illustrative stage: Low dunnage storage slows evaporation and deepens spice and dried fruit notes.",
+          image: "/images/craft-maturation.webp",
+          imageAlt:
+            "Rows of charred oak whisky barrels resting in a shadowed stone dunnage warehouse",
+        },
+        {
+          number: "04",
+          title: "Craftsmanship",
+          subtitle: "Selection by nose, never by calendar",
+          description:
+            "Every cask is sampled by hand with a copper valinch until harmony outweighs youth.",
+          detail:
+            "Illustrative stage: Individual casks are married only when aroma, palate, and finish reach equilibrium.",
+          image: "/images/craft-craftsmanship.webp",
+          imageAlt:
+            "Master distiller pouring amber whisky from a copper valinch into a crystal nosing glass",
+        },
+      ],
+    },
+    heritageOrigin: {
+      eyebrow: "Heritage & Origin",
+      heading: "Rooted in mist, stone, and silence.",
+      subheading: "Glenvoor Valley · Illustrative Placeholder Origin",
+      story:
+        "Set within a fictional highland glen where dark water mirrors brooding skies, Cairnvoor draws its aesthetic from weathered slate, peat smoke on winter wind, and quiet architecture built to outlast trends.",
+      originNote:
+        "Note: All origin locations, estate names, and archival references displayed here are fictional placeholder copy intended for brand presentation.",
+      image: "/images/heritage-highlands.webp",
+      imageAlt:
+        "Misty highland glen at dusk with a stone and slate distillery beside a dark loch",
+      video: {
+        src: "/videos/heritage-loop.mp4",
+        poster: "/images/heritage-highlands.webp",
+        mobileFallbackImage: "/images/heritage-highlands.webp",
+        alt: "Misty twilight clouds drifting above a quiet highland loch and stone distillery",
+      },
+      highlights: [
+        { label: "Estate Placeholder", value: "Glenvoor Valley" },
+        { label: "Warehouse Style", value: "Stone Dunnage" },
+        { label: "Character Focus", value: "Natural Colour" },
+      ],
+    },
+    tastingExperience: {
+      eyebrow: "The Tasting Experience",
+      heading: "Measured in warmth, texture, and lingering silence.",
+      description:
+        "True character reveals itself gradually in the glass—first as toasted cedar and orchard honey, then unfolding across silk spice and dark cocoa.",
+      image: "/images/tasting-glass.webp",
+      imageAlt:
+        "Faceted crystal whisky tumbler catching warm amber light over a charred walnut table",
+      noteLabel: "House Sensory Profile",
+      pillars: [
+        {
+          title: "Aroma",
+          subtitle: "The First Invitation",
+          description:
+            "Warm heather honey, Seville orange peel, antique leather, and faint hearth ember.",
+        },
+        {
+          title: "Palate",
+          subtitle: "Weight & Structure",
+          description:
+            "Velvety malt sweetness layered with roasted fig, dark cacao, and toasted walnut.",
+        },
+        {
+          title: "Finish",
+          subtitle: "The Quiet Echo",
+          description:
+            "Long, poised warmth with dry oak spice, nutmeg, and gentle sea-mist salinity.",
+        },
+      ],
+      featuredNotes: {
+        aroma: "Heather honey, charred oak, dried apricot, toasted almond.",
+        flavour: "Velvet malt, dark treacle, warm clove, Seville marmalade.",
+        finish: "Long dry oak resonance with lingering cocoa and gentle ember.",
+      },
+      disclaimer: "Savour thoughtfully. Intended for adult appreciation only.",
+    },
+    closingStatement: {
+      eyebrow: "Private House Archive",
+      heading: "An expression shaped by craft.",
+      description:
+        "Enter the collection to inspect every bottling, sensory note, and warehouse study in detail.",
+      image: "/images/closing-atmosphere.webp",
+      imageAlt:
+        "Golden amber light rippling across dark obsidian stone in deep shadow",
+      primaryCta: {
+        label: "Explore the Collection",
+        href: "/products",
+      },
+      secondaryCta: {
+        label: "Arrange an Inquiry",
+        href: "/contact",
+      },
+    },
+  },
+  about: {
+    hero: {
+      eyebrow: "About the House",
+      heading: "Patience etched in oak and stone.",
+      subheading: "Fictional Scotch Whisky House · Editorial Monograph",
+      description:
+        "Cairnvoor was imagined as a tribute to quiet provenance—where craftsmanship is measured not by volume, but by stillness.",
+      image: "/images/heritage-highlands.webp",
+      imageAlt:
+        "Atmospheric stone distillery nestled beside a still misty highland loch at twilight",
+    },
+    philosophy: {
+      eyebrow: "Our Philosophy",
+      heading: "Restraint is our rarest ingredient.",
+      quote:
+        "“We do not ask the cask for speed. We give it darkness, cool air, and decades of uninterrupted quiet.”",
+      paragraphs: [
+        "Modern spirits often chase spectacle. Cairnvoor chooses permanence: heavy flint glass, honest wood, and flavours composed like an unhurried evening conversation.",
+        "Every creative choice—from water warmth to cask charring—serves texture and balance rather than haste.",
+      ],
+      image: "/images/editorial-intro.webp",
+      imageAlt:
+        "Aged charred oak stave and crystal Glencairn glass on dark slate",
+      principles: [
+        {
+          title: "Unhurried Maturation",
+          description:
+            "Casks rest in cool, humid stone chambers where temperature shifts gently across the seasons.",
+        },
+        {
+          title: "Copper Integrity",
+          description:
+            "Slow vapour ascent allows heavy impurities to fall back, leaving a supple, luminous new-make spirit.",
+        },
+        {
+          title: "Measured Blending",
+          description:
+            "Small-parcel marriages balance oak tannin, sherry richness, and delicate highland smoke.",
+        },
+      ],
+    },
+    craftsmanshipStory: {
+      eyebrow: "Documentary Sequence",
+      heading: "Four chapters of making.",
+      description:
+        "A closer technical look at the stages shaping Cairnvoor’s fictional house style.",
+      stages: [
+        {
+          number: "I",
+          title: "Ingredients & Malting",
+          subtitle: "Plump two-row barley and granite-filtered spring water",
+          description:
+            "Grains are steeped, turned on cool flagstone floors, and kilned gently to preserve cereal sweetness before mashing.",
+          detail:
+            "Long, cool fermentations cultivate delicate ester complexity prior to copper distillation.",
+          image: "/images/craft-ingredients.webp",
+          imageAlt:
+            "Malted barley and aged brass scoop in warm directional light on stone",
+        },
+        {
+          number: "II",
+          title: "Copper Pot Distillation",
+          subtitle: "Slow reflux in hammered swan-neck stills",
+          description:
+            "Gentle steam heating preserves nutty texture while tall lyne arms encourage clean copper interaction.",
+          detail:
+            "Only the luminous central spirit cut enters oak—rich enough for long sleep, clean enough to stay expressive.",
+          image: "/images/craft-distillation.webp",
+          imageAlt:
+            "Hammered copper stills inside a traditional stone distillery stillhouse",
+        },
+        {
+          number: "III",
+          title: "Dunnage Maturation",
+          subtitle: "Seasoned sherry butts and charred American oak",
+          description:
+            "Barrels rest three high on packed earth and stone runners, breathing softly with coastal mist and mountain cold.",
+          detail:
+            "Years of slow oxidation soften fiery edges into dried orchard fruit, cedar, and warm spice.",
+          image: "/images/craft-maturation.webp",
+          imageAlt:
+            "Aged oak barrels stacked in dark dunnage warehouse light",
+        },
+        {
+          number: "IV",
+          title: "Final Craftsmanship",
+          subtitle: "Hand selection at peak equilibrium",
+          description:
+            "When nosing samples reveal complete integration between spirit and stave, casks are married and rested before bottling.",
+          detail:
+            "Illustrative house standard: bottled without hurry so every dram preserves its cellar character.",
+          image: "/images/craft-craftsmanship.webp",
+          imageAlt:
+            "Master distiller drawing golden whisky with a copper valinch in the cellar",
+        },
+      ],
+    },
+    heritageCharacter: {
+      eyebrow: "Heritage & Character",
+      heading: "A fictional house built on timeless craft codes.",
+      originTitle: "Glenvoor Valley (Fictional Origin Placeholder)",
+      originDescription:
+        "While Cairnvoor is an entirely fictional showcase house, its visual and sensory architecture honours classic Scottish distillation traditions—granite hills, peat heather, and quiet stone warehouses.",
+      placeholderDisclaimer:
+        "All geographical references, distillery names, and archival notes in this showcase are fictional placeholders editable via companyData.ts.",
+      paragraphs: [
+        "Our house aesthetic pairs obsidian slate with warm burnished bronze—echoing dark warehouse shadows illuminated by a single shaft of amber light through oak and crystal.",
+        "Every element on this platform can be adapted cleanly to a real heritage archive simply by replacing the two central data files.",
+      ],
+      image: "/images/contact-lounge.webp",
+      imageAlt:
+        "Dark walnut whisky salon with cut crystal nosing glasses by warm hearth light",
+      metrics: [
+        { label: "House Archetype", value: "Fictional Highland Reserve" },
+        { label: "Maturation Vessels", value: "Oloroso & Ex-Bourbon Oak" },
+        { label: "Editorial Tone", value: "Quiet Luxury" },
+      ],
+    },
+    closing: {
+      eyebrow: "Continue the Journey",
+      heading: "Discover the expressions shaped by this house.",
+      description:
+        "Explore each bottling’s sensory profile, wood lineage, and tasting character.",
+      image: "/images/closing-atmosphere.webp",
+      imageAlt: "Rippling golden whisky reflection in deep dark slate shadow",
+      cta: {
+        label: "View Collection",
+        href: "/products",
+      },
+    },
+  },
+  productsPage: {
+    hero: {
+      eyebrow: "The Collection",
+      heading: "Expressions of Silence & Oak.",
+      description:
+        "An editorial archive of fictional single malt bottlings—each defined by cask character, patience, and balance.",
+      image: "/images/hero-bottle.webp",
+      imageAlt:
+        "Cairnvoor flagship whisky bottle illuminated on dark stone surface",
+    },
+    categories: {
+      eyebrow: "Curated Categories",
+      heading: "Filter by Expression",
+      allLabel: "All Expressions",
+      emptyMessage: "No expressions match the selected category.",
+    },
+    collection: {
+      eyebrow: "Bottling Archive",
+      heading: "Signature & Reserve Releases",
+      description:
+        "Select any bottling to open its complete sensory dossier, cask lineage, and macro photography.",
+      exploreLabel: "Explore Details",
+      modalLabels: {
+        close: "Close dossier",
+        aroma: "Aroma",
+        flavour: "Palate",
+        finish: "Finish",
+        tastingNotes: "Tasting Notes",
+        details: "Expression Details",
+        abv: "Strength",
+        volume: "Format",
+        age: "Maturation Note",
+        origin: "Origin",
+        ingredients: "Composition",
+        process: "Craft Process",
+        availability: "Archive Status",
+        gallery: "Visual Studies",
+        inquireCta: "Private House Inquiry",
+        inquireHref: "/contact",
+      },
+    },
+    signatureShowcase: {
+      eyebrow: "Signature Showcase",
+      heading: "Detail in light, glass, and amber.",
+      description:
+        "A closer sensory study of our flagship expression—where heavy flint glass, embossed crest paper, and long-rested spirit meet.",
+      macroImage: "/images/product-label-macro.webp",
+      macroImageAlt:
+        "Macro study of Cairnvoor luxury bottle shoulder, amber whisky, and embossed charcoal label",
+      video: {
+        src: "/videos/product-showcase-loop.mp4",
+        poster: "/images/product-label-macro.webp",
+        mobileFallbackImage: "/images/product-label-macro.webp",
+        alt: "Slow macro light movement across the flagship Cairnvoor bottle",
+      },
+      featuredProductSlug: "cairnvoor-sovereign-decanter",
+    },
+    closing: {
+      eyebrow: "House Concierge",
+      heading: "Wish to learn more about our archive?",
+      description:
+        "Cairnvoor does not sell spirits online. For editorial, hospitality, or private house inquiries, reach our team directly.",
+      image: "/images/tasting-glass.webp",
+      imageAlt: "Crystal whisky tumbler with golden amber dram on dark walnut",
+      primaryCta: {
+        label: "Contact the House",
+        href: "/contact",
+      },
+      secondaryCta: {
+        label: "Read Craft Story",
+        href: "/about",
+      },
+    },
+  },
+  contactPage: {
+    hero: {
+      eyebrow: "Private Correspondence",
+      heading: "Speak with the House.",
+      description:
+        "For editorial inquiries, hospitality collaborations, and private tasting house requests.",
+      image: "/images/contact-lounge.webp",
+      imageAlt:
+        "Private walnut whisky tasting room with crystal glasses and warm hearth light",
+    },
+    introduction: {
+      eyebrow: "At Your Service",
+      heading: "Quiet attention, never automated haste.",
+      description:
+        "Whether you are curating a private tasting room, requesting press materials, or exploring bespoke brand representation, our fictional house correspondence desk welcomes your note.",
+      note: "Please note: Cairnvoor is a fictional brand showcase and does not process online alcohol orders.",
+    },
+    contactInfo: {
+      eyebrow: "House Directory",
+      heading: "Direct Details",
+      emailLabel: "Electronic Mail",
+      email: "concierge@cairnvoor.example",
+      phoneLabel: "Telephone",
+      phone: "+44 (0) 1463 000 184",
+      addressLabel: "Fictional Tasting House",
+      addressLines: [
+        "Cairnvoor House, Glenvoor Road",
+        "Inverness-shire IV00 1CV (Placeholder)",
+        "Northern Highlands, Scotland",
+      ],
+      hoursLabel: "Correspondence Hours",
+      businessHours: [
+        { days: "Monday — Thursday", hours: "09:30 – 17:30 GMT" },
+        { days: "Friday", hours: "09:30 – 16:00 GMT" },
+        { days: "Saturday — Sunday", hours: "By Private Appointment" },
+      ],
+      socialHeading: "House Channels",
+    },
+    form: {
+      eyebrow: "Written Inquiry",
+      heading: "Compose a Message",
+      description:
+        "Complete the form below to prepare a direct email inquiry to our configured concierge address.",
+      submissionMode: "mailto",
+      mailtoSubjectPrefix: "[Cairnvoor House Inquiry]",
+      previewNotice:
+        "Frontend-only static mode: submitting opens your default mail client addressed to our concierge, without storing data on a server.",
+      fields: {
+        nameLabel: "Full Name",
+        namePlaceholder: "Alistair MacLeod",
+        emailLabel: "Email Address",
+        emailPlaceholder: "name@example.com",
+        subjectLabel: "Subject",
+        subjectPlaceholder: "Private tasting inquiry or editorial request",
+        messageLabel: "Message",
+        messagePlaceholder:
+          "Share the nature of your inquiry, preferred dates, or requested expressions...",
+        submitLabel: "Prepare Email Inquiry",
+        submittingLabel: "Preparing Inquiry...",
+      },
+      mailtoSuccessMessage:
+        "Your inquiry has been prepared for your email client. If it did not open automatically, please write directly to the concierge address listed beside this form.",
+      previewSuccessMessage:
+        "Preview mode: form validation succeeded. Configure an endpoint or mailto mode in companyData.ts for live delivery.",
+      endpointSuccessMessage:
+        "Thank you. Your correspondence has been dispatched to the Cairnvoor House desk.",
+      errorMessage:
+        "We could not complete your request automatically. Please verify your entries or reach us directly by email.",
+    },
+    closing: {
+      eyebrow: "Glenvoor House",
+      heading: "Until the next quiet dram.",
+      description:
+        "Crafted for unhurried moments. Enjoyed responsibly in good company.",
+      image: "/images/closing-atmosphere.webp",
+      imageAlt: "Dark obsidian stone catching amber whisky ripples",
+    },
+  },
+  footer: {
+    brandStatement:
+      "A fictional luxury Scotch whisky house dedicated to patient oak maturation, quiet design, and enduring character.",
+    navigationHeading: "Navigation",
+    contactHeading: "House Desk",
+    socialHeading: "Channels",
+    legalLinks: [
+      { label: "House Overview", href: "/about" },
+      { label: "Expression Archive", href: "/products" },
+      { label: "Private Inquiry", href: "/contact" },
+    ],
+    copyrightPrefix: "©",
+    copyrightSuffix: "Cairnvoor House. Fictional brand showcase.",
+    responsibleDrinkingNotice:
+      "Please savour responsibly. This showcase does not sell alcohol and is intended solely for visitors of legal drinking age.",
+  },
+  ageVerification: {
+    enabled: true,
+    minimumAge: 18,
+    persistenceDays: 30,
+    storageKey: "cairnvoor_age_verified_v1",
+    eyebrow: "Age Verification",
+    heading: "Enter Cairnvoor House",
+    message:
+      "By entering this showcase, you confirm that you meet the legal age required to view alcoholic spirit content in your country or jurisdiction.",
+    confirmLabel: "I Am of Legal Age",
+    declineLabel: "I Am Under Legal Age",
+    declinedHeading: "Access Restricted",
+    declinedMessage:
+      "Thank you for visiting Cairnvoor. Access to this whisky showcase is reserved strictly for individuals of legal drinking age.",
+    reconsiderLabel: "Reconfirm Age",
+    notice: "Enjoy Cairnvoor thoughtfully and responsibly.",
+  },
+  seo: {
+    siteTitle: "CAIRNVOOR | The Art of Time — Luxury Scotch Whisky Showcase",
+    titleTemplate: "%s | CAIRNVOOR",
+    defaultDescription:
+      "Explore Cairnvoor, a fictional luxury Scotch whisky house defined by patient maturation, copper distillation, and quiet Highland character.",
+    canonicalBaseUrl: "https://cairnvoor.example",
+    defaultOgImage: "/images/hero-bottle.webp",
+    twitterHandle: "@cairnvoor_house",
+    twitterCard: "summary_large_image",
+    locale: "en_GB",
+    pages: {
+      home: {
+        title: "CAIRNVOOR | The Art of Time — Luxury Scotch Whisky",
+        description:
+          "Some spirits are made to be remembered. Enter the Cairnvoor House digital showcase of unhurried Scotch whisky craftsmanship.",
+        ogTitle: "CAIRNVOOR — The Art of Time",
+        ogDescription:
+          "A cinematic luxury Scotch whisky brand showcase celebrating patient maturation, copper stills, and amber craft.",
+        ogImage: "/images/hero-bottle.webp",
+        canonicalPath: "/",
+      },
+      about: {
+        title: "About & Craftsmanship",
+        description:
+          "Discover the philosophy, copper distillation stages, and fictional Highland provenance behind Cairnvoor Scotch Whisky House.",
+        ogTitle: "About Cairnvoor — Craftsmanship & Heritage",
+        ogDescription:
+          "Inside our unhurried four-stage discipline: barley, copper distillation, dunnage oak maturation, and hand selection.",
+        ogImage: "/images/craft-distillation.webp",
+        canonicalPath: "/about",
+      },
+      products: {
+        title: "The Collection",
+        description:
+          "Browse Cairnvoor’s curated archive of fictional single malt, cask strength, and peated Scotch whisky expressions.",
+        ogTitle: "The Cairnvoor Collection — Whisky Expressions",
+        ogDescription:
+          "Explore tasting notes, aroma profiles, and detailed craftsmanship studies across our signature expressions.",
+        ogImage: "/images/product-sovereign.webp",
+        canonicalPath: "/products",
+      },
+      contact: {
+        title: "Contact & Inquiries",
+        description:
+          "Connect with the Cairnvoor House concierge desk for editorial requests, hospitality inquiries, and private tasting correspondence.",
+        ogTitle: "Contact Cairnvoor House",
+        ogDescription:
+          "Reach our correspondence desk or prepare a direct inquiry regarding the Cairnvoor whisky showcase.",
+        ogImage: "/images/contact-lounge.webp",
+        canonicalPath: "/contact",
+      },
+    },
+  },
+};
