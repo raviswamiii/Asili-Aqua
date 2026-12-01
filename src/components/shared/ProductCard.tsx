@@ -1,9 +1,6 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { motion } from "motion/react";
 import type { WhiskyProduct } from "@/types/product";
 
 interface ProductCardProps {
@@ -28,11 +25,7 @@ export function ProductCard({
   ].filter(Boolean);
 
   const cardContent = (
-    <motion.article
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex h-full flex-col border border-[#B18A52]/20 bg-[#1B1814]/80 transition-colors duration-500 hover:border-[#B18A52]/55"
-    >
+    <article className="group relative flex h-full flex-col border border-[#B18A52]/20 bg-[#1B1814]/80 transition-colors duration-500 hover:border-[#B18A52]/65">
       {/* Consistent dark slate bottle stage */}
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#11100E] border-b border-[#B18A52]/15">
         <Image
@@ -40,7 +33,7 @@ export function ProductCard({
           alt={product.primaryImageAlt}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-          className="object-contain object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+          className="object-contain object-center"
         />
         <div
           aria-hidden="true"
@@ -66,15 +59,17 @@ export function ProductCard({
 
           {metaItems.length > 0 ? (
             <dl className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-[#B18A52]/15 pt-4 text-xs text-[#A69B89]">
-              {metaItems.slice(0, layoutVariant === "editorial" ? 2 : 3).map((item) => (
-                <div key={item} className="flex items-center gap-2">
-                  <span
-                    className="h-1 w-1 rounded-full bg-[#B18A52]/70"
-                    aria-hidden="true"
-                  />
-                  <dd>{item}</dd>
-                </div>
-              ))}
+              {metaItems
+                .slice(0, layoutVariant === "editorial" ? 2 : 3)
+                .map((item) => (
+                  <div key={item} className="flex items-center gap-2">
+                    <span
+                      className="h-1 w-1 rounded-full bg-[#B18A52]/70"
+                      aria-hidden="true"
+                    />
+                    <dd>{item}</dd>
+                  </div>
+                ))}
             </dl>
           ) : null}
         </div>
@@ -103,12 +98,15 @@ export function ProductCard({
           )}
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 
   if (href && !onExplore) {
     return (
-      <Link href={href} className="block h-full focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#D8C29B]">
+      <Link
+        href={href}
+        className="block h-full focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#D8C29B]"
+      >
         {cardContent}
       </Link>
     );

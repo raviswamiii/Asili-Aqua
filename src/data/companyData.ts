@@ -442,14 +442,14 @@ export const companyData: CompanyData = {
       heading: "Detail in light, glass, and amber.",
       description:
         "A closer sensory study of our flagship expression—where heavy flint glass, embossed crest paper, and long-rested spirit meet.",
-      macroImage: "/images/product-label-macro.webp",
+      macroImage: "/images/hero-bottle.webp",
       macroImageAlt:
-        "Macro study of Cairnvoor luxury bottle shoulder, amber whisky, and embossed charcoal label",
+        "Complete Cairnvoor Sovereign Decanter illuminated by warm amber reflections on dark slate",
       video: {
-        src: "/videos/product-showcase-loop.mp4",
-        poster: "/images/product-label-macro.webp",
-        mobileFallbackImage: "/images/product-label-macro.webp",
-        alt: "Slow macro light movement across the flagship Cairnvoor bottle",
+        src: "/videos/hero-bottle-loop.mp4",
+        poster: "/images/hero-bottle.webp",
+        mobileFallbackImage: "/images/hero-bottle.webp",
+        alt: "Warm candlelit study of the flagship Cairnvoor Sovereign Decanter",
       },
       featuredProductSlug: "cairnvoor-sovereign-decanter",
     },

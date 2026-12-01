@@ -1,15 +1,11 @@
-"use client";
-
 import Image from "next/image";
-import { useRef } from "react";
 import { companyData } from "@/data/companyData";
 import { productsData } from "@/data/productsData";
-import { registerGsap } from "@/animations/gsapConfig";
-import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
 import { Container } from "@/components/shared/Container";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { VideoBackground } from "@/components/shared/VideoBackground";
 import { Button } from "@/components/shared/Button";
+import { SectionTransition } from "@/components/shared/SectionTransition";
 
 export function SignatureShowcaseSection() {
   const { signatureShowcase, collection } = companyData.productsPage;
@@ -17,95 +13,32 @@ export function SignatureShowcaseSection() {
     productsData.find((p) => p.slug === signatureShowcase.featuredProductSlug) ??
     productsData[0];
 
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const bottleCardRef = useRef<HTMLDivElement | null>(null);
-  const macroFrameRef = useRef<HTMLDivElement | null>(null);
-
-  useIsomorphicLayoutEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReduced) return;
-
-    const gsap = registerGsap();
-    const mm = gsap.matchMedia();
-
-    mm.add("(min-width: 1024px)", () => {
-      if (bottleCardRef.current) {
-        gsap.fromTo(
-          bottleCardRef.current,
-          { y: 16 },
-          {
-            y: -12,
-            ease: "none",
-            scrollTrigger: {
-              trigger: section,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
-            },
-          }
-        );
-      }
-
-      if (macroFrameRef.current) {
-        gsap.fromTo(
-          macroFrameRef.current,
-          { scale: 1.03 },
-          {
-            scale: 1,
-            duration: 1,
-            ease: "power2.out",
-            clearProps: "transform",
-            scrollTrigger: {
-              trigger: macroFrameRef.current,
-              start: "top 90%",
-              once: true,
-            },
-          }
-        );
-      }
-    });
-
-    return () => mm.revert();
-  }, []);
-
   if (!featured) return null;
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative border-t border-[#B18A52]/15 bg-[#1B1814] py-24 sm:py-32 lg:py-40 overflow-hidden"
-    >
+    <section className="relative border-t border-[#B18A52]/15 bg-[#1B1814] py-24 sm:py-32 lg:py-40 overflow-hidden">
       <Container size="wide">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14 items-center">
-          {/* Left: Macro Video + Bottle Portrait */}
-          <div className="lg:col-span-6 space-y-6">
-            <div
-              ref={macroFrameRef}
-              className="relative aspect-[4/3] w-full overflow-hidden border border-[#B18A52]/25 bg-[#11100E]"
-            >
+          {/* Left: Full Uncropped Flagship Bottle & Studio Detail */}
+          <SectionTransition className="lg:col-span-6 space-y-6">
+            <div className="relative aspect-[16/9] w-full overflow-hidden border border-[#B18A52]/25 bg-[#11100E]">
               <VideoBackground
                 src={signatureShowcase.video.src}
                 poster={signatureShowcase.video.poster}
                 mobileFallbackImage={signatureShowcase.video.mobileFallbackImage}
                 alt={signatureShowcase.macroImageAlt}
+                objectFit="contain"
+                objectPosition="object-center"
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-6 items-center">
-              <div
-                ref={bottleCardRef}
-                className="relative aspect-[3/4] overflow-hidden border border-[#B18A52]/20 bg-[#11100E]"
-              >
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+              <div className="relative aspect-[3/4] overflow-hidden border border-[#B18A52]/20 bg-[#11100E]">
                 <Image
                   src={featured.bottleImage}
                   alt={featured.primaryImageAlt}
                   fill
-                  sizes="(max-width: 1024px) 50vw, 24vw"
+                  sizes="(max-width: 1024px) 100vw, 24vw"
                   className="object-contain object-center"
                 />
               </div>
@@ -123,10 +56,10 @@ export function SignatureShowcaseSection() {
                 ) : null}
               </div>
             </div>
-          </div>
+          </SectionTransition>
 
           {/* Right: Editorial Character & Tasting Notes */}
-          <div className="lg:col-span-6 space-y-8">
+          <SectionTransition delay={0.08} className="lg:col-span-6 space-y-8">
             <SectionHeading
               eyebrow={signatureShowcase.eyebrow}
               heading={signatureShowcase.heading}
@@ -173,7 +106,7 @@ export function SignatureShowcaseSection() {
                 {collection.modalLabels.inquireCta}
               </Button>
             </div>
-          </div>
+          </SectionTransition>
         </div>
       </Container>
     </section>
