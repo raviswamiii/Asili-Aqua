@@ -129,28 +129,12 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       aria-label={hero.eyebrow}
-      className="relative lg:min-h-[100svh] flex flex-col justify-start gap-8 lg:gap-0 lg:justify-center overflow-hidden bg-[#11100E] pt-20 pb-14 sm:pb-20 lg:py-28"
+      className="relative mt-[68px] sm:mt-[76px] lg:mt-0 aspect-[16/9] lg:aspect-auto lg:min-h-[100svh] flex items-center overflow-hidden bg-[#11100E] py-4 sm:py-8 lg:py-28"
     >
-      {/* Mobile & Tablet Clean Stacked Cinema Bottle */}
-      <div className="relative aspect-[16/9] w-full overflow-hidden lg:hidden bg-[#11100E]">
-        <Image
-          src={hero.image}
-          alt={hero.imageAlt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-contain object-center"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#11100E] via-transparent to-[#11100E]/35"
-        />
-      </div>
-
-      {/* Desktop Full-Screen Right-Aligned Bottle Campaign Layer */}
+      {/* Full-Screen Right-Aligned Bottle Campaign Layer */}
       <div
         ref={mediaParallaxRef}
-        className="hidden lg:block absolute inset-0 will-change-transform"
+        className="absolute inset-0 will-change-transform"
       >
         <div
           ref={mediaLayerRef}
@@ -166,29 +150,29 @@ export function HeroSection() {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#11100E] via-[#11100E]/55 to-transparent"
+            className="absolute inset-0 bg-gradient-to-r from-[#11100E]/92 via-[#11100E]/58 lg:from-[#11100E] lg:via-[#11100E]/55 to-transparent"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#11100E] via-[#11100E]/30 to-[#11100E]/45"
+            className="absolute inset-0 bg-gradient-to-t from-[#11100E]/80 via-transparent lg:from-[#11100E] lg:via-[#11100E]/30 to-[#11100E]/35 lg:to-[#11100E]/45"
           />
         </div>
       </div>
 
       {/* Left Negative Space Editorial Copy */}
-      <Container size="wide" className="relative z-10 mt-4 lg:mt-0">
-        <div className="max-w-2xl">
+      <Container size="wide" className="relative z-10">
+        <div className="max-w-[58%] sm:max-w-[60%] md:max-w-md lg:max-w-2xl">
           <p
             ref={eyebrowRef}
-            className="text-eyebrow text-[#B18A52] mb-4 sm:mb-5 inline-flex items-center gap-3"
+            className="text-[9px] sm:text-[11px] lg:text-eyebrow tracking-[0.18em] sm:tracking-[0.24em] uppercase font-medium text-[#B18A52] mb-1.5 sm:mb-3 lg:mb-5 inline-flex items-center gap-2 sm:gap-3"
           >
-            <span className="h-px w-8 bg-[#B18A52]/70" aria-hidden="true" />
+            <span className="h-px w-4 sm:w-8 bg-[#B18A52]/70" aria-hidden="true" />
             <span>{hero.eyebrow}</span>
           </p>
 
-          <h1 className="text-hero text-[#F2EBDD]">
+          <h1 className="font-editorial font-normal tracking-[-0.02em] leading-[0.98] text-[1.45rem] sm:text-4xl md:text-5xl lg:text-[clamp(3rem,7.2vw,7rem)] lg:leading-[0.94] text-[#F2EBDD]">
             {hero.headlineLines.map((line, index) => (
-              <span key={line} className="block overflow-hidden pb-1">
+              <span key={line} className="block overflow-hidden pb-0.5 sm:pb-1">
                 <span
                   ref={(el) => {
                     lineRefs.current[index] = el;
@@ -203,21 +187,21 @@ export function HeroSection() {
 
           <p
             ref={supportingRef}
-            className="mt-5 sm:mt-6 font-editorial italic text-2xl sm:text-3xl text-[#D8C29B] leading-snug"
+            className="mt-1.5 sm:mt-3 lg:mt-6 font-editorial italic text-xs sm:text-lg md:text-2xl lg:text-3xl text-[#D8C29B] leading-snug"
           >
             {hero.supportingHeadline}
           </p>
 
           <p
             ref={bodyRef}
-            className="mt-3 sm:mt-4 max-w-md text-sm sm:text-base leading-relaxed text-[#A69B89]"
+            className="hidden sm:block mt-2.5 lg:mt-4 max-w-sm lg:max-w-md text-xs md:text-sm lg:text-base leading-relaxed text-[#F2EBDD]/80 lg:text-[#A69B89]"
           >
             {hero.description}
           </p>
 
           <div
             ref={ctaRef}
-            className="mt-7 sm:mt-9 flex flex-wrap items-center gap-4"
+            className="hidden md:flex mt-5 lg:mt-9 flex-wrap items-center gap-4"
           >
             <Button href={hero.primaryCta.href} variant="primary" showArrow>
               {hero.primaryCta.label}

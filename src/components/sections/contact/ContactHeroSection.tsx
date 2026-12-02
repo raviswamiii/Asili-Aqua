@@ -35,7 +35,7 @@ export function ContactHeroSection() {
     <section
       ref={sectionRef}
       aria-label={hero.eyebrow}
-      className="relative min-h-[92svh] sm:min-h-[100svh] flex items-center overflow-hidden bg-[#11100E] pt-28 pb-16 sm:py-28"
+      className="relative mt-[68px] sm:mt-[76px] lg:mt-0 aspect-[16/9] lg:aspect-auto lg:min-h-[100svh] flex items-center overflow-hidden bg-[#11100E] py-4 sm:py-8 lg:py-28"
     >
       {/* Background Image with Home-Matched Reveal & Scroll Parallax */}
       <div
@@ -52,15 +52,15 @@ export function ContactHeroSection() {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center"
+            className="object-contain object-right lg:object-cover lg:object-center"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#11100E] via-[#11100E]/45 to-[#11100E]/35"
+            className="absolute inset-0 bg-gradient-to-t from-[#11100E]/80 via-transparent to-[#11100E]/35 lg:from-[#11100E] lg:via-[#11100E]/45 lg:to-[#11100E]/35"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#11100E]/90 via-[#11100E]/45 to-transparent"
+            className="absolute inset-0 bg-gradient-to-r from-[#11100E]/92 via-[#11100E]/58 lg:from-[#11100E]/90 lg:via-[#11100E]/45 to-transparent"
           />
         </div>
       </div>
@@ -68,14 +68,14 @@ export function ContactHeroSection() {
       <HeroAmbientChrome />
 
       <Container size="wide" className="relative z-10">
-        <div className="max-w-2xl pl-6 sm:pl-8">
+        <div className="max-w-[58%] sm:max-w-[60%] md:max-w-md lg:max-w-2xl pl-0 sm:pl-2 lg:pl-8">
           <p
             ref={(el) => {
               staggerItemsRef.current[0] = el;
             }}
-            className="text-eyebrow text-[#B18A52] mb-4 inline-flex items-center gap-3"
+            className="text-[9px] sm:text-[11px] lg:text-eyebrow tracking-[0.18em] sm:tracking-[0.24em] uppercase font-medium text-[#B18A52] mb-1.5 sm:mb-3 lg:mb-4 inline-flex items-center gap-2 sm:gap-3"
           >
-            <span className="h-px w-8 bg-[#B18A52]/75" aria-hidden="true" />
+            <span className="h-px w-4 sm:w-8 bg-[#B18A52]/75" aria-hidden="true" />
             <span>{hero.eyebrow}</span>
           </p>
 
@@ -83,7 +83,7 @@ export function ContactHeroSection() {
             ref={(el) => {
               staggerItemsRef.current[1] = el;
             }}
-            className="font-editorial font-normal tracking-[-0.02em] text-4xl sm:text-6xl lg:text-[4.5rem] leading-[1.03] text-[#F2EBDD]"
+            className="font-editorial font-normal tracking-[-0.02em] text-[1.45rem] sm:text-4xl md:text-5xl lg:text-[4.5rem] leading-[1.03] text-[#F2EBDD]"
           >
             {hero.heading}
           </h1>
@@ -92,7 +92,7 @@ export function ContactHeroSection() {
             ref={(el) => {
               staggerItemsRef.current[2] = el;
             }}
-            className="mt-5 font-editorial italic text-xl sm:text-2xl text-[#D8C29B]"
+            className="mt-1.5 sm:mt-3 lg:mt-5 font-editorial italic text-xs sm:text-lg lg:text-2xl text-[#D8C29B] leading-snug"
           >
             {introduction.heading}
           </p>
@@ -101,7 +101,7 @@ export function ContactHeroSection() {
             ref={(el) => {
               staggerItemsRef.current[3] = el;
             }}
-            className="mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-[#A69B89]"
+            className="hidden sm:block mt-2.5 lg:mt-3 max-w-md lg:max-w-xl text-xs md:text-sm lg:text-base leading-relaxed text-[#F2EBDD]/80 lg:text-[#A69B89]"
           >
             {hero.description}
           </p>
@@ -110,7 +110,7 @@ export function ContactHeroSection() {
             ref={(el) => {
               staggerItemsRef.current[4] = el;
             }}
-            className="mt-7 flex flex-wrap items-center gap-4"
+            className="hidden md:flex mt-5 lg:mt-7 flex-wrap items-center gap-4"
           >
             <Button onClick={scrollToForm} variant="primary" showArrow>
               {form.heading}

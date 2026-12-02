@@ -76,7 +76,7 @@ export const companyData: CompanyData = {
   },
   home: {
     hero: {
-      eyebrow: "Fictional Single Malt Reserve",
+      eyebrow: "Single Malt Reserve",
       headlineLines: ["THE ART", "OF TIME"],
       supportingHeadline: "Some spirits are made to be remembered.",
       description:
