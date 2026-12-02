@@ -58,12 +58,21 @@ export function ProductDetailModal({
         : [];
 
   const activePhoto = gallery[activeImageIndex] ?? gallery[0];
-  const galleryFrameWidth =
+  const [modalMaxWidth, galleryFrameWidth] =
     gallery.length <= 1
-      ? "w-[min(100%,calc((88svh-4rem)*0.75))]"
+      ? [
+          "max-w-[min(30rem,calc((88svh-4rem)*0.75+2.75rem))] md:max-w-6xl",
+          "w-full md:w-[min(100%,calc((88svh-4rem)*0.75))]",
+        ]
       : gallery.length <= 3
-        ? "w-[min(100%,calc((88svh-4.5rem)*0.5625))]"
-        : "w-[min(100%,calc((88svh-5.5rem)*0.45))]";
+        ? [
+            "max-w-[min(30rem,calc((88svh-4.5rem)*0.5625+2.75rem))] md:max-w-6xl",
+            "w-full md:w-[min(100%,calc((88svh-4.5rem)*0.5625))]",
+          ]
+        : [
+            "max-w-[min(30rem,calc((88svh-5.5rem)*0.45+2.75rem))] md:max-w-6xl",
+            "w-full md:w-[min(100%,calc((88svh-5.5rem)*0.45))]",
+          ];
 
   const optionalSpecs = product
     ? [
@@ -99,7 +108,7 @@ export function ProductDetailModal({
             exit={{ opacity: 0, y: 12, scale: 0.99 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             onClick={(event) => event.stopPropagation()}
-            className="relative my-auto w-full max-w-6xl max-h-[90svh] overflow-y-auto md:overflow-hidden overscroll-contain border border-[#B18A52]/35 bg-[#1B1814] text-[#F2EBDD] shadow-2xl"
+            className={`relative my-auto w-full ${modalMaxWidth} max-h-[90svh] overflow-y-auto md:overflow-hidden overscroll-contain border border-[#B18A52]/35 bg-[#1B1814] text-[#F2EBDD] shadow-2xl`}
           >
             {/* Close Button */}
             <div className="sticky top-0 z-20 flex h-0 justify-end overflow-visible pointer-events-none">
