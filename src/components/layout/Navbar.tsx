@@ -1,12 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { companyData } from "@/data/companyData";
-import { BrandLogo } from "@/components/shared/BrandLogo";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -45,18 +45,35 @@ export function Navbar() {
             : "bg-[#11100E] lg:bg-transparent lg:bg-gradient-to-b lg:from-[#11100E]/85 lg:via-[#11100E]/45 lg:to-transparent lg:py-5"
         }`}
       >
-        <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
           <Link
             href="/"
             aria-label={companyData.brand.logo.alt}
             className="relative z-50 inline-flex items-center focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#D8C29B]"
           >
-            <BrandLogo compact />
+            <span className="font-editorial tracking-[0.22em] text-[#F2EBDD] uppercase whitespace-nowrap text-lg sm:text-xl md:text-[1.35rem] lg:text-2xl leading-none">
+              {companyData.brand.logo.wordmark}
+            </span>
+          </Link>
+
+          <Link
+            href="/"
+            aria-label={`${companyData.brand.logo.wordmark} home`}
+            className="relative z-50 inline-flex shrink-0 items-center justify-center focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#D8C29B]"
+          >
+            <Image
+              src="/images/brand-logo.png"
+              alt={companyData.brand.logo.alt}
+              width={357}
+              height={499}
+              priority
+              className="h-9 sm:h-10 md:h-11 lg:h-12 w-auto shrink-0 object-contain"
+            />
           </Link>
 
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-6 lg:gap-9 md:ml-auto"
+            className="hidden md:flex items-center gap-6 lg:gap-9"
           >
             {items.map((item) => {
               const isActive =
