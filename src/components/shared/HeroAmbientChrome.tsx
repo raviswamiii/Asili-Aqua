@@ -1,25 +1,14 @@
 import type { HeritageHighlight } from "@/types/company";
 
 /**
- * Subtle warm amber radial aura and delicate architectural bronze corner accents
- * shared across subpage hero sections for editorial depth.
+ * Subtle warm amber radial aura shared across subpage hero sections for editorial depth.
  */
 export function HeroAmbientChrome() {
   return (
-    <>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-1/2 h-[34rem] w-[34rem] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(177,138,82,0.14)_0%,transparent_68%)] blur-2xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none hidden lg:block absolute top-28 right-10 h-10 w-10 border-t border-r border-[#B18A52]/25"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none hidden lg:block absolute bottom-10 left-10 h-10 w-10 border-b border-l border-[#B18A52]/25"
-      />
-    </>
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute -right-24 top-1/2 h-[34rem] w-[34rem] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(177,138,82,0.14)_0%,transparent_68%)] blur-2xl"
+    />
   );
 }
 
