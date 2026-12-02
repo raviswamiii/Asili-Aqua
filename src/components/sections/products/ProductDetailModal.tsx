@@ -109,7 +109,7 @@ export function ProductDetailModal({
 
             <div className="grid grid-cols-1 lg:grid-cols-12">
               {/* Left Gallery Column */}
-              <div className="lg:col-span-5 bg-[#11100E] p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#B18A52]/20">
+              <div className="lg:col-span-5 bg-[#11100E] p-6 sm:p-8 flex flex-col justify-start border-b lg:border-b-0 lg:border-r border-[#B18A52]/20">
                 <div className="relative aspect-[3/4] w-full mx-auto overflow-hidden border border-[#B18A52]/20 bg-[#11100E]">
                   {activePhoto ? (
                     <Image
@@ -122,17 +122,8 @@ export function ProductDetailModal({
                   ) : null}
                 </div>
 
-                {activePhoto?.caption ? (
-                  <p className="mt-3 text-xs tracking-[0.14em] uppercase text-[#A69B89]">
-                    {activePhoto.caption}
-                  </p>
-                ) : null}
-
                 {gallery.length > 1 ? (
-                  <div className="mt-5">
-                    <p className="text-[10px] tracking-[0.22em] uppercase text-[#B18A52] mb-2.5">
-                      {modalLabels.gallery}
-                    </p>
+                  <div className="mt-4">
                     <div className="grid grid-cols-3 gap-2.5">
                       {gallery.map((item, idx) => (
                         <button
