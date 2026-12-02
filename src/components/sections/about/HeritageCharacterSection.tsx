@@ -8,7 +8,7 @@ export function HeritageCharacterSection() {
   const { heritageCharacter } = companyData.about;
 
   return (
-    <section className="relative border-t border-[#B18A52]/15 bg-[#1B1814] py-24 sm:py-32 lg:py-40">
+    <section className="relative border-t border-[#B18A52]/15 bg-[#1B1814] py-20 sm:py-28 lg:py-36">
       <Container size="wide">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-center">
           <SectionTransition className="lg:col-span-6 space-y-6">
@@ -17,19 +17,9 @@ export function HeritageCharacterSection() {
               heading={heritageCharacter.heading}
             />
 
-            <p className="text-xs tracking-[0.2em] uppercase text-[#D8C29B]">
-              {heritageCharacter.originTitle}
-            </p>
-
-            <p className="text-sm sm:text-base leading-relaxed text-[#F2EBDD]/90">
+            <p className="text-sm sm:text-base leading-relaxed text-[#A69B89] max-w-xl">
               {heritageCharacter.originDescription}
             </p>
-
-            <div className="space-y-4 text-sm sm:text-base leading-relaxed text-[#A69B89]">
-              {heritageCharacter.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
 
             <div className="grid grid-cols-1 gap-5 border-t border-[#B18A52]/20 pt-6 sm:grid-cols-3">
               {heritageCharacter.metrics.map((metric) => (
@@ -41,10 +31,6 @@ export function HeritageCharacterSection() {
                 </div>
               ))}
             </div>
-
-            <p className="text-xs text-[#A69B89]/75 border-l border-[#B18A52]/30 pl-4">
-              {heritageCharacter.placeholderDisclaimer}
-            </p>
           </SectionTransition>
 
           <div className="lg:col-span-6">
