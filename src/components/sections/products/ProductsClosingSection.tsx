@@ -1,43 +1,39 @@
+import Image from "next/image";
 import { companyData } from "@/data/companyData";
 import { Container } from "@/components/shared/Container";
-import { SectionHeading } from "@/components/shared/SectionHeading";
-import { ImageReveal } from "@/components/shared/ImageReveal";
-import { Button } from "@/components/shared/Button";
 import { SectionTransition } from "@/components/shared/SectionTransition";
 
 export function ProductsClosingSection() {
   const { closing } = companyData.productsPage;
 
   return (
-    <section className="relative border-t border-[#B18A52]/15 bg-[#11100E] py-24 sm:py-32">
-      <Container size="wide">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-center">
-          <SectionTransition className="lg:col-span-7">
-            <SectionHeading
-              eyebrow={closing.eyebrow}
-              heading={closing.heading}
-              description={closing.description}
-            />
+    <section className="relative overflow-hidden border-t border-[#B18A52]/15 bg-[#11100E] py-28 sm:py-36 lg:py-44">
+      <div className="absolute inset-0">
+        <Image
+          src={closing.image}
+          alt={closing.imageAlt}
+          fill
+          sizes="100vw"
+          className="object-cover opacity-55"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-[#11100E] via-[#11100E]/65 to-[#1B1814]"
+        />
+      </div>
 
-            <div className="mt-9 flex flex-wrap gap-4">
-              <Button href={closing.primaryCta.href} variant="primary" showArrow>
-                {closing.primaryCta.label}
-              </Button>
-              <Button href={closing.secondaryCta.href} variant="secondary">
-                {closing.secondaryCta.label}
-              </Button>
-            </div>
-          </SectionTransition>
+      <Container size="wide" className="relative z-10 text-center">
+        <SectionTransition>
+          <p className="text-eyebrow text-[#B18A52] mb-5">{closing.eyebrow}</p>
 
-          <div className="lg:col-span-5">
-            <ImageReveal
-              src={closing.image}
-              alt={closing.imageAlt}
-              aspectClass="aspect-[3/4]"
-              sizes="(max-width: 1024px) 100vw, 40vw"
-            />
-          </div>
-        </div>
+          <h2 className="text-section text-[#F2EBDD] lg:whitespace-nowrap">
+            {closing.heading}
+          </h2>
+
+          <p className="mx-auto mt-6 max-w-xl text-sm sm:text-base leading-relaxed text-[#A69B89]">
+            {closing.description}
+          </p>
+        </SectionTransition>
       </Container>
     </section>
   );

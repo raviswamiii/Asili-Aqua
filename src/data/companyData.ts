@@ -64,12 +64,12 @@ export const companyData: CompanyData = {
     items: [
       { label: "Home", href: "/" },
       { label: "About", href: "/about" },
-      { label: "Products", href: "/products" },
+      { label: "Collection", href: "/collection" },
       { label: "Contact", href: "/contact" },
     ],
     cta: {
       label: "The Collection",
-      href: "/products",
+      href: "/collection",
     },
     mobileOpenLabel: "Open navigation menu",
     mobileCloseLabel: "Close navigation menu",
@@ -86,7 +86,7 @@ export const companyData: CompanyData = {
         "Cairnvoor faceted crystal Scotch whisky decanter and cut crystal rocks glass on dark slate with golden light beams beside an oak barrel",
       primaryCta: {
         label: "Explore Collection",
-        href: "/products",
+        href: "/collection",
       },
       secondaryCta: {
         label: "Our Craft",
@@ -115,7 +115,7 @@ export const companyData: CompanyData = {
         "Each release represents a distinct dialogue between spirit weight, cask wood, and time in warehouse silence.",
       cta: {
         label: "View Full Collection",
-        href: "/products",
+        href: "/collection",
       },
       exploreActionLabel: "Explore Expression",
     },
@@ -233,7 +233,7 @@ export const companyData: CompanyData = {
         "Golden amber light rippling across dark obsidian stone in deep shadow",
       primaryCta: {
         label: "Explore the Collection",
-        href: "/products",
+        href: "/collection",
       },
       secondaryCta: {
         label: "Arrange an Inquiry",
@@ -361,14 +361,14 @@ export const companyData: CompanyData = {
     },
     closing: {
       eyebrow: "Continue the Journey",
-      heading: "Discover the expressions shaped by this house.",
+      heading: "Expressions shaped by this house.",
       description:
         "Explore each bottling’s sensory profile, wood lineage, and tasting character.",
       image: "/images/closing-atmosphere.webp",
       imageAlt: "Rippling golden whisky reflection in deep dark slate shadow",
       cta: {
         label: "View Collection",
-        href: "/products",
+        href: "/collection",
       },
     },
   },
@@ -418,18 +418,19 @@ export const companyData: CompanyData = {
       heading: "Detail in light, glass, and amber.",
       description:
         "A closer sensory study of our flagship expression—where heavy flint glass, embossed crest paper, and long-rested spirit meet.",
-      macroImage: "/images/hero-bottle.webp",
+      macroImage: "/images/showcase-amber.webp",
       macroImageAlt:
-        "Complete Cairnvoor Sovereign Decanter illuminated by warm amber reflections on dark slate",
+        "Macro study of faceted crystal decanter glass and crystal stopper catching warm amber light over dark charred oak",
       featuredProductSlug: "cairnvoor-sovereign-decanter",
     },
     closing: {
       eyebrow: "House Concierge",
-      heading: "Wish to learn more about our archive?",
+      heading: "Wish to explore our archive?",
       description:
         "Cairnvoor does not sell spirits online. For editorial, hospitality, or private house inquiries, reach our team directly.",
-      image: "/images/tasting-glass.webp",
-      imageAlt: "Crystal whisky tumbler with golden amber dram on dark walnut",
+      image: "/images/closing-atmosphere.webp",
+      imageAlt:
+        "Golden amber light rippling across dark obsidian stone in deep shadow",
       primaryCta: {
         label: "Contact the House",
         href: "/contact",
@@ -526,7 +527,7 @@ export const companyData: CompanyData = {
     socialHeading: "Channels",
     legalLinks: [
       { label: "House Overview", href: "/about" },
-      { label: "Expression Archive", href: "/products" },
+      { label: "The Collection", href: "/collection" },
       { label: "Private Inquiry", href: "/contact" },
     ],
     copyrightPrefix: "©",
@@ -590,7 +591,7 @@ export const companyData: CompanyData = {
         ogDescription:
           "Explore tasting notes, aroma profiles, and detailed craftsmanship studies across our signature expressions.",
         ogImage: "/images/product-sovereign.webp",
-        canonicalPath: "/products",
+        canonicalPath: "/collection",
       },
       contact: {
         title: "Contact & Inquiries",

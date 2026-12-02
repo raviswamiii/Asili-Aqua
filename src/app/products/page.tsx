@@ -1,19 +1,5 @@
-import type { Metadata } from "next";
-import { buildPageMetadata } from "@/lib/metadata";
-import { ProductsHeroSection } from "@/components/sections/products/ProductsHeroSection";
-import { ProductsCatalogSections } from "@/components/sections/products/ProductsCatalogSections";
-import { SignatureShowcaseSection } from "@/components/sections/products/SignatureShowcaseSection";
-import { ProductsClosingSection } from "@/components/sections/products/ProductsClosingSection";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = buildPageMetadata("products");
-
-export default function ProductsPage() {
-  return (
-    <>
-      <ProductsHeroSection />
-      <ProductsCatalogSections />
-      <SignatureShowcaseSection />
-      <ProductsClosingSection />
-    </>
-  );
+export default function ProductsRedirectPage() {
+  redirect("/collection");
 }

@@ -45,7 +45,7 @@ export function SignatureCollectionSection() {
                 <ProductCard
                   product={product}
                   exploreLabel={signatureCollection.exploreActionLabel}
-                  href={`/products?expression=${product.slug}`}
+                  href={`/collection?expression=${product.slug}`}
                   layoutVariant="editorial"
                 />
               </SectionTransition>

@@ -30,7 +30,7 @@ function ExpressionQueryModal({
       product={matchedProduct}
       onClose={() => {
         if (querySlug) {
-          router.replace("/products", { scroll: false });
+          router.replace("/collection", { scroll: false });
         }
       }}
     />

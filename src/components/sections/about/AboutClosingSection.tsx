@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { companyData } from "@/data/companyData";
 import { Container } from "@/components/shared/Container";
-import { Button } from "@/components/shared/Button";
 import { SectionTransition } from "@/components/shared/SectionTransition";
 
 export function AboutClosingSection() {
@@ -23,20 +22,15 @@ export function AboutClosingSection() {
         />
       </div>
 
-      <Container size="narrow" className="relative z-10 text-center">
+      <Container size="wide" className="relative z-10 text-center">
         <SectionTransition>
           <p className="text-eyebrow text-[#B18A52] mb-4">{closing.eyebrow}</p>
-          <h2 className="text-section text-[#F2EBDD] text-balance">
+          <h2 className="text-section text-[#F2EBDD] lg:whitespace-nowrap">
             {closing.heading}
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-sm sm:text-base text-[#A69B89] leading-relaxed">
             {closing.description}
           </p>
-          <div className="mt-9 flex justify-center">
-            <Button href={closing.cta.href} variant="primary" showArrow>
-              {closing.cta.label}
-            </Button>
-          </div>
         </SectionTransition>
       </Container>
     </section>

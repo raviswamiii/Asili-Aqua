@@ -26,7 +26,7 @@ export function SignatureShowcaseSection() {
                 alt={signatureShowcase.macroImageAlt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 48vw"
-                className="object-contain object-center"
+                className="object-cover object-center"
               />
             </div>
 
