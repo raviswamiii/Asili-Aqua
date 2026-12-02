@@ -45,18 +45,6 @@ export function HeritageOriginSection() {
           </div>
         </SectionTransition>
 
-        {/* Architectural Highlights & Honest Placeholder Note */}
-        <SectionTransition className="mt-10 grid grid-cols-1 gap-6 border-t border-[#B18A52]/20 pt-8 sm:grid-cols-3">
-          {heritageOrigin.highlights.map((item) => (
-            <div key={item.label} className="space-y-1.5">
-              <p className="text-eyebrow text-[#B18A52]">{item.label}</p>
-              <p className="font-editorial text-2xl sm:text-3xl text-[#F2EBDD]">
-                {item.value}
-              </p>
-            </div>
-          ))}
-        </SectionTransition>
-
         <p className="mt-8 text-xs text-[#A69B89]/75">
           {heritageOrigin.originNote}
         </p>

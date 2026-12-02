@@ -141,7 +141,6 @@ export interface CompanyData {
       originNote: string;
       image: string;
       imageAlt: string;
-      highlights: HeritageHighlight[];
     };
     tastingExperience: {
       eyebrow: string;

@@ -186,11 +186,6 @@ export const companyData: CompanyData = {
       image: "/images/heritage-highlands.webp",
       imageAlt:
         "Misty highland glen at dusk with a stone and slate distillery beside a dark loch",
-      highlights: [
-        { label: "Estate Placeholder", value: "Glenvoor Valley" },
-        { label: "Warehouse Style", value: "Stone Dunnage" },
-        { label: "Character Focus", value: "Natural Colour" },
-      ],
     },
     tastingExperience: {
       eyebrow: "The Tasting Experience",
