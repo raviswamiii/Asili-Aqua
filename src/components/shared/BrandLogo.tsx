@@ -15,21 +15,40 @@ export function BrandLogo({
   const { logo } = companyData.brand;
 
   return (
-    <span className={`inline-flex items-center ${className}`}>
+    <span
+      className={`inline-flex items-center ${
+        compact ? "gap-2.5 sm:gap-3" : "gap-3.5"
+      } ${className}`}
+    >
       <Image
         src="/images/brand-logo.png"
         alt={logo.alt}
         width={357}
         height={499}
         priority={compact}
-        className={
+        className={`shrink-0 w-auto object-contain ${
           compact
-            ? "h-8 sm:h-9 md:h-10 lg:h-11 w-auto object-contain"
+            ? "h-8 sm:h-9 md:h-10 lg:h-11"
             : showSubmark
-              ? "h-16 sm:h-[72px] w-auto object-contain"
-              : "h-14 sm:h-16 w-auto object-contain"
-        }
+              ? "h-14 sm:h-16"
+              : "h-12 sm:h-14"
+        }`}
       />
+
+      <span className="flex flex-col leading-none text-left">
+        <span
+          className={`font-editorial tracking-[0.22em] text-[#F2EBDD] uppercase whitespace-nowrap ${
+            compact ? "text-base sm:text-lg lg:text-xl" : "text-lg sm:text-xl"
+          }`}
+        >
+          {logo.wordmark}
+        </span>
+        {showSubmark ? (
+          <span className="mt-1.5 text-[9px] tracking-[0.28em] text-[#A69B89] uppercase whitespace-nowrap">
+            {logo.submark}
+          </span>
+        ) : null}
+      </span>
     </span>
   );
 }
