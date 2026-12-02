@@ -45,11 +45,11 @@ export function Navbar() {
             : "bg-[#11100E] lg:bg-transparent lg:bg-gradient-to-b lg:from-[#11100E]/85 lg:via-[#11100E]/45 lg:to-transparent lg:py-5"
         }`}
       >
-        <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-2.5 sm:gap-3 lg:gap-4 px-5 sm:px-8 lg:px-12">
           <Link
             href="/"
             aria-label={companyData.brand.logo.alt}
-            className="relative z-50 inline-flex items-center focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#D8C29B]"
+            className="relative z-50 order-2 lg:order-1 mr-auto lg:mr-0 inline-flex items-center focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#D8C29B]"
           >
             <span className="font-editorial tracking-[0.22em] text-[#F2EBDD] uppercase whitespace-nowrap text-lg sm:text-xl md:text-[1.35rem] lg:text-2xl leading-none">
               {companyData.brand.logo.wordmark}
@@ -59,7 +59,7 @@ export function Navbar() {
           <Link
             href="/"
             aria-label={`${companyData.brand.logo.wordmark} home`}
-            className="relative z-50 inline-flex shrink-0 items-center justify-center focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#D8C29B]"
+            className="relative z-50 order-1 lg:order-2 inline-flex shrink-0 items-center justify-center focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#D8C29B]"
           >
             <Image
               src="/images/brand-logo.png"
@@ -73,7 +73,7 @@ export function Navbar() {
 
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-6 lg:gap-9"
+            className="hidden md:flex order-3 items-center gap-6 lg:gap-9"
           >
             {items.map((item) => {
               const isActive =
@@ -109,7 +109,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? mobileCloseLabel : mobileOpenLabel}
-            className="relative z-50 inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center border border-[#B18A52]/30 bg-[#1B1814]/70 text-[#F2EBDD] md:hidden cursor-pointer"
+            className="relative z-50 order-3 inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center border border-[#B18A52]/30 bg-[#1B1814]/70 text-[#F2EBDD] md:hidden cursor-pointer"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
