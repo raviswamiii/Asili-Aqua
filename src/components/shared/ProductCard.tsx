@@ -75,33 +75,31 @@ export function ProductCard({
         </div>
 
         <div className="mt-6 pt-2">
-          {onExplore ? (
-            <button
-              type="button"
-              onClick={() => onExplore(product)}
-              className="inline-flex items-center gap-3 text-xs tracking-[0.2em] uppercase text-[#D8C29B] group-hover:text-[#F2EBDD] transition-colors cursor-pointer min-h-[44px]"
-            >
-              <span>{exploreLabel}</span>
-              <ArrowRight
-                className="h-3.5 w-3.5 text-[#B18A52] transition-transform duration-300 group-hover:translate-x-1.5"
-                aria-hidden="true"
-              />
-            </button>
-          ) : (
-            <span className="inline-flex items-center gap-3 text-xs tracking-[0.2em] uppercase text-[#D8C29B] group-hover:text-[#F2EBDD] transition-colors min-h-[44px]">
-              <span>{exploreLabel}</span>
-              <ArrowRight
-                className="h-3.5 w-3.5 text-[#B18A52] transition-transform duration-300 group-hover:translate-x-1.5"
-                aria-hidden="true"
-              />
-            </span>
-          )}
+          <span className="inline-flex items-center gap-3 text-xs tracking-[0.2em] uppercase text-[#D8C29B] group-hover:text-[#F2EBDD] transition-colors min-h-[44px]">
+            <span>{exploreLabel}</span>
+            <ArrowRight
+              className="h-3.5 w-3.5 text-[#B18A52] transition-transform duration-300 group-hover:translate-x-1.5"
+              aria-hidden="true"
+            />
+          </span>
         </div>
       </div>
     </article>
   );
 
-  if (href && !onExplore) {
+  if (onExplore) {
+    return (
+      <button
+        type="button"
+        onClick={() => onExplore(product)}
+        className="block w-full h-full text-left cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#D8C29B]"
+      >
+        {cardContent}
+      </button>
+    );
+  }
+
+  if (href) {
     return (
       <Link
         href={href}

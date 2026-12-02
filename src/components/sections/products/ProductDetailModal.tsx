@@ -29,8 +29,11 @@ export function ProductDetailModal({
   useEffect(() => {
     if (!product) return;
 
-    const prevOverflow = document.body.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    document.documentElement.dataset.modalOpen = "true";
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -40,7 +43,9 @@ export function ProductDetailModal({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      delete document.documentElement.dataset.modalOpen;
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [product, onClose]);
@@ -73,20 +78,22 @@ export function ProductDetailModal({
           role="dialog"
           aria-modal="true"
           aria-labelledby="product-dossier-title"
+          data-lenis-prevent
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#11100E]/92 backdrop-blur-md p-4 sm:p-6 lg:p-10 overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#11100E]/92 backdrop-blur-md p-4 sm:p-6 lg:p-10 overflow-hidden"
         >
           <motion.div
+            data-lenis-prevent
             initial={{ opacity: 0, y: 18, scale: 0.99 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.99 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             onClick={(event) => event.stopPropagation()}
-            className="relative my-auto w-full max-w-5xl max-h-[90vh] overflow-y-auto border border-[#B18A52]/35 bg-[#1B1814] text-[#F2EBDD] shadow-2xl"
+            className="relative my-auto w-full max-w-5xl max-h-[90vh] overflow-y-auto overscroll-contain border border-[#B18A52]/35 bg-[#1B1814] text-[#F2EBDD] shadow-2xl"
           >
             {/* Close Button */}
             <button

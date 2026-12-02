@@ -31,7 +31,23 @@ export function SmoothScroll() {
     gsap.ticker.add(update);
     gsap.ticker.lagSmoothing(0);
 
+    const syncModalLock = () => {
+      if (document.documentElement.dataset.modalOpen === "true") {
+        lenis.stop();
+      } else {
+        lenis.start();
+      }
+    };
+
+    const observer = new MutationObserver(syncModalLock);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-modal-open"],
+    });
+    syncModalLock();
+
     return () => {
+      observer.disconnect();
       gsap.ticker.remove(update);
       lenis.destroy();
     };
