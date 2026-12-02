@@ -58,8 +58,9 @@ export function buildRootMetadata(): Metadata {
     description: seo.defaultDescription,
     applicationName: brand.name,
     icons: {
-      icon: brand.favicon,
+      icon: [{ url: brand.favicon, type: "image/png" }],
       shortcut: brand.favicon,
+      apple: brand.favicon,
     },
     openGraph: {
       type: "website",
