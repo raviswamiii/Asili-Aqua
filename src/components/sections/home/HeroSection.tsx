@@ -164,13 +164,13 @@ export function HeroSection() {
         <div className="max-w-[58%] sm:max-w-[60%] md:max-w-md lg:max-w-2xl">
           <p
             ref={eyebrowRef}
-            className="text-[9px] sm:text-[11px] lg:text-eyebrow tracking-[0.18em] sm:tracking-[0.24em] uppercase font-medium text-[#B18A52] mb-1.5 sm:mb-3 lg:mb-5 inline-flex items-center gap-2 sm:gap-3"
+            className="text-[10.5px] sm:text-[11px] lg:text-eyebrow tracking-[0.18em] sm:tracking-[0.24em] uppercase font-medium text-[#B18A52] mb-2.5 sm:mb-3 lg:mb-5 inline-flex items-center gap-2 sm:gap-3"
           >
             <span className="h-px w-4 sm:w-8 bg-[#B18A52]/70" aria-hidden="true" />
             <span>{hero.eyebrow}</span>
           </p>
 
-          <h1 className="font-editorial font-normal tracking-[-0.02em] leading-[0.98] text-[1.45rem] sm:text-4xl md:text-5xl lg:text-[clamp(3rem,7.2vw,7rem)] lg:leading-[0.94] text-[#F2EBDD]">
+          <h1 className="font-editorial font-normal tracking-[-0.02em] leading-[1.06] text-[1.7rem] sm:text-4xl md:text-5xl lg:text-[clamp(3rem,7.2vw,7rem)] lg:leading-[0.94] text-[#F2EBDD]">
             {hero.headlineLines.map((line, index) => (
               <span key={line} className="block overflow-hidden pb-0.5 sm:pb-1">
                 <span
@@ -187,7 +187,7 @@ export function HeroSection() {
 
           <p
             ref={supportingRef}
-            className="mt-1.5 sm:mt-3 lg:mt-6 font-editorial italic text-xs sm:text-lg md:text-2xl lg:text-3xl text-[#D8C29B] leading-snug"
+            className="mt-2.5 sm:mt-3 lg:mt-6 font-editorial italic text-sm sm:text-lg md:text-2xl lg:text-3xl text-[#D8C29B] leading-snug"
           >
             {hero.supportingHeadline}
           </p>

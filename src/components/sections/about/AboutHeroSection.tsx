@@ -63,7 +63,7 @@ export function AboutHeroSection() {
             ref={(el) => {
               staggerItemsRef.current[0] = el;
             }}
-            className="text-[9px] sm:text-[11px] lg:text-eyebrow tracking-[0.18em] sm:tracking-[0.24em] uppercase font-medium text-[#B18A52] mb-1.5 sm:mb-3 lg:mb-4 inline-flex items-center gap-2 sm:gap-3"
+            className="text-[10.5px] sm:text-[11px] lg:text-eyebrow tracking-[0.18em] sm:tracking-[0.24em] uppercase font-medium text-[#B18A52] mb-2.5 sm:mb-3 lg:mb-4 inline-flex items-center gap-2 sm:gap-3"
           >
             <span className="h-px w-4 sm:w-8 bg-[#B18A52]/75" aria-hidden="true" />
             <span>{hero.eyebrow}</span>
@@ -73,7 +73,7 @@ export function AboutHeroSection() {
             ref={(el) => {
               staggerItemsRef.current[1] = el;
             }}
-            className="font-editorial font-normal tracking-[-0.02em] text-[1.45rem] sm:text-4xl md:text-5xl lg:text-[4.5rem] leading-[1.03] text-[#F2EBDD]"
+            className="font-editorial font-normal tracking-[-0.02em] text-[1.7rem] sm:text-4xl md:text-5xl lg:text-[4.5rem] leading-[1.06] lg:leading-[1.03] text-[#F2EBDD]"
           >
             {hero.heading}
           </h1>
@@ -82,7 +82,7 @@ export function AboutHeroSection() {
             ref={(el) => {
               staggerItemsRef.current[2] = el;
             }}
-            className="mt-1.5 sm:mt-3 lg:mt-5 font-editorial italic text-xs sm:text-lg lg:text-2xl text-[#D8C29B] leading-snug"
+            className="mt-2.5 sm:mt-3 lg:mt-5 font-editorial italic text-sm sm:text-lg lg:text-2xl text-[#D8C29B] leading-snug"
           >
             {hero.subheading}
           </p>

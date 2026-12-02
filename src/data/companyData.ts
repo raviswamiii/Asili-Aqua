@@ -445,7 +445,7 @@ export const companyData: CompanyData = {
   },
   contactPage: {
     hero: {
-      eyebrow: "Private Correspondence",
+      eyebrow: "Correspondence",
       heading: "Speak with the House.",
       description:
         "For editorial inquiries, hospitality collaborations, and private tasting house requests.",
