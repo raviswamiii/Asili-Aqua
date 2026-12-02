@@ -33,7 +33,7 @@ export function Navbar() {
     };
   }, [mobileOpen]);
 
-  const { items, cta, mobileOpenLabel, mobileCloseLabel } =
+  const { items, mobileOpenLabel, mobileCloseLabel } =
     companyData.navigation;
 
   return (
@@ -150,14 +150,7 @@ export function Navbar() {
               })}
             </nav>
 
-            <div className="space-y-4">
-              <Link
-                href={cta.href}
-                onClick={() => setOpenForPath(null)}
-                className="flex w-full items-center justify-center border border-[#B18A52]/70 bg-[#1B1814] py-4 text-xs tracking-[0.22em] uppercase text-[#F2EBDD]"
-              >
-                {cta.label}
-              </Link>
+            <div>
               <p className="text-center text-xs text-[#A69B89]">
                 {companyData.brand.tagline}
               </p>
