@@ -8,9 +8,9 @@ export function HeritageCharacterSection() {
   const { heritageCharacter } = companyData.about;
 
   return (
-    <section className="relative border-t border-[#B18A52]/15 bg-[#1B1814] py-20 sm:py-28 lg:py-36">
+    <section className="relative border-t border-[#B18A52]/15 bg-[#1B1814] py-12 sm:py-16 lg:py-36">
       <Container size="wide">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-16 items-center">
           <SectionTransition className="lg:col-span-6 space-y-6">
             <SectionHeading
               eyebrow={heritageCharacter.eyebrow}

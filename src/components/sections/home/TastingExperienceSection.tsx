@@ -8,9 +8,9 @@ export function TastingExperienceSection() {
   const { tastingExperience } = companyData.home;
 
   return (
-    <section className="relative border-t border-[#B18A52]/15 bg-[#11100E] py-24 sm:py-32 lg:py-40">
+    <section className="relative border-t border-[#B18A52]/15 bg-[#11100E] py-12 sm:py-16 lg:py-40">
       <Container size="wide">
-        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16">
+        <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-16">
           {/* Left Macro Crystal Glass Study */}
           <div className="lg:col-span-5">
             <ImageReveal
@@ -31,7 +31,7 @@ export function TastingExperienceSection() {
               description={tastingExperience.description}
             />
 
-            <div className="mt-10 divide-y divide-[#B18A52]/20 border-y border-[#B18A52]/20">
+            <div className="mt-6 sm:mt-8 lg:mt-10 divide-y divide-[#B18A52]/20 border-y border-[#B18A52]/20">
               {tastingExperience.pillars.map((pillar) => (
                 <div
                   key={pillar.title}

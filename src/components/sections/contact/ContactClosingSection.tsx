@@ -7,7 +7,7 @@ export function ContactClosingSection() {
   const { closing } = companyData.contactPage;
 
   return (
-    <section className="relative overflow-hidden border-t border-[#B18A52]/15 bg-[#11100E] py-24 sm:py-32">
+    <section className="relative overflow-hidden border-t border-[#B18A52]/15 bg-[#11100E] py-14 sm:py-20 lg:py-32">
       <div className="absolute inset-0">
         <Image
           src={closing.image}

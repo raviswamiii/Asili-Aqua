@@ -74,10 +74,10 @@ export function ProductsCatalogSections() {
       {/* Unified Curated Collection & Expression Filter */}
       <section
         aria-label={collection.heading}
-        className="border-t border-[#B18A52]/15 bg-[#11100E] pt-20 sm:pt-24 pb-16 sm:pb-20 lg:pb-24"
+        className="border-t border-[#B18A52]/15 bg-[#11100E] py-12 sm:py-16 lg:pt-24 lg:pb-24"
       >
         <Container size="wide">
-          <div className="flex flex-col gap-6 border-b border-[#B18A52]/15 pb-7 xl:flex-row xl:items-end xl:justify-between">
+          <div className="flex flex-col gap-5 sm:gap-6 border-b border-[#B18A52]/15 pb-5 sm:pb-7 xl:flex-row xl:items-end xl:justify-between">
             <div className="max-w-xl">
               <p className="text-eyebrow text-[#B18A52] mb-2 inline-flex items-center gap-3">
                 <span className="h-px w-6 bg-[#B18A52]/70" aria-hidden="true" />

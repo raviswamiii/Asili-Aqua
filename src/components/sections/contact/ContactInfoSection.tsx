@@ -10,7 +10,7 @@ export function ContactInfoSection() {
   const { socialLinks } = companyData.brand;
 
   return (
-    <section className="border-t border-[#B18A52]/15 bg-[#11100E] py-20 sm:py-28">
+    <section className="border-t border-[#B18A52]/15 bg-[#11100E] py-12 sm:py-16 lg:py-28">
       <Container size="wide">
         <SectionTransition>
           <SectionHeading
@@ -18,7 +18,7 @@ export function ContactInfoSection() {
             heading={contactInfo.heading}
           />
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 sm:mt-10 lg:mt-12 grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-4">
             {/* Email */}
             <div className="border border-[#B18A52]/20 bg-[#1B1814] p-7 space-y-3">
               <div className="flex items-center gap-2.5 text-[#B18A52]">

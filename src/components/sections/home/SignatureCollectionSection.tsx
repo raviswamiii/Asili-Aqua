@@ -13,9 +13,9 @@ export function SignatureCollectionSection() {
     .sort((a, b) => a.displayOrder - b.displayOrder);
 
   return (
-    <section className="relative border-t border-[#B18A52]/15 bg-[#11100E] py-24 sm:py-32 lg:py-40">
+    <section className="relative border-t border-[#B18A52]/15 bg-[#11100E] py-12 sm:py-16 lg:py-40">
       <Container size="wide">
-        <SectionTransition className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <SectionTransition className="flex flex-col gap-5 sm:gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
           <SectionHeading
             eyebrow={signatureCollection.eyebrow}
             heading={signatureCollection.heading}
@@ -35,7 +35,7 @@ export function SignatureCollectionSection() {
         </SectionTransition>
 
         {/* Staggered asymmetric editorial product gallery */}
-        <div className="mt-14 sm:mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-10">
+        <div className="mt-8 sm:mt-10 lg:mt-16 grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-10">
           {featuredProducts.map((product, index) => (
             <div
               key={product.id}

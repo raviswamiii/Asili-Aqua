@@ -7,7 +7,7 @@ export function ClosingStatementSection() {
   const { closingStatement } = companyData.home;
 
   return (
-    <section className="relative overflow-hidden border-t border-[#B18A52]/15 bg-[#11100E] py-28 sm:py-36 lg:py-44">
+    <section className="relative overflow-hidden border-t border-[#B18A52]/15 bg-[#11100E] py-14 sm:py-20 lg:py-44">
       <div className="absolute inset-0">
         <Image
           src={closingStatement.image}

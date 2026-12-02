@@ -11,9 +11,9 @@ export function Footer() {
 
   return (
     <footer className="relative border-t border-[#B18A52]/20 bg-[#1B1814] text-[#F2EBDD]">
-      <Container size="wide" className="py-16 sm:py-20">
+      <Container size="wide" className="py-12 sm:py-16 lg:py-20">
         <SectionTransition>
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-10">
             {/* Brand Column */}
             <div className="lg:col-span-5 space-y-6">
               <Link href="/" className="inline-block">
@@ -93,7 +93,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="mt-14 border-t border-[#B18A52]/15 pt-8 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="mt-10 sm:mt-12 lg:mt-14 border-t border-[#B18A52]/15 pt-6 sm:pt-7 lg:pt-8 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div className="space-y-2">
               <p className="text-xs text-[#A69B89]">
                 {footer.copyrightPrefix} <CurrentYear /> {footer.copyrightSuffix}

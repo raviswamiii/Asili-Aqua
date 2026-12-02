@@ -8,7 +8,7 @@ export function OurPhilosophySection() {
   const { philosophy } = companyData.about;
 
   return (
-    <section className="relative border-t border-[#B18A52]/15 bg-[#1B1814] py-24 sm:py-32 lg:py-40">
+    <section className="relative border-t border-[#B18A52]/15 bg-[#1B1814] py-12 sm:py-16 lg:py-40">
       <Container size="wide">
         <SectionTransition className="max-w-5xl">
           <SectionHeading
@@ -16,12 +16,12 @@ export function OurPhilosophySection() {
             heading={philosophy.heading}
           />
 
-          <blockquote className="mt-10 border-l border-[#B18A52] pl-6 sm:pl-10 font-editorial italic text-2xl sm:text-4xl leading-snug text-[#D8C29B]">
+          <blockquote className="mt-6 sm:mt-8 lg:mt-10 border-l border-[#B18A52] pl-5 sm:pl-8 lg:pl-10 font-editorial italic text-xl sm:text-3xl lg:text-4xl leading-snug text-[#D8C29B]">
             {philosophy.quote}
           </blockquote>
         </SectionTransition>
 
-        <div className="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-start">
+        <div className="mt-8 sm:mt-10 lg:mt-16 grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-16 items-start">
           <div className="lg:col-span-5">
             <ImageReveal
               src={philosophy.image}
@@ -32,7 +32,7 @@ export function OurPhilosophySection() {
             />
           </div>
 
-          <SectionTransition className="lg:col-span-7 space-y-10">
+          <SectionTransition className="lg:col-span-7 space-y-7 sm:space-y-8 lg:space-y-10">
             <div className="space-y-5 text-sm sm:text-base leading-relaxed text-[#A69B89]">
               {philosophy.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>

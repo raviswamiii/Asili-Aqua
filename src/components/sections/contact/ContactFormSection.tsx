@@ -112,7 +112,7 @@ export function ContactFormSection() {
   };
 
   return (
-    <section className="border-t border-[#B18A52]/15 bg-[#1B1814] py-20 sm:py-28">
+    <section className="border-t border-[#B18A52]/15 bg-[#1B1814] py-12 sm:py-16 lg:py-28">
       <Container size="narrow">
         <SectionHeading
           eyebrow={form.eyebrow}
@@ -127,7 +127,7 @@ export function ContactFormSection() {
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="mt-10 border border-[#B18A52]/25 bg-[#11100E] p-6 sm:p-10 space-y-6"
+          className="mt-7 sm:mt-8 lg:mt-10 border border-[#B18A52]/25 bg-[#11100E] p-5 sm:p-8 lg:p-10 space-y-5 sm:space-y-6"
         >
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             {/* Name */}
