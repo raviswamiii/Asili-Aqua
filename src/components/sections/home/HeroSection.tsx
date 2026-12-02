@@ -170,7 +170,7 @@ export function HeroSection() {
             <span>{hero.eyebrow}</span>
           </p>
 
-          <h1 className="font-editorial font-normal tracking-[-0.02em] leading-[0.94] text-[clamp(2.85rem,12vw,4.5rem)] sm:text-[clamp(3.35rem,8.5vw,5.25rem)] lg:text-[clamp(3rem,7.2vw,7rem)] lg:leading-[0.94] text-[#F2EBDD]">
+          <h1 className="font-editorial font-normal uppercase tracking-[-0.015em] leading-[0.96] text-[clamp(2.25rem,9.5vw,3.5rem)] sm:text-[clamp(2.75rem,6.2vw,4rem)] lg:text-[clamp(3.25rem,5.6vw,5.5rem)] text-[#F2EBDD]">
             {hero.headlineLines.map((line, index) => (
               <span key={line} className="block overflow-hidden pb-0.5 sm:pb-1">
                 <span

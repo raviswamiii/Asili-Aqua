@@ -82,7 +82,7 @@ export function ProductsHeroSection() {
             ref={(el) => {
               staggerItemsRef.current[1] = el;
             }}
-            className="font-editorial font-normal tracking-[-0.02em] text-[clamp(2.35rem,9.5vw,3.75rem)] leading-[0.98] sm:text-[clamp(2.85rem,7vw,4.75rem)] lg:text-[clamp(3rem,6.4vw,6.25rem)] lg:leading-[0.95] text-[#F2EBDD]"
+            className="font-editorial font-normal uppercase tracking-[-0.015em] leading-[0.96] text-[clamp(2.25rem,9.5vw,3.5rem)] sm:text-[clamp(2.75rem,6.2vw,4rem)] lg:text-[clamp(3.25rem,5.6vw,5.5rem)] text-[#F2EBDD]"
           >
             {hero.heading}
           </h1>
