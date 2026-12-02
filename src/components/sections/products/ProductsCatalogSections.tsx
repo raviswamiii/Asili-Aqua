@@ -6,7 +6,6 @@ import { companyData } from "@/data/companyData";
 import { productsData } from "@/data/productsData";
 import type { WhiskyProduct } from "@/types/product";
 import { Container } from "@/components/shared/Container";
-import { SectionHeading } from "@/components/shared/SectionHeading";
 import { ProductCard } from "@/components/shared/ProductCard";
 import { ProductDetailModal } from "@/components/sections/products/ProductDetailModal";
 
@@ -72,26 +71,30 @@ export function ProductsCatalogSections() {
 
   return (
     <>
-      {/* Section 2: Dynamic Product Categories */}
+      {/* Unified Curated Collection & Expression Filter */}
       <section
-        aria-label={categoryConfig.heading}
-        className="border-t border-[#B18A52]/15 bg-[#1B1814] py-14 sm:py-16"
+        aria-label={collection.heading}
+        className="border-t border-[#B18A52]/15 bg-[#11100E] pt-20 sm:pt-24 pb-16 sm:pb-20 lg:pb-24"
       >
         <Container size="wide">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <p className="text-eyebrow text-[#B18A52] mb-2">
-                {categoryConfig.eyebrow}
+          <div className="flex flex-col gap-6 border-b border-[#B18A52]/15 pb-7 xl:flex-row xl:items-end xl:justify-between">
+            <div className="max-w-xl">
+              <p className="text-eyebrow text-[#B18A52] mb-2 inline-flex items-center gap-3">
+                <span className="h-px w-6 bg-[#B18A52]/70" aria-hidden="true" />
+                <span>{collection.eyebrow}</span>
               </p>
-              <h2 className="font-editorial text-3xl sm:text-4xl text-[#F2EBDD]">
-                {categoryConfig.heading}
+              <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.08] text-[#F2EBDD]">
+                {collection.heading}
               </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#A69B89]">
+                {collection.description}
+              </p>
             </div>
 
             <div
               role="tablist"
               aria-label={categoryConfig.heading}
-              className="flex flex-wrap gap-2.5"
+              className="flex flex-wrap gap-2 shrink-0"
             >
               {categoryOptions.map((category) => {
                 const isActive = selectedCategory === category;
@@ -102,10 +105,10 @@ export function ProductsCatalogSections() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setSelectedCategory(category)}
-                    className={`relative min-h-[44px] px-5 py-2.5 text-xs tracking-[0.18em] uppercase border transition-colors duration-300 cursor-pointer ${
+                    className={`relative min-h-[42px] px-4 py-2 text-[11px] tracking-[0.18em] uppercase border transition-colors duration-300 cursor-pointer ${
                       isActive
                         ? "border-[#B18A52] bg-[#B18A52]/20 text-[#F2EBDD]"
-                        : "border-[#B18A52]/20 bg-[#11100E]/50 text-[#A69B89] hover:border-[#B18A52]/50 hover:text-[#D8C29B]"
+                        : "border-[#B18A52]/20 bg-[#1B1814]/60 text-[#A69B89] hover:border-[#B18A52]/50 hover:text-[#D8C29B]"
                     }`}
                   >
                     <span>{category}</span>
@@ -114,23 +117,9 @@ export function ProductsCatalogSections() {
               })}
             </div>
           </div>
-        </Container>
-      </section>
-
-      {/* Section 3: Product Collection */}
-      <section
-        aria-label={collection.heading}
-        className="border-t border-[#B18A52]/15 bg-[#11100E] py-20 sm:py-28 lg:py-32"
-      >
-        <Container size="wide">
-          <SectionHeading
-            eyebrow={collection.eyebrow}
-            heading={collection.heading}
-            description={collection.description}
-          />
 
           {filteredProducts.length > 0 ? (
-            <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-4 lg:gap-8">
+            <div className="mt-8 grid grid-cols-1 gap-7 md:grid-cols-2 xl:grid-cols-4 lg:gap-8">
               {filteredProducts.map((product) => (
                 <ProductCard
                   key={product.id}
@@ -141,7 +130,7 @@ export function ProductsCatalogSections() {
               ))}
             </div>
           ) : (
-            <div className="mt-12 border border-[#B18A52]/20 bg-[#1B1814] p-10 text-center">
+            <div className="mt-8 border border-[#B18A52]/20 bg-[#1B1814] p-10 text-center">
               <p className="text-sm text-[#A69B89]">
                 {categoryConfig.emptyMessage}
               </p>
