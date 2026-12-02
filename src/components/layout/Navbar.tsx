@@ -114,7 +114,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.28 }}
-            className="fixed inset-0 z-30 flex flex-col justify-between bg-[#11100E]/98 px-6 pt-28 pb-10 md:hidden"
+            className="fixed inset-0 z-30 flex flex-col justify-between bg-[#11100E]/98 px-6 pt-16 sm:pt-20 pb-10 md:hidden"
           >
             <nav
               aria-label="Mobile primary navigation"
