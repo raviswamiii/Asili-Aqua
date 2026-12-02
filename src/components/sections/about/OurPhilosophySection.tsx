@@ -26,7 +26,8 @@ export function OurPhilosophySection() {
             <ImageReveal
               src={philosophy.image}
               alt={philosophy.imageAlt}
-              aspectClass="aspect-[3/4]"
+              aspectClass="aspect-[16/9] lg:aspect-[3/4]"
+              objectPosition="object-[50%_68%] lg:object-center"
               sizes="(max-width: 1024px) 100vw, 40vw"
             />
           </div>

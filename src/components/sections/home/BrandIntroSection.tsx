@@ -40,7 +40,8 @@ export function BrandIntroSection() {
             <ImageReveal
               src={brandIntroduction.image}
               alt={brandIntroduction.imageAlt}
-              aspectClass="aspect-[3/4]"
+              aspectClass="aspect-[16/9] lg:aspect-[3/4]"
+              objectPosition="object-[50%_68%] lg:object-center"
               sizes="(max-width: 1024px) 100vw, 42vw"
               caption={brandIntroduction.caption}
             />

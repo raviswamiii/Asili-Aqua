@@ -16,7 +16,8 @@ export function TastingExperienceSection() {
             <ImageReveal
               src={tastingExperience.image}
               alt={tastingExperience.imageAlt}
-              aspectClass="aspect-[3/4]"
+              aspectClass="aspect-[16/9] lg:aspect-[3/4]"
+              objectPosition="object-[50%_58%] lg:object-center"
               sizes="(max-width: 1024px) 100vw, 42vw"
               caption={tastingExperience.noteLabel}
             />
