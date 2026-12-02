@@ -109,7 +109,6 @@ export interface CompanyData {
       imageAlt: string;
       primaryCta: ActionLink;
       secondaryCta: ActionLink;
-      scrollLabel: string;
     };
     brandIntroduction: {
       eyebrow: string;

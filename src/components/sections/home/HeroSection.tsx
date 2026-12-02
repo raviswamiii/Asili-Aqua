@@ -229,17 +229,7 @@ export function HeroSection() {
         </div>
       </Container>
 
-      {/* Minimal Scroll Indicator */}
-      <div
-        ref={scrollHintRef}
-        className="pointer-events-none absolute bottom-6 left-5 sm:left-8 lg:left-12 z-10 hidden lg:flex items-center gap-3 text-[10px] tracking-[0.26em] uppercase text-[#A69B89]"
-      >
-        <ArrowDown
-          className="h-3.5 w-3.5 text-[#B18A52]"
-          aria-hidden="true"
-        />
-        <span>{hero.scrollLabel}</span>
-      </div>
+     
     </section>
   );
 }

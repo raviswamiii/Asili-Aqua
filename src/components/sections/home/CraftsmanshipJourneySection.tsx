@@ -89,11 +89,11 @@ export function CraftsmanshipJourneySection() {
           ))}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#11100E]/96 via-[#11100E]/78 to-[#11100E]/35"
+            className="absolute inset-0 bg-gradient-to-r from-[#11100E]/92 via-[#11100E]/20 to-[#11100E]/82"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#11100E] via-transparent to-[#11100E]/60"
+            className="absolute inset-0 bg-gradient-to-t from-[#11100E]/85 via-transparent to-[#11100E]/55"
           />
         </div>
 
@@ -119,7 +119,7 @@ export function CraftsmanshipJourneySection() {
                       key={stage.number}
                       type="button"
                       onClick={() => setActiveStage(idx)}
-                      className={`group flex w-full items-baseline justify-between py-2 text-left transition-all duration-300 cursor-pointer ${
+                      className={`group flex w-full items-baseline py-2 text-left transition-all duration-300 cursor-pointer ${
                         isActive
                           ? "text-[#F2EBDD]"
                           : "text-[#A69B89]/65 hover:text-[#D8C29B]"
@@ -137,52 +137,45 @@ export function CraftsmanshipJourneySection() {
                           {stage.title}
                         </span>
                       </span>
-                      <span
-                        className={`h-px transition-all duration-500 bg-[#B18A52] ${
-                          isActive ? "w-10 opacity-100" : "w-0 opacity-0"
-                        }`}
-                      />
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            {/* Right Active Stage Editorial Narrative */}
-            <div className="col-span-6 col-start-7">
-              <div className="border border-[#B18A52]/25 bg-[#1B1814]/82 backdrop-blur-sm p-10 xl:p-12">
-                <div className="flex items-center justify-between border-b border-[#B18A52]/20 pb-4">
-                  <span className="text-eyebrow text-[#B18A52]">
-                    Stage {currentStage.number} / 0{stages.length}
-                  </span>
-                  <span className="text-xs tracking-[0.16em] uppercase text-[#A69B89]">
-                    {currentStage.subtitle}
-                  </span>
-                </div>
+            {/* Right Active Stage Editorial Narrative (Unboxed Typography) */}
+            <div className="col-span-5 col-start-8 [text-shadow:0_2px_18px_rgba(17,16,14,0.9)]">
+              <div className="flex items-center justify-between border-b border-[#B18A52]/30 pb-3">
+                <span className="text-eyebrow text-[#B18A52]">
+                  Stage {currentStage.number} / 0{stages.length}
+                </span>
+                <span className="text-[11px] tracking-[0.18em] uppercase text-[#D8C29B]">
+                  {currentStage.subtitle}
+                </span>
+              </div>
 
-                <h3 className="mt-7 font-editorial text-4xl xl:text-5xl text-[#F2EBDD]">
-                  {currentStage.title}
-                </h3>
+              <h3 className="mt-5 font-editorial text-4xl xl:text-5xl text-[#F2EBDD]">
+                {currentStage.title}
+              </h3>
 
-                <p className="mt-5 text-base leading-relaxed text-[#D8C29B]">
-                  {currentStage.description}
-                </p>
+              <p className="mt-3 text-base leading-relaxed text-[#F2EBDD]/90">
+                {currentStage.description}
+              </p>
 
-                <p className="mt-4 text-sm leading-relaxed text-[#A69B89]">
-                  {currentStage.detail}
-                </p>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#D8C29B]/85">
+                {currentStage.detail}
+              </p>
 
-                {/* Progress Bar */}
-                <div className="mt-8 grid grid-cols-4 gap-2">
-                  {stages.map((stage, idx) => (
-                    <div
-                      key={stage.number}
-                      className={`h-[2px] transition-colors duration-500 ${
-                        idx <= activeStage ? "bg-[#B18A52]" : "bg-[#B18A52]/20"
-                      }`}
-                    />
-                  ))}
-                </div>
+              {/* Progress Bar */}
+              <div className="mt-6 grid grid-cols-4 gap-2">
+                {stages.map((stage, idx) => (
+                  <div
+                    key={stage.number}
+                    className={`h-[2px] transition-colors duration-500 ${
+                      idx <= activeStage ? "bg-[#B18A52]" : "bg-[#B18A52]/25"
+                    }`}
+                  />
+                ))}
               </div>
             </div>
           </div>

@@ -92,7 +92,6 @@ export const companyData: CompanyData = {
         label: "Our Craft",
         href: "/about",
       },
-      scrollLabel: "Scroll to discover",
     },
     brandIntroduction: {
       eyebrow: "The House Philosophy",
