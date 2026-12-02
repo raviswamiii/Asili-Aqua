@@ -93,7 +93,7 @@ export function ProductDetailModal({
             exit={{ opacity: 0, y: 12, scale: 0.99 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             onClick={(event) => event.stopPropagation()}
-            className="relative my-auto w-full max-w-5xl max-h-[90vh] overflow-y-auto overscroll-contain border border-[#B18A52]/35 bg-[#1B1814] text-[#F2EBDD] shadow-2xl"
+            className="relative my-auto w-full max-w-6xl max-h-[90vh] overflow-y-auto overscroll-contain border border-[#B18A52]/35 bg-[#1B1814] text-[#F2EBDD] shadow-2xl"
           >
             {/* Close Button */}
             <div className="sticky top-0 z-20 flex h-0 justify-end overflow-visible pointer-events-none">
@@ -109,7 +109,7 @@ export function ProductDetailModal({
 
             <div className="grid grid-cols-1 lg:grid-cols-12">
               {/* Left Gallery Column */}
-              <div className="lg:col-span-5 bg-[#11100E] p-6 sm:p-8 flex flex-col justify-start border-b lg:border-b-0 lg:border-r border-[#B18A52]/20">
+              <div className="lg:col-span-5 bg-[#11100E] p-5 sm:p-6 flex flex-col justify-start border-b lg:border-b-0 lg:border-r border-[#B18A52]/20">
                 <div className="relative aspect-[3/4] w-full mx-auto overflow-hidden border border-[#B18A52]/20 bg-[#11100E]">
                   {activePhoto ? (
                     <Image
@@ -154,18 +154,18 @@ export function ProductDetailModal({
               </div>
 
               {/* Right Sensory & Dossier Column */}
-              <div className="lg:col-span-7 p-6 sm:p-10 space-y-7">
+              <div className="lg:col-span-7 p-6 sm:p-8 space-y-4 sm:space-y-5 flex flex-col justify-center">
                 <div>
                   <span className="text-eyebrow text-[#B18A52]">
                     {product.category}
                   </span>
                   <h2
                     id="product-dossier-title"
-                    className="mt-2 font-editorial text-3xl sm:text-5xl text-[#F2EBDD] leading-tight"
+                    className="mt-1.5 font-editorial text-3xl sm:text-4xl text-[#F2EBDD] leading-tight"
                   >
                     {product.name}
                   </h2>
-                  <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#A69B89]">
+                  <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#A69B89]">
                     {product.fullDescription}
                   </p>
                 </div>
@@ -173,14 +173,14 @@ export function ProductDetailModal({
                 {/* Tasting Notes Tags */}
                 {product.tastingNotes.length > 0 ? (
                   <div>
-                    <p className="text-eyebrow text-[#B18A52] mb-3">
+                    <p className="text-eyebrow text-[#B18A52] mb-2">
                       {modalLabels.tastingNotes}
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {product.tastingNotes.map((note) => (
                         <span
                           key={note}
-                          className="border border-[#B18A52]/25 bg-[#252019] px-3 py-1.5 text-xs tracking-[0.12em] uppercase text-[#D8C29B]"
+                          className="border border-[#B18A52]/25 bg-[#252019] px-2.5 py-1 text-[11px] tracking-[0.12em] uppercase text-[#D8C29B]"
                         >
                           {note}
                         </span>
@@ -191,7 +191,7 @@ export function ProductDetailModal({
 
                 {/* Aroma / Palate / Finish */}
                 <div className="divide-y divide-[#B18A52]/15 border-y border-[#B18A52]/15">
-                  <div className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2">
+                  <div className="py-2 grid grid-cols-1 sm:grid-cols-12 gap-2">
                     <span className="sm:col-span-3 text-xs tracking-[0.2em] uppercase text-[#B18A52]">
                       {modalLabels.aroma}
                     </span>
@@ -199,7 +199,7 @@ export function ProductDetailModal({
                       {product.aroma}
                     </span>
                   </div>
-                  <div className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2">
+                  <div className="py-2 grid grid-cols-1 sm:grid-cols-12 gap-2">
                     <span className="sm:col-span-3 text-xs tracking-[0.2em] uppercase text-[#B18A52]">
                       {modalLabels.flavour}
                     </span>
@@ -207,7 +207,7 @@ export function ProductDetailModal({
                       {product.flavour}
                     </span>
                   </div>
-                  <div className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2">
+                  <div className="py-2 grid grid-cols-1 sm:grid-cols-12 gap-2">
                     <span className="sm:col-span-3 text-xs tracking-[0.2em] uppercase text-[#B18A52]">
                       {modalLabels.finish}
                     </span>
@@ -220,10 +220,10 @@ export function ProductDetailModal({
                 {/* Optional Expression Specifications */}
                 {optionalSpecs.length > 0 ? (
                   <div>
-                    <p className="text-eyebrow text-[#B18A52] mb-3">
+                    <p className="text-eyebrow text-[#B18A52] mb-2">
                       {modalLabels.details}
                     </p>
-                    <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+                    <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-2.5 text-sm">
                       {optionalSpecs.map((spec) => (
                         <div
                           key={spec.label}
