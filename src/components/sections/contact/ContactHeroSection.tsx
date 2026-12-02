@@ -1,43 +1,127 @@
+"use client";
+
 import Image from "next/image";
 import { companyData } from "@/data/companyData";
+import { useHeroChoreography } from "@/hooks/useHeroChoreography";
 import { Container } from "@/components/shared/Container";
-import { SectionHeading } from "@/components/shared/SectionHeading";
-import { SectionTransition } from "@/components/shared/SectionTransition";
+import { Button } from "@/components/shared/Button";
+import {
+  HeroAmbientChrome,
+  HeroSpecStrip,
+} from "@/components/shared/HeroAmbientChrome";
 
 export function ContactHeroSection() {
-  const { hero } = companyData.contactPage;
+  const { hero, introduction, contactInfo, form } = companyData.contactPage;
+  const { closing } = companyData.about;
+  const { sectionRef, mediaParallaxRef, mediaLayerRef, staggerItemsRef } =
+    useHeroChoreography();
+
+  const specs = [
+    { label: contactInfo.emailLabel, value: contactInfo.email },
+    { label: contactInfo.phoneLabel, value: contactInfo.phone },
+    {
+      label: contactInfo.hoursLabel,
+      value: contactInfo.businessHours[0]?.hours ?? "",
+    },
+  ];
+
+  const scrollToForm = () => {
+    sectionRef.current?.nextElementSibling?.scrollIntoView({
+      behavior: "smooth",
+    });
+  };
 
   return (
-    <section className="relative min-h-[92svh] sm:min-h-[100svh] flex items-center overflow-hidden bg-[#11100E] py-28">
-      <div className="absolute inset-0">
-        <Image
-          src={hero.image}
-          alt={hero.imageAlt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
+    <section
+      ref={sectionRef}
+      aria-label={hero.eyebrow}
+      className="relative min-h-[92svh] sm:min-h-[100svh] flex items-center overflow-hidden bg-[#11100E] pt-28 pb-16 sm:py-28"
+    >
+      {/* Background Image with Home-Matched Reveal & Scroll Parallax */}
+      <div
+        ref={mediaParallaxRef}
+        className="absolute inset-0 will-change-transform"
+      >
         <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#11100E] via-[#11100E]/45 to-[#11100E]/30"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#11100E]/80 via-[#11100E]/30 to-transparent"
-        />
+          ref={mediaLayerRef}
+          className="relative h-full w-full will-change-transform"
+        >
+          <Image
+            src={hero.image}
+            alt={hero.imageAlt}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-[#11100E] via-[#11100E]/45 to-[#11100E]/35"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#11100E]/90 via-[#11100E]/45 to-transparent"
+          />
+        </div>
       </div>
 
+      <HeroAmbientChrome />
+
       <Container size="wide" className="relative z-10">
-        <SectionTransition className="max-w-3xl">
-          <SectionHeading
-            eyebrow={hero.eyebrow}
-            heading={hero.heading}
-            description={hero.description}
-            as="h1"
-            size="hero"
-          />
-        </SectionTransition>
+        <div className="max-w-2xl pl-6 sm:pl-8">
+          <p
+            ref={(el) => {
+              staggerItemsRef.current[0] = el;
+            }}
+            className="text-eyebrow text-[#B18A52] mb-4 inline-flex items-center gap-3"
+          >
+            <span className="h-px w-8 bg-[#B18A52]/75" aria-hidden="true" />
+            <span>{hero.eyebrow}</span>
+          </p>
+
+          <h1
+            ref={(el) => {
+              staggerItemsRef.current[1] = el;
+            }}
+            className="font-editorial font-normal tracking-[-0.02em] text-4xl sm:text-6xl lg:text-[4.5rem] leading-[1.03] text-[#F2EBDD]"
+          >
+            {hero.heading}
+          </h1>
+
+          <p
+            ref={(el) => {
+              staggerItemsRef.current[2] = el;
+            }}
+            className="mt-5 font-editorial italic text-xl sm:text-2xl text-[#D8C29B]"
+          >
+            {introduction.heading}
+          </p>
+
+          <p
+            ref={(el) => {
+              staggerItemsRef.current[3] = el;
+            }}
+            className="mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-[#A69B89]"
+          >
+            {hero.description}
+          </p>
+
+          <div
+            ref={(el) => {
+              staggerItemsRef.current[4] = el;
+            }}
+            className="mt-7 flex flex-wrap items-center gap-4"
+          >
+            <Button onClick={scrollToForm} variant="primary" showArrow>
+              {form.heading}
+            </Button>
+            <Button href={closing.cta.href} variant="secondary">
+              {closing.cta.label}
+            </Button>
+          </div>
+
+         
+        </div>
       </Container>
     </section>
   );
