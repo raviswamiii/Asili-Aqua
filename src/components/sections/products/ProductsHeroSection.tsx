@@ -67,12 +67,12 @@ export function ProductsHeroSection() {
       <HeroAmbientChrome />
 
       <Container size="wide" className="relative z-10">
-        <div className="max-w-[58%] sm:max-w-[60%] md:max-w-md lg:max-w-2xl pl-0 sm:pl-2 lg:pl-8">
+        <div className="max-w-[58%] sm:max-w-[60%] md:max-w-md lg:max-w-2xl">
           <p
             ref={(el) => {
               staggerItemsRef.current[0] = el;
             }}
-            className="text-[10.5px] sm:text-[11px] lg:text-eyebrow tracking-[0.18em] sm:tracking-[0.24em] uppercase font-medium text-[#B18A52] mb-2.5 sm:mb-3 lg:mb-4 inline-flex items-center gap-2 sm:gap-3"
+            className="text-[10.5px] sm:text-[11px] lg:text-eyebrow tracking-[0.18em] sm:tracking-[0.24em] uppercase font-medium text-[#B18A52] mb-2.5 sm:mb-3 lg:mb-5 inline-flex items-center gap-2 sm:gap-3"
           >
             <span className="h-px w-4 sm:w-8 bg-[#B18A52]/75" aria-hidden="true" />
             <span>{hero.eyebrow}</span>
@@ -82,7 +82,7 @@ export function ProductsHeroSection() {
             ref={(el) => {
               staggerItemsRef.current[1] = el;
             }}
-            className="font-editorial font-normal tracking-[-0.02em] text-[1.7rem] sm:text-4xl md:text-5xl lg:text-[4.5rem] leading-[1.06] lg:leading-[1.03] text-[#F2EBDD]"
+            className="font-editorial font-normal tracking-[-0.02em] text-[1.7rem] sm:text-4xl md:text-5xl lg:text-[clamp(3rem,6.4vw,6.25rem)] leading-[1.06] lg:leading-[0.95] text-[#F2EBDD]"
           >
             {hero.heading}
           </h1>
@@ -91,7 +91,7 @@ export function ProductsHeroSection() {
             ref={(el) => {
               staggerItemsRef.current[2] = el;
             }}
-            className="mt-2.5 sm:mt-3 lg:mt-5 font-editorial italic text-sm sm:text-lg lg:text-2xl text-[#D8C29B] leading-snug"
+            className="mt-2.5 sm:mt-3 lg:mt-6 font-editorial italic text-sm sm:text-lg md:text-2xl lg:text-3xl text-[#D8C29B] leading-snug"
           >
             {companyData.home.signatureCollection.heading}
           </p>
@@ -100,7 +100,7 @@ export function ProductsHeroSection() {
             ref={(el) => {
               staggerItemsRef.current[3] = el;
             }}
-            className="hidden sm:block mt-2.5 lg:mt-3 max-w-md lg:max-w-xl text-xs md:text-sm lg:text-base leading-relaxed text-[#F2EBDD]/80 lg:text-[#A69B89]"
+            className="hidden sm:block mt-2.5 lg:mt-4 max-w-sm lg:max-w-md text-xs md:text-sm lg:text-base leading-relaxed text-[#F2EBDD]/80 lg:text-[#A69B89]"
           >
             {hero.description}
           </p>
@@ -109,7 +109,7 @@ export function ProductsHeroSection() {
             ref={(el) => {
               staggerItemsRef.current[4] = el;
             }}
-            className="hidden md:flex mt-5 lg:mt-7 flex-wrap items-center gap-4"
+            className="hidden md:flex mt-5 lg:mt-9 flex-wrap items-center gap-4"
           >
             <Button onClick={scrollToCollection} variant="primary" showArrow>
               {collection.eyebrow}
