@@ -8,7 +8,7 @@ export function ContactHeroSection() {
   const { hero } = companyData.contactPage;
 
   return (
-    <section className="relative min-h-[92svh] sm:min-h-[100svh] flex items-end overflow-hidden bg-[#11100E] pt-32 pb-16 sm:pb-24">
+    <section className="relative min-h-[92svh] sm:min-h-[100svh] flex items-center overflow-hidden bg-[#11100E] py-28">
       <div className="absolute inset-0">
         <Image
           src={hero.image}
