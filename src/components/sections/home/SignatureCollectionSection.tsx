@@ -37,18 +37,19 @@ export function SignatureCollectionSection() {
         {/* Staggered asymmetric editorial product gallery */}
         <div className="mt-14 sm:mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-10">
           {featuredProducts.map((product, index) => (
-            <SectionTransition
+            <div
               key={product.id}
-              delay={index * 0.08}
               className={index === 1 ? "lg:translate-y-10" : ""}
             >
-              <ProductCard
-                product={product}
-                exploreLabel={signatureCollection.exploreActionLabel}
-                href={`/products?expression=${product.slug}`}
-                layoutVariant="editorial"
-              />
-            </SectionTransition>
+              <SectionTransition delay={index * 0.08}>
+                <ProductCard
+                  product={product}
+                  exploreLabel={signatureCollection.exploreActionLabel}
+                  href={`/products?expression=${product.slug}`}
+                  layoutVariant="editorial"
+                />
+              </SectionTransition>
+            </div>
           ))}
         </div>
       </Container>
