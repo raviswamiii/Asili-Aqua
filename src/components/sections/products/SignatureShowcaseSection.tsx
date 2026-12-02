@@ -3,7 +3,6 @@ import { companyData } from "@/data/companyData";
 import { productsData } from "@/data/productsData";
 import { Container } from "@/components/shared/Container";
 import { SectionHeading } from "@/components/shared/SectionHeading";
-import { VideoBackground } from "@/components/shared/VideoBackground";
 import { Button } from "@/components/shared/Button";
 import { SectionTransition } from "@/components/shared/SectionTransition";
 
@@ -22,13 +21,12 @@ export function SignatureShowcaseSection() {
           {/* Left: Full Uncropped Flagship Bottle & Studio Detail */}
           <SectionTransition className="lg:col-span-6 space-y-6">
             <div className="relative aspect-[16/9] w-full overflow-hidden border border-[#B18A52]/25 bg-[#11100E]">
-              <VideoBackground
-                src={signatureShowcase.video.src}
-                poster={signatureShowcase.video.poster}
-                mobileFallbackImage={signatureShowcase.video.mobileFallbackImage}
+              <Image
+                src={signatureShowcase.macroImage}
                 alt={signatureShowcase.macroImageAlt}
-                objectFit="contain"
-                objectPosition="object-center"
+                fill
+                sizes="(max-width: 1024px) 100vw, 48vw"
+                className="object-contain object-center"
               />
             </div>
 

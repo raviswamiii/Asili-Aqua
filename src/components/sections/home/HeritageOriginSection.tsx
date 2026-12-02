@@ -1,7 +1,7 @@
+import Image from "next/image";
 import { companyData } from "@/data/companyData";
 import { Container } from "@/components/shared/Container";
 import { SectionHeading } from "@/components/shared/SectionHeading";
-import { VideoBackground } from "@/components/shared/VideoBackground";
 import { SectionTransition } from "@/components/shared/SectionTransition";
 
 export function HeritageOriginSection() {
@@ -31,11 +31,12 @@ export function HeritageOriginSection() {
         {/* Wide Cinematic Atmospheric Landscape */}
         <SectionTransition className="mt-12 sm:mt-16">
           <div className="relative aspect-[16/9] max-h-[78vh] w-full overflow-hidden border border-[#B18A52]/25 bg-[#11100E]">
-            <VideoBackground
-              src={heritageOrigin.video.src}
-              poster={heritageOrigin.video.poster}
-              mobileFallbackImage={heritageOrigin.video.mobileFallbackImage}
+            <Image
+              src={heritageOrigin.image}
               alt={heritageOrigin.imageAlt}
+              fill
+              sizes="100vw"
+              className="object-cover object-center"
             />
             <div
               aria-hidden="true"

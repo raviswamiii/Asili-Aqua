@@ -84,12 +84,6 @@ export const companyData: CompanyData = {
       image: "/images/hero-bottle.webp",
       imageAlt:
         "Cairnvoor single malt Scotch whisky bottle lit by warm amber shadows on dark slate",
-      video: {
-        src: "/videos/hero-bottle-loop.mp4",
-        poster: "/images/hero-bottle.webp",
-        mobileFallbackImage: "/images/hero-bottle.webp",
-        alt: "Ambient candlelit motion across the Cairnvoor flagship bottle",
-      },
       primaryCta: {
         label: "Explore Collection",
         href: "/products",
@@ -131,12 +125,6 @@ export const companyData: CompanyData = {
       heading: "Where time becomes character.",
       description:
         "Four unhurried disciplines govern every drop, from cold highland water to the final hand-drawn sample.",
-      video: {
-        src: "/videos/craftsmanship-loop.mp4",
-        poster: "/images/craft-distillation.webp",
-        mobileFallbackImage: "/images/craft-distillation.webp",
-        alt: "Hammered copper pot stills gleaming softly inside a stone stillhouse",
-      },
       stages: [
         {
           number: "01",
@@ -199,12 +187,6 @@ export const companyData: CompanyData = {
       image: "/images/heritage-highlands.webp",
       imageAlt:
         "Misty highland glen at dusk with a stone and slate distillery beside a dark loch",
-      video: {
-        src: "/videos/heritage-loop.mp4",
-        poster: "/images/heritage-highlands.webp",
-        mobileFallbackImage: "/images/heritage-highlands.webp",
-        alt: "Misty twilight clouds drifting above a quiet highland loch and stone distillery",
-      },
       highlights: [
         { label: "Estate Placeholder", value: "Glenvoor Valley" },
         { label: "Warehouse Style", value: "Stone Dunnage" },
@@ -445,12 +427,6 @@ export const companyData: CompanyData = {
       macroImage: "/images/hero-bottle.webp",
       macroImageAlt:
         "Complete Cairnvoor Sovereign Decanter illuminated by warm amber reflections on dark slate",
-      video: {
-        src: "/videos/hero-bottle-loop.mp4",
-        poster: "/images/hero-bottle.webp",
-        mobileFallbackImage: "/images/hero-bottle.webp",
-        alt: "Warm candlelit study of the flagship Cairnvoor Sovereign Decanter",
-      },
       featuredProductSlug: "cairnvoor-sovereign-decanter",
     },
     closing: {

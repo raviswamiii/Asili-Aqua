@@ -6,7 +6,6 @@ import { ArrowDown } from "lucide-react";
 import { companyData } from "@/data/companyData";
 import { registerGsap } from "@/animations/gsapConfig";
 import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
-import { VideoBackground } from "@/components/shared/VideoBackground";
 import { Button } from "@/components/shared/Button";
 import { Container } from "@/components/shared/Container";
 
@@ -148,7 +147,7 @@ export function HeroSection() {
         />
       </div>
 
-      {/* Desktop Full-Screen Right-Aligned Video/Bottle Campaign Layer */}
+      {/* Desktop Full-Screen Right-Aligned Bottle Campaign Layer */}
       <div
         ref={mediaParallaxRef}
         className="hidden lg:block absolute inset-0 will-change-transform"
@@ -157,14 +156,13 @@ export function HeroSection() {
           ref={mediaLayerRef}
           className="relative h-full w-full will-change-transform"
         >
-          <VideoBackground
-            src={hero.video.src}
-            poster={hero.video.poster}
-            mobileFallbackImage={hero.video.mobileFallbackImage}
+          <Image
+            src={hero.image}
             alt={hero.imageAlt}
+            fill
             priority
-            objectFit="contain"
-            objectPosition="object-right"
+            sizes="100vw"
+            className="object-contain object-right"
           />
           <div
             aria-hidden="true"

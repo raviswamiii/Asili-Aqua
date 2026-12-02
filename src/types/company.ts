@@ -15,13 +15,6 @@ export interface SocialLink {
   handle: string;
 }
 
-export interface VideoAsset {
-  src: string;
-  poster: string;
-  mobileFallbackImage: string;
-  alt: string;
-}
-
 export interface CraftsmanshipStage {
   number: string;
   title: string;
@@ -114,7 +107,6 @@ export interface CompanyData {
       description: string;
       image: string;
       imageAlt: string;
-      video: VideoAsset;
       primaryCta: ActionLink;
       secondaryCta: ActionLink;
       scrollLabel: string;
@@ -140,7 +132,6 @@ export interface CompanyData {
       eyebrow: string;
       heading: string;
       description: string;
-      video: VideoAsset;
       stages: CraftsmanshipStage[];
     };
     heritageOrigin: {
@@ -151,7 +142,6 @@ export interface CompanyData {
       originNote: string;
       image: string;
       imageAlt: string;
-      video: VideoAsset;
       highlights: HeritageHighlight[];
     };
     tastingExperience: {
@@ -267,7 +257,6 @@ export interface CompanyData {
       description: string;
       macroImage: string;
       macroImageAlt: string;
-      video: VideoAsset;
       featuredProductSlug: string;
     };
     closing: {

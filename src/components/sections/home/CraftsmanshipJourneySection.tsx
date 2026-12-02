@@ -5,7 +5,6 @@ import { useRef, useState } from "react";
 import { companyData } from "@/data/companyData";
 import { registerGsap } from "@/animations/gsapConfig";
 import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
-import { VideoBackground } from "@/components/shared/VideoBackground";
 import { Container } from "@/components/shared/Container";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 
@@ -79,22 +78,13 @@ export function CraftsmanshipJourneySection() {
                   : "opacity-0 scale-[1.04]"
               }`}
             >
-              {idx === 1 ? (
-                <VideoBackground
-                  src={craftsmanshipJourney.video.src}
-                  poster={stage.image}
-                  mobileFallbackImage={stage.image}
-                  alt={stage.imageAlt}
-                />
-              ) : (
-                <Image
-                  src={stage.image}
-                  alt={stage.imageAlt}
-                  fill
-                  sizes="100vw"
-                  className="object-cover object-center"
-                />
-              )}
+              <Image
+                src={stage.image}
+                alt={stage.imageAlt}
+                fill
+                sizes="100vw"
+                className="object-cover object-center"
+              />
             </div>
           ))}
           <div
