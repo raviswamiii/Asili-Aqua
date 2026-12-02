@@ -81,9 +81,9 @@ export const companyData: CompanyData = {
       supportingHeadline: "Some spirits are made to be remembered.",
       description:
         "Shaped in stone warehouses and patient oak, Cairnvoor honours stillness above haste.",
-      image: "/images/hero-bottle.webp",
+      image: "/images/HomeHeroImage.png",
       imageAlt:
-        "Cairnvoor single malt Scotch whisky bottle lit by warm amber shadows on dark slate",
+        "Cairnvoor faceted crystal Scotch whisky decanter and cut crystal rocks glass on dark slate with golden light beams beside an oak barrel",
       primaryCta: {
         label: "Explore Collection",
         href: "/products",
