@@ -526,15 +526,9 @@ export const companyData: CompanyData = {
     navigationHeading: "Navigation",
     contactHeading: "House Desk",
     socialHeading: "Channels",
-    legalLinks: [
-      { label: "House Overview", href: "/about" },
-      { label: "The Collection", href: "/collection" },
-      { label: "Private Inquiry", href: "/contact" },
-    ],
     copyrightPrefix: "©",
     copyrightSuffix: `${brandName} House. Fictional brand showcase.`,
-    responsibleDrinkingNotice:
-      "Please savour responsibly. This showcase does not sell alcohol and is intended solely for visitors of legal drinking age.",
+   
   },
   ageVerification: {
     enabled: true,

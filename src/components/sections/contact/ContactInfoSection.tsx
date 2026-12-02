@@ -1,9 +1,9 @@
-import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { companyData } from "@/data/companyData";
 import { Container } from "@/components/shared/Container";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { SectionTransition } from "@/components/shared/SectionTransition";
+import { SocialChannelLink } from "@/components/shared/SocialIcon";
 
 export function ContactInfoSection() {
   const { contactInfo } = companyData.contactPage;
@@ -89,31 +89,16 @@ export function ContactInfoSection() {
               {contactInfo.socialHeading}
             </span>
 
-            <div className="flex flex-wrap gap-6">
-              {socialLinks.map((social) => {
-                const isExternal = social.href.startsWith("http");
-                return isExternal ? (
-                  <a
-                    key={social.platform}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-[#D8C29B] hover:text-[#F2EBDD] transition-colors"
-                  >
-                    {social.label} ·{" "}
-                    <span className="text-[#A69B89]">{social.handle}</span>
-                  </a>
-                ) : (
-                  <Link
-                    key={social.platform}
-                    href={social.href}
-                    className="text-sm text-[#D8C29B] hover:text-[#F2EBDD] transition-colors"
-                  >
-                    {social.label} ·{" "}
-                    <span className="text-[#A69B89]">{social.handle}</span>
-                  </Link>
-                );
-              })}
+            <div className="flex flex-wrap gap-3">
+              {socialLinks.map((social) => (
+                <SocialChannelLink
+                  key={social.platform}
+                  social={social}
+                  ariaLabel={`${social.label} (${social.handle})`}
+                  title={`${social.label} · ${social.handle}`}
+                  className="inline-flex h-10 w-10 items-center justify-center border border-[#B18A52]/25 bg-[#11100E]/70 text-[#D8C29B] transition-colors hover:border-[#B18A52] hover:text-[#F2EBDD]"
+                />
+              ))}
             </div>
           </div>
         </SectionTransition>

@@ -332,10 +332,8 @@ export interface CompanyData {
     navigationHeading: string;
     contactHeading: string;
     socialHeading: string;
-    legalLinks: ActionLink[];
     copyrightPrefix: string;
     copyrightSuffix: string;
-    responsibleDrinkingNotice: string;
   };
   ageVerification: {
     enabled: boolean;

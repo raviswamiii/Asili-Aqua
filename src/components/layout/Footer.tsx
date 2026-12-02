@@ -4,6 +4,7 @@ import { BrandLogo } from "@/components/shared/BrandLogo";
 import { Container } from "@/components/shared/Container";
 import { CurrentYear } from "@/components/layout/CurrentYear";
 import { SectionTransition } from "@/components/shared/SectionTransition";
+import { SocialChannelLink } from "@/components/shared/SocialIcon";
 
 export function Footer() {
   const { brand, navigation, contactPage, footer } = companyData;
@@ -82,31 +83,12 @@ export function Footer() {
               <h2 className="text-eyebrow text-[#B18A52]">
                 {footer.socialHeading}
               </h2>
-              <ul className="space-y-3 text-sm">
-                {brand.socialLinks.map((social) => {
-                  const isExternal = social.href.startsWith("http");
-                  return (
-                    <li key={social.platform}>
-                      {isExternal ? (
-                        <a
-                          href={social.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-[#A69B89] transition-colors duration-200 hover:text-[#D8C29B]"
-                        >
-                          {social.label}
-                        </a>
-                      ) : (
-                        <Link
-                          href={social.href}
-                          className="text-[#A69B89] transition-colors duration-200 hover:text-[#D8C29B]"
-                        >
-                          {social.label}
-                        </Link>
-                      )}
-                    </li>
-                  );
-                })}
+              <ul className="flex flex-wrap items-center gap-3">
+                {brand.socialLinks.map((social) => (
+                  <li key={social.platform}>
+                    <SocialChannelLink social={social} />
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
@@ -116,22 +98,10 @@ export function Footer() {
               <p className="text-xs text-[#A69B89]">
                 {footer.copyrightPrefix} <CurrentYear /> {footer.copyrightSuffix}
               </p>
-              <p className="text-xs text-[#A69B89]/80">
-                {footer.responsibleDrinkingNotice}
-              </p>
+              
             </div>
 
-            <div className="flex flex-wrap gap-x-6 gap-y-2">
-              {footer.legalLinks.map((link) => (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  className="text-xs tracking-[0.14em] uppercase text-[#A69B89] transition-colors hover:text-[#D8C29B]"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
+           
           </div>
         </SectionTransition>
       </Container>
