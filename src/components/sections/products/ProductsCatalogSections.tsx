@@ -94,7 +94,7 @@ export function ProductsCatalogSections() {
             <div
               role="tablist"
               aria-label={categoryConfig.heading}
-              className="flex flex-wrap gap-2 shrink-0"
+              className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-2 shrink-0"
             >
               {categoryOptions.map((category) => {
                 const isActive = selectedCategory === category;
@@ -105,7 +105,7 @@ export function ProductsCatalogSections() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setSelectedCategory(category)}
-                    className={`relative min-h-[42px] px-4 py-2 text-[11px] tracking-[0.18em] uppercase border transition-colors duration-300 cursor-pointer ${
+                    className={`relative min-h-[40px] sm:min-h-[42px] px-2 sm:px-4 py-2 text-[9.5px] sm:text-[11px] tracking-[0.1em] sm:tracking-[0.18em] uppercase border text-center flex items-center justify-center whitespace-nowrap transition-colors duration-300 cursor-pointer ${
                       isActive
                         ? "border-[#B18A52] bg-[#B18A52]/20 text-[#F2EBDD]"
                         : "border-[#B18A52]/20 bg-[#1B1814]/60 text-[#A69B89] hover:border-[#B18A52]/50 hover:text-[#D8C29B]"

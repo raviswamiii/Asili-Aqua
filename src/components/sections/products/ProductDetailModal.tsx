@@ -96,14 +96,16 @@ export function ProductDetailModal({
             className="relative my-auto w-full max-w-5xl max-h-[90vh] overflow-y-auto overscroll-contain border border-[#B18A52]/35 bg-[#1B1814] text-[#F2EBDD] shadow-2xl"
           >
             {/* Close Button */}
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label={modalLabels.close}
-              className="sticky top-4 float-right z-20 mr-4 mt-4 inline-flex h-11 w-11 items-center justify-center border border-[#B18A52]/35 bg-[#11100E]/90 text-[#F2EBDD] transition-colors hover:border-[#D8C29B] hover:text-[#D8C29B] cursor-pointer"
-            >
-              <X className="h-4 w-4" aria-hidden="true" />
-            </button>
+            <div className="sticky top-0 z-20 flex h-0 justify-end overflow-visible pointer-events-none">
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label={modalLabels.close}
+                className="pointer-events-auto mr-3 mt-3 sm:mr-4 sm:mt-4 inline-flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center border border-[#B18A52]/35 bg-[#11100E]/90 text-[#F2EBDD] transition-colors hover:border-[#D8C29B] hover:text-[#D8C29B] cursor-pointer"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12">
               {/* Left Gallery Column */}
