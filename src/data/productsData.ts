@@ -1,30 +1,32 @@
 import type { WhiskyProduct } from "@/types/product";
+import { brandConfig } from "@/data/brandConfig";
+
+const { name: brandName, slug: brandSlug, mark: brandMark } = brandConfig;
+const idPrefix = brandMark.toLowerCase();
 
 export const productsData: WhiskyProduct[] = [
   {
-    id: "cv-01",
-    slug: "cairnvoor-sovereign-decanter",
-    name: "Cairnvoor Sovereign Decanter",
+    id: `${idPrefix}-01`,
+    slug: `${brandSlug}-sovereign-decanter`,
+    name: `${brandName} Sovereign Decanter`,
     category: "Signature Single Malt",
     shortDescription:
       "Our flagship house expression—silky highland barley balanced with antique sherry oak and warm heather honey.",
-    fullDescription:
-      "Drawn from a small fictional marriage of first-fill Oloroso butts and seasoned refill hogsheads, the Sovereign Decanter represents Cairnvoor’s cleanest study in poise, texture, and lingering warmth.",
+    fullDescription: `Drawn from a small fictional marriage of first-fill Oloroso butts and seasoned refill hogsheads, the Sovereign Decanter represents ${brandName}’s cleanest study in poise, texture, and lingering warmth.`,
     primaryImage: "/images/product-sovereign.webp",
-    primaryImageAlt:
-      "Cairnvoor Sovereign Decanter square-shouldered crystal bottle with embossed charcoal crest label",
+    primaryImageAlt: `${brandName} Sovereign Decanter square-shouldered crystal bottle with embossed charcoal crest label`,
     heroImage: "/images/hero-bottle.webp",
     bottleImage: "/images/product-sovereign.webp",
     packagingImage: "/images/product-label-macro.webp",
     gallery: [
       {
         src: "/images/product-sovereign.webp",
-        alt: "Front profile of Cairnvoor Sovereign Decanter on dark slate",
+        alt: `Front profile of ${brandName} Sovereign Decanter on dark slate`,
         caption: "Heavy flint glass vessel with brushed bronze collar",
       },
       {
         src: "/images/product-label-macro.webp",
-        alt: "Macro detail of Cairnvoor embossed crest label and amber refraction",
+        alt: `Macro detail of ${brandName} embossed crest label and amber refraction`,
         caption: "Cotton-weave charcoal label with muted bronze crest",
       },
       {
@@ -59,29 +61,27 @@ export const productsData: WhiskyProduct[] = [
     signature: true,
     displayOrder: 1,
     availability: "Archive Showcase Only",
-    seoTitle: "Cairnvoor Sovereign Decanter | Signature Single Malt",
-    seoDescription:
-      "Explore the flagship Cairnvoor Sovereign Decanter—a study in antique sherry oak, heather honey, and unhurried balance.",
+    seoTitle: `${brandName} Sovereign Decanter | Signature Single Malt`,
+    seoDescription: `Explore the flagship ${brandName} Sovereign Decanter—a study in antique sherry oak, heather honey, and unhurried balance.`,
     ogImage: "/images/product-sovereign.webp",
   },
   {
-    id: "cv-02",
-    slug: "cairnvoor-cask-xviii",
-    name: "Cairnvoor Cask XVIII",
+    id: `${idPrefix}-02`,
+    slug: `${brandSlug}-cask-xviii`,
+    name: `${brandName} Cask XVIII`,
     category: "Cask Reserve",
     shortDescription:
       "Eighteen winters in deep charred oak—dense mahogany colour, dark treacle, and poised dry spice.",
     fullDescription:
       "Bottled as an illustrative collector reserve, Cask XVIII highlights heavy wood depth without obscuring the bright cereal core beneath. Deep espresso notes meet dried plum and burnished leather.",
     primaryImage: "/images/product-cask.webp",
-    primaryImageAlt:
-      "Cairnvoor Cask XVIII wide-shouldered bottle with dark wax seal and bronze-bordered charcoal label",
+    primaryImageAlt: `${brandName} Cask XVIII wide-shouldered bottle with dark wax seal and bronze-bordered charcoal label`,
     heroImage: "/images/product-cask.webp",
     bottleImage: "/images/product-cask.webp",
     gallery: [
       {
         src: "/images/product-cask.webp",
-        alt: "Cairnvoor Cask XVIII bottle on dark slate pedestal",
+        alt: `${brandName} Cask XVIII bottle on dark slate pedestal`,
         caption: "Apothecary silhouette sealed in matte espresso wax",
       },
       {
@@ -121,29 +121,27 @@ export const productsData: WhiskyProduct[] = [
     signature: false,
     displayOrder: 2,
     availability: "Limited Archive Release",
-    seoTitle: "Cairnvoor Cask XVIII | Aged Reserve Whisky",
-    seoDescription:
-      "Discover Cairnvoor Cask XVIII—deep mahogany Scotch whisky shaped by espresso wood notes, dark plum, and warming clove.",
+    seoTitle: `${brandName} Cask XVIII | Aged Reserve Whisky`,
+    seoDescription: `Discover ${brandName} Cask XVIII—deep mahogany Scotch whisky shaped by espresso wood notes, dark plum, and warming clove.`,
     ogImage: "/images/product-cask.webp",
   },
   {
-    id: "cv-03",
-    slug: "cairnvoor-peat-ember-xxi",
-    name: "Cairnvoor Peat & Ember XXI",
+    id: `${idPrefix}-03`,
+    slug: `${brandSlug}-peat-ember-xxi`,
+    name: `${brandName} Peat & Ember XXI`,
     category: "Peated Expression",
     shortDescription:
       "Whispered highland peat smoke draped over smoked orchard fruit, sea mist, and warm amber malt.",
     fullDescription:
       "Rather than overwhelming the palate with medicinal smoke, Peat & Ember XXI weaves gentle hearth soot into ripe golden pear, salted caramel, and weathered slate.",
     primaryImage: "/images/product-peat.webp",
-    primaryImageAlt:
-      "Cairnvoor Peat and Ember XXI smoked glass whisky bottle with subtle wisp of peat smoke",
+    primaryImageAlt: `${brandName} Peat and Ember XXI smoked glass whisky bottle with subtle wisp of peat smoke`,
     heroImage: "/images/product-peat.webp",
     bottleImage: "/images/product-peat.webp",
     gallery: [
       {
         src: "/images/product-peat.webp",
-        alt: "Cairnvoor Peat and Ember XXI studio bottle with atmospheric smoke",
+        alt: `${brandName} Peat and Ember XXI studio bottle with atmospheric smoke`,
         caption: "Smoked-tint flint vessel with slate cotton label",
       },
       {
@@ -183,29 +181,27 @@ export const productsData: WhiskyProduct[] = [
     signature: false,
     displayOrder: 3,
     availability: "Private Tasting Allocation",
-    seoTitle: "Cairnvoor Peat & Ember XXI | Peated Single Malt",
-    seoDescription:
-      "Explore Cairnvoor Peat & Ember XXI—delicate highland hearth smoke balanced by smoked pear, sea mist, and salted caramel.",
+    seoTitle: `${brandName} Peat & Ember XXI | Peated Single Malt`,
+    seoDescription: `Explore ${brandName} Peat & Ember XXI—delicate highland hearth smoke balanced by smoked pear, sea mist, and salted caramel.`,
     ogImage: "/images/product-peat.webp",
   },
   {
-    id: "cv-04",
-    slug: "cairnvoor-heritage-reserve-xxi",
-    name: "Cairnvoor Heritage Reserve XXI",
+    id: `${idPrefix}-04`,
+    slug: `${brandSlug}-heritage-reserve-xxi`,
+    name: `${brandName} Heritage Reserve XXI`,
     category: "Signature Single Malt",
     shortDescription:
       "Bright burnished gold—poached quince, honeycomb, and luminous orchard floral notes.",
     fullDescription:
       "Matured predominantly in first-fill and refill American oak casks, this illustrative vintage expression celebrates clarity, floral lift, and satin vanilla poise.",
     primaryImage: "/images/product-reserve.webp",
-    primaryImageAlt:
-      "Cairnvoor Heritage Reserve XXI tall crystal bottle with ivory textured label and bronze collar",
+    primaryImageAlt: `${brandName} Heritage Reserve XXI tall crystal bottle with ivory textured label and bronze collar`,
     heroImage: "/images/product-reserve.webp",
     bottleImage: "/images/product-reserve.webp",
     gallery: [
       {
         src: "/images/product-reserve.webp",
-        alt: "Cairnvoor Heritage Reserve XXI bottle on dark stone plinth",
+        alt: `${brandName} Heritage Reserve XXI bottle on dark stone plinth`,
         caption: "Tall architectural glass with ivory archival paper label",
       },
       {
@@ -245,9 +241,8 @@ export const productsData: WhiskyProduct[] = [
     signature: false,
     displayOrder: 4,
     availability: "Archive Showcase Only",
-    seoTitle: "Cairnvoor Heritage Reserve XXI | Highland Single Malt",
-    seoDescription:
-      "Discover Cairnvoor Heritage Reserve XXI—luminous amber single malt marked by acacia honey, poached quince, and sandalwood.",
+    seoTitle: `${brandName} Heritage Reserve XXI | Highland Single Malt`,
+    seoDescription: `Discover ${brandName} Heritage Reserve XXI—luminous amber single malt marked by acacia honey, poached quince, and sandalwood.`,
     ogImage: "/images/product-reserve.webp",
   },
 ];

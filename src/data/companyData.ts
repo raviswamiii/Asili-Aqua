@@ -1,30 +1,39 @@
 import type { CompanyData } from "@/types/company";
+import { brandConfig } from "@/data/brandConfig";
+
+const {
+  name: brandName,
+  wordmark: brandWordmark,
+  mark: brandMark,
+  slug: brandSlug,
+  domainSlug: brandDomainSlug,
+  faviconPath,
+} = brandConfig;
 
 export const companyData: CompanyData = {
   brand: {
-    name: "CAIRNVOOR",
-    shortName: "Cairnvoor",
+    name: brandName,
+    shortName: brandName,
     tagline: "Where time becomes character.",
     description:
       "A fictional independent Scotch whisky house devoted to slow maturation, quiet restraint, and unhurried craft.",
     philosophy:
       "Time is not an ingredient we accelerate. Every cask is left to speak at its own pace in stone silence.",
-    story:
-      "Conceived as a fictional Highland reserve house, Cairnvoor explores the dialogue between malted barley, copper, oak, and decades of unhurried stillness.",
+    story: `Conceived as a fictional Highland reserve house, ${brandName} explores the dialogue between malted barley, copper, oak, and decades of unhurried stillness.`,
     originLabel: "Glenvoor Valley · Fictional Placeholder Estate",
     logo: {
-      mark: "CV",
-      wordmark: "CAIRNVOOR",
+      mark: brandMark,
+      wordmark: brandWordmark,
       submark: "SCOTCH WHISKY HOUSE",
-      alt: "Cairnvoor Scotch Whisky House Crest",
+      alt: `${brandName} Scotch Whisky House Crest`,
     },
-    favicon: "/favicon/favicon.svg",
+    favicon: faviconPath,
     socialLinks: [
       {
         platform: "Instagram",
         label: "Instagram",
-        href: "https://instagram.com/cairnvoor-placeholder",
-        handle: "@cairnvoor.house",
+        href: `https://instagram.com/${brandSlug}-placeholder`,
+        handle: `@${brandDomainSlug}.house`,
       },
       {
         platform: "Journal",
@@ -35,8 +44,8 @@ export const companyData: CompanyData = {
       {
         platform: "LinkedIn",
         label: "LinkedIn",
-        href: "https://linkedin.com/company/cairnvoor-placeholder",
-        handle: "Cairnvoor House",
+        href: `https://linkedin.com/company/${brandSlug}-placeholder`,
+        handle: `${brandName} House`,
       },
     ],
   },
@@ -79,11 +88,9 @@ export const companyData: CompanyData = {
       eyebrow: "Single Malt Reserve",
       headlineLines: ["THE ART", "OF TIME"],
       supportingHeadline: "Some spirits are made to be remembered.",
-      description:
-        "Shaped in stone warehouses and patient oak, Cairnvoor honours stillness above haste.",
+      description: `Shaped in stone warehouses and patient oak, ${brandName} honours stillness above haste.`,
       image: "/images/HomeHeroImage.png",
-      imageAlt:
-        "Cairnvoor faceted crystal Scotch whisky decanter and cut crystal rocks glass on dark slate with golden light beams beside an oak barrel",
+      imageAlt: `${brandName} faceted crystal Scotch whisky decanter and cut crystal rocks glass on dark slate with golden light beams beside an oak barrel`,
       primaryCta: {
         label: "Explore Collection",
         href: "/collection",
@@ -179,8 +186,7 @@ export const companyData: CompanyData = {
       eyebrow: "Heritage & Origin",
       heading: "Rooted in mist, stone, and silence.",
       subheading: "Glenvoor Valley · Illustrative Placeholder Origin",
-      story:
-        "Set within a fictional highland glen where dark water mirrors brooding skies, Cairnvoor draws its aesthetic from weathered slate, peat smoke on winter wind, and quiet architecture built to outlast trends.",
+      story: `Set within a fictional highland glen where dark water mirrors brooding skies, ${brandName} draws its aesthetic from weathered slate, peat smoke on winter wind, and quiet architecture built to outlast trends.`,
       originNote:
         "Note: All origin locations, estate names, and archival references displayed here are fictional placeholder copy intended for brand presentation.",
       image: "/images/heritage-highlands.webp",
@@ -246,8 +252,7 @@ export const companyData: CompanyData = {
       eyebrow: "About the House",
       heading: "Patience etched in oak and stone.",
       subheading: "Fictional Scotch Whisky House · Editorial Monograph",
-      description:
-        "Cairnvoor was imagined as a tribute to quiet provenance—where craftsmanship is measured not by volume, but by stillness.",
+      description: `${brandName} was imagined as a tribute to quiet provenance—where craftsmanship is measured not by volume, but by stillness.`,
       image: "/images/heritage-highlands.webp",
       imageAlt:
         "Atmospheric stone distillery nestled beside a still misty highland loch at twilight",
@@ -258,7 +263,7 @@ export const companyData: CompanyData = {
       quote:
         "“We do not ask the cask for speed. We give it darkness, cool air, and decades of uninterrupted quiet.”",
       paragraphs: [
-        "Modern spirits often chase spectacle. Cairnvoor chooses permanence: heavy flint glass, honest wood, and flavours composed like an unhurried evening conversation.",
+        `Modern spirits often chase spectacle. ${brandName} chooses permanence: heavy flint glass, honest wood, and flavours composed like an unhurried evening conversation.`,
         "Every creative choice—from water warmth to cask charring—serves texture and balance rather than haste.",
       ],
       image: "/images/editorial-intro.webp",
@@ -342,8 +347,7 @@ export const companyData: CompanyData = {
       eyebrow: "Heritage & Character",
       heading: "A fictional house built on timeless craft codes.",
       originTitle: "Glenvoor Valley (Fictional Origin Placeholder)",
-      originDescription:
-        "While Cairnvoor is an entirely fictional showcase house, its visual and sensory architecture honours classic Scottish distillation traditions—granite hills, peat heather, and quiet stone warehouses.",
+      originDescription: `While ${brandName} is an entirely fictional showcase house, its visual and sensory architecture honours classic Scottish distillation traditions—granite hills, peat heather, and quiet stone warehouses.`,
       placeholderDisclaimer:
         "All geographical references, distillery names, and archival notes in this showcase are fictional placeholders editable via companyData.ts.",
       paragraphs: [
@@ -379,8 +383,7 @@ export const companyData: CompanyData = {
       description:
         "An editorial archive of fictional single malt bottlings—each defined by cask character, patience, and balance.",
       image: "/images/hero-bottle.webp",
-      imageAlt:
-        "Cairnvoor flagship whisky bottle illuminated on dark stone surface",
+      imageAlt: `${brandName} flagship whisky bottle illuminated on dark stone surface`,
     },
     categories: {
       eyebrow: "Curated Categories",
@@ -421,13 +424,12 @@ export const companyData: CompanyData = {
       macroImage: "/images/showcase-amber.webp",
       macroImageAlt:
         "Macro study of faceted crystal decanter glass and crystal stopper catching warm amber light over dark charred oak",
-      featuredProductSlug: "cairnvoor-sovereign-decanter",
+      featuredProductSlug: `${brandSlug}-sovereign-decanter`,
     },
     closing: {
       eyebrow: "House Concierge",
       heading: "Wish to explore our archive?",
-      description:
-        "Cairnvoor does not sell spirits online. For editorial, hospitality, or private house inquiries, reach our team directly.",
+      description: `${brandName} does not sell spirits online. For editorial, hospitality, or private house inquiries, reach our team directly.`,
       image: "/images/closing-atmosphere.webp",
       imageAlt:
         "Golden amber light rippling across dark obsidian stone in deep shadow",
@@ -456,19 +458,19 @@ export const companyData: CompanyData = {
       heading: "Quiet attention, never automated haste.",
       description:
         "Whether you are curating a private tasting room, requesting press materials, or exploring bespoke brand representation, our fictional house correspondence desk welcomes your note.",
-      note: "Please note: Cairnvoor is a fictional brand showcase and does not process online alcohol orders.",
+      note: `Please note: ${brandName} is a fictional brand showcase and does not process online alcohol orders.`,
     },
     contactInfo: {
       eyebrow: "House Directory",
       heading: "Direct Details",
       emailLabel: "Electronic Mail",
-      email: "concierge@cairnvoor.example",
+      email: `concierge@${brandDomainSlug}.example`,
       phoneLabel: "Telephone",
       phone: "+44 (0) 1463 000 184",
       addressLabel: "Fictional Tasting House",
       addressLines: [
-        "Cairnvoor House, Glenvoor Road",
-        "Inverness-shire IV00 1CV (Placeholder)",
+        `${brandName} House, Glenvoor Road`,
+        `Inverness-shire IV00 1${brandMark} (Placeholder)`,
         "Northern Highlands, Scotland",
       ],
       hoursLabel: "Correspondence Hours",
@@ -485,7 +487,7 @@ export const companyData: CompanyData = {
       description:
         "Complete the form below to prepare a direct email inquiry to our configured concierge address.",
       submissionMode: "mailto",
-      mailtoSubjectPrefix: "[Cairnvoor House Inquiry]",
+      mailtoSubjectPrefix: `[${brandName} House Inquiry]`,
       previewNotice:
         "Frontend-only static mode: submitting opens your default mail client addressed to our concierge, without storing data on a server.",
       fields: {
@@ -505,8 +507,7 @@ export const companyData: CompanyData = {
         "Your inquiry has been prepared for your email client. If it did not open automatically, please write directly to the concierge address listed beside this form.",
       previewSuccessMessage:
         "Preview mode: form validation succeeded. Configure an endpoint or mailto mode in companyData.ts for live delivery.",
-      endpointSuccessMessage:
-        "Thank you. Your correspondence has been dispatched to the Cairnvoor House desk.",
+      endpointSuccessMessage: `Thank you. Your correspondence has been dispatched to the ${brandName} House desk.`,
       errorMessage:
         "We could not complete your request automatically. Please verify your entries or reach us directly by email.",
     },
@@ -531,7 +532,7 @@ export const companyData: CompanyData = {
       { label: "Private Inquiry", href: "/contact" },
     ],
     copyrightPrefix: "©",
-    copyrightSuffix: "Cairnvoor House. Fictional brand showcase.",
+    copyrightSuffix: `${brandName} House. Fictional brand showcase.`,
     responsibleDrinkingNotice:
       "Please savour responsibly. This showcase does not sell alcohol and is intended solely for visitors of legal drinking age.",
   },
@@ -539,35 +540,32 @@ export const companyData: CompanyData = {
     enabled: true,
     minimumAge: 18,
     persistenceDays: 30,
-    storageKey: "cairnvoor_age_verified_v1",
+    storageKey: `${brandSlug.replaceAll("-", "_")}_age_verified_v1`,
     eyebrow: "Age Verification",
-    heading: "Enter Cairnvoor House",
+    heading: `Enter ${brandName} House`,
     message:
       "By entering this showcase, you confirm that you meet the legal age required to view alcoholic spirit content in your country or jurisdiction.",
     confirmLabel: "I Am of Legal Age",
     declineLabel: "I Am Under Legal Age",
     declinedHeading: "Access Restricted",
-    declinedMessage:
-      "Thank you for visiting Cairnvoor. Access to this whisky showcase is reserved strictly for individuals of legal drinking age.",
+    declinedMessage: `Thank you for visiting ${brandName}. Access to this whisky showcase is reserved strictly for individuals of legal drinking age.`,
     reconsiderLabel: "Reconfirm Age",
-    notice: "Enjoy Cairnvoor thoughtfully and responsibly.",
+    notice: `Enjoy ${brandName} thoughtfully and responsibly.`,
   },
   seo: {
-    siteTitle: "CAIRNVOOR | The Art of Time — Luxury Scotch Whisky Showcase",
-    titleTemplate: "%s | CAIRNVOOR",
-    defaultDescription:
-      "Explore Cairnvoor, a fictional luxury Scotch whisky house defined by patient maturation, copper distillation, and quiet Highland character.",
-    canonicalBaseUrl: "https://cairnvoor.example",
+    siteTitle: `${brandWordmark} | The Art of Time — Luxury Scotch Whisky Showcase`,
+    titleTemplate: `%s | ${brandWordmark}`,
+    defaultDescription: `Explore ${brandName}, a fictional luxury Scotch whisky house defined by patient maturation, copper distillation, and quiet Highland character.`,
+    canonicalBaseUrl: `https://${brandDomainSlug}.example`,
     defaultOgImage: "/images/hero-bottle.webp",
-    twitterHandle: "@cairnvoor_house",
+    twitterHandle: `@${brandDomainSlug}_house`,
     twitterCard: "summary_large_image",
     locale: "en_GB",
     pages: {
       home: {
-        title: "CAIRNVOOR | The Art of Time — Luxury Scotch Whisky",
-        description:
-          "Some spirits are made to be remembered. Enter the Cairnvoor House digital showcase of unhurried Scotch whisky craftsmanship.",
-        ogTitle: "CAIRNVOOR — The Art of Time",
+        title: `${brandWordmark} | The Art of Time — Luxury Scotch Whisky`,
+        description: `Some spirits are made to be remembered. Enter the ${brandName} House digital showcase of unhurried Scotch whisky craftsmanship.`,
+        ogTitle: `${brandWordmark} — The Art of Time`,
         ogDescription:
           "A cinematic luxury Scotch whisky brand showcase celebrating patient maturation, copper stills, and amber craft.",
         ogImage: "/images/hero-bottle.webp",
@@ -575,9 +573,8 @@ export const companyData: CompanyData = {
       },
       about: {
         title: "About & Craftsmanship",
-        description:
-          "Discover the philosophy, copper distillation stages, and fictional Highland provenance behind Cairnvoor Scotch Whisky House.",
-        ogTitle: "About Cairnvoor — Craftsmanship & Heritage",
+        description: `Discover the philosophy, copper distillation stages, and fictional Highland provenance behind ${brandName} Scotch Whisky House.`,
+        ogTitle: `About ${brandName} — Craftsmanship & Heritage`,
         ogDescription:
           "Inside our unhurried four-stage discipline: barley, copper distillation, dunnage oak maturation, and hand selection.",
         ogImage: "/images/craft-distillation.webp",
@@ -585,9 +582,8 @@ export const companyData: CompanyData = {
       },
       products: {
         title: "The Collection",
-        description:
-          "Browse Cairnvoor’s curated archive of fictional single malt, cask strength, and peated Scotch whisky expressions.",
-        ogTitle: "The Cairnvoor Collection — Whisky Expressions",
+        description: `Browse ${brandName}’s curated archive of fictional single malt, cask strength, and peated Scotch whisky expressions.`,
+        ogTitle: `The ${brandName} Collection — Whisky Expressions`,
         ogDescription:
           "Explore tasting notes, aroma profiles, and detailed craftsmanship studies across our signature expressions.",
         ogImage: "/images/product-sovereign.webp",
@@ -595,11 +591,9 @@ export const companyData: CompanyData = {
       },
       contact: {
         title: "Contact & Inquiries",
-        description:
-          "Connect with the Cairnvoor House concierge desk for editorial requests, hospitality inquiries, and private tasting correspondence.",
-        ogTitle: "Contact Cairnvoor House",
-        ogDescription:
-          "Reach our correspondence desk or prepare a direct inquiry regarding the Cairnvoor whisky showcase.",
+        description: `Connect with the ${brandName} House concierge desk for editorial requests, hospitality inquiries, and private tasting correspondence.`,
+        ogTitle: `Contact ${brandName} House`,
+        ogDescription: `Reach our correspondence desk or prepare a direct inquiry regarding the ${brandName} whisky showcase.`,
         ogImage: "/images/contact-lounge.webp",
         canonicalPath: "/contact",
       },

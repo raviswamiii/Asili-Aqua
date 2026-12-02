@@ -146,7 +146,7 @@ export function HeroSection() {
             fill
             priority
             sizes="100vw"
-            className="object-contain object-right"
+            className="object-contain object-right lg:object-cover lg:object-center"
           />
           <div
             aria-hidden="true"

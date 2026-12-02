@@ -56,7 +56,7 @@ export function Navbar() {
 
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-5 lg:gap-9"
+            className="hidden md:flex items-center gap-6 lg:gap-9 md:ml-auto"
           >
             {items.map((item) => {
               const isActive =
@@ -85,15 +85,6 @@ export function Navbar() {
               );
             })}
           </nav>
-
-          <div className="hidden md:flex items-center">
-            <Link
-              href={cta.href}
-              className="border border-[#B18A52]/55 bg-[#1B1814]/65 px-3.5 py-2 lg:px-5 lg:py-2.5 text-[10px] lg:text-[11px] tracking-[0.18em] lg:tracking-[0.22em] uppercase text-[#D8C29B] whitespace-nowrap transition-colors duration-300 hover:border-[#D8C29B] hover:bg-[#B18A52]/15 hover:text-[#F2EBDD]"
-            >
-              {cta.label}
-            </Link>
-          </div>
 
           <button
             type="button"

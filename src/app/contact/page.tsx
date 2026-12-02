@@ -12,7 +12,6 @@ export default function ContactPage() {
   return (
     <>
       <ContactHeroSection />
-      <ContactIntroSection />
       <ContactInfoSection />
       <ContactFormSection />
       <ContactClosingSection />
