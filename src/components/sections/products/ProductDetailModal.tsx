@@ -154,99 +154,106 @@ export function ProductDetailModal({
               </div>
 
               {/* Right Sensory & Dossier Column */}
-              <div className="lg:col-span-7 p-6 sm:p-8 space-y-4 sm:space-y-5 flex flex-col justify-center">
-                <div>
-                  <span className="text-eyebrow text-[#B18A52]">
-                    {product.category}
-                  </span>
-                  <h2
-                    id="product-dossier-title"
-                    className="mt-1.5 font-editorial text-3xl sm:text-4xl text-[#F2EBDD] leading-tight"
-                  >
-                    {product.name}
-                  </h2>
-                  <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#A69B89]">
-                    {product.fullDescription}
-                  </p>
-                </div>
+              <div className="lg:col-span-7 lg:relative">
+                <div
+                  data-lenis-prevent
+                  className="lg:absolute lg:inset-0 lg:overflow-y-auto lg:overscroll-contain flex flex-col"
+                >
+                  <div className="my-auto p-6 sm:p-8 space-y-4 sm:space-y-5">
+                    <div className="pr-12 sm:pr-14">
+                      <span className="text-eyebrow text-[#B18A52]">
+                        {product.category}
+                      </span>
+                      <h2
+                        id="product-dossier-title"
+                        className="mt-1.5 font-editorial text-3xl sm:text-4xl text-[#F2EBDD] leading-tight"
+                      >
+                        {product.name}
+                      </h2>
+                      <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#A69B89]">
+                        {product.fullDescription}
+                      </p>
+                    </div>
 
-                {/* Tasting Notes Tags */}
-                {product.tastingNotes.length > 0 ? (
-                  <div>
-                    <p className="text-eyebrow text-[#B18A52] mb-2">
-                      {modalLabels.tastingNotes}
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {product.tastingNotes.map((note) => (
-                        <span
-                          key={note}
-                          className="border border-[#B18A52]/25 bg-[#252019] px-2.5 py-1 text-[11px] tracking-[0.12em] uppercase text-[#D8C29B]"
-                        >
-                          {note}
+                    {/* Tasting Notes Tags */}
+                    {product.tastingNotes.length > 0 ? (
+                      <div>
+                        <p className="text-eyebrow text-[#B18A52] mb-2">
+                          {modalLabels.tastingNotes}
+                        </p>
+                        <div className="flex flex-wrap gap-2">
+                          {product.tastingNotes.map((note) => (
+                            <span
+                              key={note}
+                              className="border border-[#B18A52]/25 bg-[#252019] px-2.5 py-1 text-[11px] tracking-[0.12em] uppercase text-[#D8C29B]"
+                            >
+                              {note}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    ) : null}
+
+                    {/* Aroma / Palate / Finish */}
+                    <div className="divide-y divide-[#B18A52]/15 border-y border-[#B18A52]/15">
+                      <div className="py-2 grid grid-cols-1 sm:grid-cols-12 gap-2">
+                        <span className="sm:col-span-3 text-xs tracking-[0.2em] uppercase text-[#B18A52]">
+                          {modalLabels.aroma}
                         </span>
-                      ))}
+                        <span className="sm:col-span-9 text-sm text-[#F2EBDD]/90">
+                          {product.aroma}
+                        </span>
+                      </div>
+                      <div className="py-2 grid grid-cols-1 sm:grid-cols-12 gap-2">
+                        <span className="sm:col-span-3 text-xs tracking-[0.2em] uppercase text-[#B18A52]">
+                          {modalLabels.flavour}
+                        </span>
+                        <span className="sm:col-span-9 text-sm text-[#F2EBDD]/90">
+                          {product.flavour}
+                        </span>
+                      </div>
+                      <div className="py-2 grid grid-cols-1 sm:grid-cols-12 gap-2">
+                        <span className="sm:col-span-3 text-xs tracking-[0.2em] uppercase text-[#B18A52]">
+                          {modalLabels.finish}
+                        </span>
+                        <span className="sm:col-span-9 text-sm text-[#F2EBDD]/90">
+                          {product.finish}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Optional Expression Specifications */}
+                    {optionalSpecs.length > 0 ? (
+                      <div>
+                        <p className="text-eyebrow text-[#B18A52] mb-2">
+                          {modalLabels.details}
+                        </p>
+                        <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-2.5 text-sm">
+                          {optionalSpecs.map((spec) => (
+                            <div
+                              key={spec.label}
+                              className="border-b border-[#B18A52]/10 pb-2"
+                            >
+                              <dt className="text-[11px] tracking-[0.16em] uppercase text-[#A69B89]">
+                                {spec.label}
+                              </dt>
+                              <dd className="mt-0.5 text-[#F2EBDD]">{spec.value}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </div>
+                    ) : null}
+
+                    <div className="pt-2 flex flex-wrap items-center gap-4">
+                      <Button
+                        href={modalLabels.inquireHref}
+                        variant="primary"
+                        showArrow
+                      >
+                        {modalLabels.inquireCta}
+                      </Button>
                     </div>
                   </div>
-                ) : null}
-
-                {/* Aroma / Palate / Finish */}
-                <div className="divide-y divide-[#B18A52]/15 border-y border-[#B18A52]/15">
-                  <div className="py-2 grid grid-cols-1 sm:grid-cols-12 gap-2">
-                    <span className="sm:col-span-3 text-xs tracking-[0.2em] uppercase text-[#B18A52]">
-                      {modalLabels.aroma}
-                    </span>
-                    <span className="sm:col-span-9 text-sm text-[#F2EBDD]/90">
-                      {product.aroma}
-                    </span>
-                  </div>
-                  <div className="py-2 grid grid-cols-1 sm:grid-cols-12 gap-2">
-                    <span className="sm:col-span-3 text-xs tracking-[0.2em] uppercase text-[#B18A52]">
-                      {modalLabels.flavour}
-                    </span>
-                    <span className="sm:col-span-9 text-sm text-[#F2EBDD]/90">
-                      {product.flavour}
-                    </span>
-                  </div>
-                  <div className="py-2 grid grid-cols-1 sm:grid-cols-12 gap-2">
-                    <span className="sm:col-span-3 text-xs tracking-[0.2em] uppercase text-[#B18A52]">
-                      {modalLabels.finish}
-                    </span>
-                    <span className="sm:col-span-9 text-sm text-[#F2EBDD]/90">
-                      {product.finish}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Optional Expression Specifications */}
-                {optionalSpecs.length > 0 ? (
-                  <div>
-                    <p className="text-eyebrow text-[#B18A52] mb-2">
-                      {modalLabels.details}
-                    </p>
-                    <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-2.5 text-sm">
-                      {optionalSpecs.map((spec) => (
-                        <div
-                          key={spec.label}
-                          className="border-b border-[#B18A52]/10 pb-2"
-                        >
-                          <dt className="text-[11px] tracking-[0.16em] uppercase text-[#A69B89]">
-                            {spec.label}
-                          </dt>
-                          <dd className="mt-0.5 text-[#F2EBDD]">{spec.value}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-                ) : null}
-
-                <div className="pt-2 flex flex-wrap items-center gap-4">
-                  <Button
-                    href={modalLabels.inquireHref}
-                    variant="primary"
-                    showArrow
-                  >
-                    {modalLabels.inquireCta}
-                  </Button>
                 </div>
               </div>
             </div>
