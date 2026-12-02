@@ -39,13 +39,13 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${
+        className={`fixed inset-x-0 top-0 z-40 flex items-center transition-[background-color,padding] duration-500 h-14 sm:h-16 md:h-[72px] lg:block lg:h-auto ${
           scrolled
-            ? "bg-[#11100E]/92 backdrop-blur-md border-b border-[#B18A52]/20 py-3.5"
-            : "bg-gradient-to-b from-[#11100E]/85 via-[#11100E]/45 to-transparent border-b border-transparent py-5"
+            ? "bg-[#11100E]/92 backdrop-blur-md lg:py-3.5"
+            : "bg-[#11100E] lg:bg-transparent lg:bg-gradient-to-b lg:from-[#11100E]/85 lg:via-[#11100E]/45 lg:to-transparent lg:py-5"
         }`}
       >
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
           <Link
             href="/"
             aria-label={companyData.brand.logo.alt}
@@ -101,12 +101,12 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? mobileCloseLabel : mobileOpenLabel}
-            className="relative z-50 inline-flex h-11 w-11 items-center justify-center border border-[#B18A52]/30 bg-[#1B1814]/70 text-[#F2EBDD] md:hidden cursor-pointer"
+            className="relative z-50 inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center border border-[#B18A52]/30 bg-[#1B1814]/70 text-[#F2EBDD] md:hidden cursor-pointer"
           >
             {mobileOpen ? (
-              <X className="h-5 w-5" aria-hidden="true" />
+              <X className="h-4 w-4" aria-hidden="true" />
             ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
+              <Menu className="h-4 w-4" aria-hidden="true" />
             )}
           </button>
         </div>

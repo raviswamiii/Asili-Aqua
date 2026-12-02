@@ -35,7 +35,7 @@ export function ContactHeroSection() {
     <section
       ref={sectionRef}
       aria-label={hero.eyebrow}
-      className="relative mt-[68px] sm:mt-[76px] lg:mt-0 aspect-[16/9] lg:aspect-auto lg:min-h-[100svh] flex items-center overflow-hidden bg-[#11100E] py-4 sm:py-8 lg:py-28"
+      className="relative mt-14 sm:mt-16 md:mt-[72px] lg:mt-0 aspect-[16/9] lg:aspect-auto lg:min-h-[100svh] flex items-center overflow-hidden bg-[#11100E] py-4 sm:py-8 lg:py-28"
     >
       {/* Background Image with Home-Matched Reveal & Scroll Parallax */}
       <div
