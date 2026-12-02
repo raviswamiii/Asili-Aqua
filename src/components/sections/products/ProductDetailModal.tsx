@@ -58,6 +58,12 @@ export function ProductDetailModal({
         : [];
 
   const activePhoto = gallery[activeImageIndex] ?? gallery[0];
+  const galleryFrameWidth =
+    gallery.length <= 1
+      ? "w-[min(100%,calc((88svh-4rem)*0.75))]"
+      : gallery.length <= 3
+        ? "w-[min(100%,calc((88svh-4.5rem)*0.5625))]"
+        : "w-[min(100%,calc((88svh-5.5rem)*0.45))]";
 
   const optionalSpecs = product
     ? [
@@ -84,7 +90,7 @@ export function ProductDetailModal({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#11100E]/92 backdrop-blur-md p-4 sm:p-6 lg:p-10 overflow-hidden"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#11100E]/92 backdrop-blur-md p-3 sm:p-5 lg:p-6 overflow-hidden"
         >
           <motion.div
             data-lenis-prevent
@@ -93,7 +99,7 @@ export function ProductDetailModal({
             exit={{ opacity: 0, y: 12, scale: 0.99 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             onClick={(event) => event.stopPropagation()}
-            className="relative my-auto w-full max-w-6xl max-h-[90vh] overflow-y-auto overscroll-contain border border-[#B18A52]/35 bg-[#1B1814] text-[#F2EBDD] shadow-2xl"
+            className="relative my-auto w-full max-w-6xl max-h-[90svh] overflow-y-auto md:overflow-hidden overscroll-contain border border-[#B18A52]/35 bg-[#1B1814] text-[#F2EBDD] shadow-2xl"
           >
             {/* Close Button */}
             <div className="sticky top-0 z-20 flex h-0 justify-end overflow-visible pointer-events-none">
@@ -107,57 +113,59 @@ export function ProductDetailModal({
               </button>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12">
+            <div className="grid grid-cols-1 md:grid-cols-12">
               {/* Left Gallery Column */}
-              <div className="lg:col-span-5 bg-[#11100E] p-5 sm:p-6 flex flex-col justify-start border-b lg:border-b-0 lg:border-r border-[#B18A52]/20">
-                <div className="relative aspect-[3/4] w-full mx-auto overflow-hidden border border-[#B18A52]/20 bg-[#11100E]">
-                  {activePhoto ? (
-                    <Image
-                      src={activePhoto.src}
-                      alt={activePhoto.alt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 40vw"
-                      className="object-cover object-center"
-                    />
+              <div className="md:col-span-5 bg-[#11100E] p-4 sm:p-5 lg:p-6 flex flex-col justify-start border-b md:border-b-0 md:border-r border-[#B18A52]/20">
+                <div className={`mx-auto ${galleryFrameWidth}`}>
+                  <div className="relative aspect-[3/4] w-full overflow-hidden border border-[#B18A52]/20 bg-[#11100E]">
+                    {activePhoto ? (
+                      <Image
+                        src={activePhoto.src}
+                        alt={activePhoto.alt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 40vw"
+                        className="object-cover object-center"
+                      />
+                    ) : null}
+                  </div>
+
+                  {gallery.length > 1 ? (
+                    <div className="mt-3">
+                      <div className="grid grid-cols-3 gap-2.5">
+                        {gallery.map((item, idx) => (
+                          <button
+                            key={item.src}
+                            type="button"
+                            onClick={() =>
+                              setSelection({ productId: product.id, index: idx })
+                            }
+                            aria-label={item.alt}
+                            className={`relative aspect-[3/4] overflow-hidden border bg-[#11100E] transition-all cursor-pointer ${
+                              idx === activeImageIndex
+                                ? "border-[#B18A52] opacity-100"
+                                : "border-[#B18A52]/20 opacity-55 hover:opacity-85"
+                            }`}
+                          >
+                            <Image
+                              src={item.src}
+                              alt={item.alt}
+                              fill
+                              sizes="120px"
+                              className="object-cover object-center"
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    </div>
                   ) : null}
                 </div>
-
-                {gallery.length > 1 ? (
-                  <div className="mt-4">
-                    <div className="grid grid-cols-3 gap-2.5">
-                      {gallery.map((item, idx) => (
-                        <button
-                          key={item.src}
-                          type="button"
-                          onClick={() =>
-                            setSelection({ productId: product.id, index: idx })
-                          }
-                          aria-label={item.alt}
-                          className={`relative aspect-[3/4] overflow-hidden border bg-[#11100E] transition-all cursor-pointer ${
-                            idx === activeImageIndex
-                              ? "border-[#B18A52] opacity-100"
-                              : "border-[#B18A52]/20 opacity-55 hover:opacity-85"
-                          }`}
-                        >
-                          <Image
-                            src={item.src}
-                            alt={item.alt}
-                            fill
-                            sizes="120px"
-                            className="object-cover object-center"
-                          />
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                ) : null}
               </div>
 
               {/* Right Sensory & Dossier Column */}
-              <div className="lg:col-span-7 lg:relative">
+              <div className="md:col-span-7 md:relative">
                 <div
                   data-lenis-prevent
-                  className="lg:absolute lg:inset-0 lg:overflow-y-auto lg:overscroll-contain flex flex-col"
+                  className="md:absolute md:inset-0 md:overflow-y-auto md:overscroll-contain flex flex-col"
                 >
                   <div className="my-auto p-6 sm:p-8 space-y-4 sm:space-y-5">
                     <div className="pr-12 sm:pr-14">
