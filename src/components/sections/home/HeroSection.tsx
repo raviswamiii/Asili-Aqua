@@ -139,7 +139,7 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       aria-label={hero.eyebrow}
-      className="relative mt-14 sm:mt-16 md:mt-[72px] lg:mt-0 min-h-[calc(100svh-3.5rem)] sm:min-h-[calc(100svh-4rem)] md:min-h-[calc(100svh-72px)] lg:min-h-[100svh] flex items-end md:items-center overflow-hidden bg-[#11100E] pt-36 pb-9 sm:pt-40 sm:pb-12 md:pt-40 md:pb-16 lg:pt-40 lg:pb-12 xl:pt-44 xl:pb-16"
+      className="relative mt-14 sm:mt-16 md:mt-[72px] lg:mt-0 min-h-[calc(100svh-3.5rem)] sm:min-h-[calc(100svh-4rem)] md:min-h-[calc(100svh-72px)] lg:min-h-[100svh] flex items-end md:items-center overflow-hidden bg-[#11100E] pt-24 pb-10 sm:pt-28 sm:pb-14 md:py-20 lg:pt-40 lg:pb-12 xl:pt-44 xl:pb-16"
     >
       {/* Full-Screen Right-Aligned Bottle Campaign Layer */}
       <div
@@ -169,8 +169,8 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Top-Left Hero Brand Crest */}
-      <div className="pointer-events-none absolute inset-x-0 top-4 sm:top-5 md:top-6 lg:top-5 z-20">
+      {/* Top-Left Hero Brand Crest (Desktop) */}
+      <div className="hidden lg:block pointer-events-none absolute inset-x-0 top-5 z-20">
         <Container size="wide">
           <div
             id="home-hero-crest"

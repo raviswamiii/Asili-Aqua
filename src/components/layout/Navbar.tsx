@@ -16,7 +16,7 @@ export function Navbar() {
   const [openForPath, setOpenForPath] = useState<string | null>(null);
 
   const mobileOpen = openForPath === pathname;
-  const showBrand = pathname !== "/" || heroLogoExited || mobileOpen;
+  const showDesktopBrand = pathname !== "/" || heroLogoExited;
 
   useEffect(() => {
     const updateVisibility = () => {
@@ -24,6 +24,11 @@ export function Navbar() {
 
       if (pathname !== "/") {
         setHeroLogoExited(true);
+        return;
+      }
+
+      if (window.innerWidth < 1024) {
+        setHeroLogoExited(false);
         return;
       }
 
@@ -70,24 +75,32 @@ export function Navbar() {
         }`}
       >
         <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-2.5 sm:gap-3 lg:gap-4 px-5 sm:px-8 lg:px-12">
+          <Link
+            href="/"
+            aria-label={companyData.brand.logo.alt}
+            className="relative z-50 inline-flex items-center lg:hidden focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#D8C29B]"
+          >
+            <BrandLogo compact />
+          </Link>
+
           <motion.div
             initial={false}
             animate={{
-              opacity: showBrand ? 1 : 0,
-              y: showBrand ? 0 : -6,
-              scale: showBrand ? 1 : 0.96,
+              opacity: showDesktopBrand ? 1 : 0,
+              y: showDesktopBrand ? 0 : -6,
+              scale: showDesktopBrand ? 1 : 0.96,
             }}
             transition={{
-              duration: showBrand ? 0.65 : 0.35,
+              duration: showDesktopBrand ? 0.65 : 0.35,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className={`relative z-50 ${showBrand ? "" : "pointer-events-none"}`}
+            className={`hidden lg:block relative z-50 ${showDesktopBrand ? "" : "pointer-events-none"}`}
           >
             <Link
               href="/"
               aria-label={companyData.brand.logo.alt}
-              tabIndex={showBrand ? undefined : -1}
-              aria-hidden={!showBrand}
+              tabIndex={showDesktopBrand ? undefined : -1}
+              aria-hidden={!showDesktopBrand}
               className="inline-flex items-center focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#D8C29B]"
             >
               <BrandLogo compact />
