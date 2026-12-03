@@ -61,11 +61,24 @@ export function buildRootMetadata(): Metadata {
     applicationName: brand.name,
     icons: {
       icon: [
-        { url: "/favicon.ico" },
-        { url: brand.favicon, type: "image/png" },
+        {
+          url: new URL(brand.favicon, seo.canonicalBaseUrl).toString(),
+          type: "image/png",
+          sizes: "256x256",
+        },
+        {
+          url: new URL("/favicon.ico", seo.canonicalBaseUrl).toString(),
+          sizes: "32x32",
+        },
       ],
-      shortcut: "/favicon.ico",
-      apple: "/apple-icon.png",
+      shortcut: new URL(brand.favicon, seo.canonicalBaseUrl).toString(),
+      apple: [
+        {
+          url: new URL("/apple-icon.png", seo.canonicalBaseUrl).toString(),
+          sizes: "180x180",
+          type: "image/png",
+        },
+      ],
     },
     openGraph: {
       type: "website",
