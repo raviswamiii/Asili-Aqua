@@ -1,28 +1,51 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { companyData } from "@/data/companyData";
+import { BrandLogo } from "@/components/shared/BrandLogo";
 
 export function Navbar() {
   const pathname = usePathname();
+  const headerRef = useRef<HTMLElement | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [heroLogoExited, setHeroLogoExited] = useState(false);
   const [openForPath, setOpenForPath] = useState<string | null>(null);
 
   const mobileOpen = openForPath === pathname;
+  const showBrand = pathname !== "/" || heroLogoExited || mobileOpen;
 
   useEffect(() => {
-    const onScroll = () => {
+    const updateVisibility = () => {
       setScrolled(window.scrollY > 28);
+
+      if (pathname !== "/") {
+        setHeroLogoExited(true);
+        return;
+      }
+
+      const heroCrest = document.getElementById("home-hero-crest");
+      if (!heroCrest) {
+        setHeroLogoExited(window.scrollY > 120);
+        return;
+      }
+
+      const headerHeight = headerRef.current?.getBoundingClientRect().height ?? 64;
+      const crestRect = heroCrest.getBoundingClientRect();
+      setHeroLogoExited(crestRect.bottom <= Math.max(headerHeight - 8, 0));
     };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+
+    updateVisibility();
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    window.addEventListener("resize", updateVisibility, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateVisibility);
+      window.removeEventListener("resize", updateVisibility);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -39,6 +62,7 @@ export function Navbar() {
   return (
     <>
       <header
+        ref={headerRef}
         className={`fixed inset-x-0 top-0 z-40 flex items-center transition-[background-color,padding] duration-500 h-14 sm:h-16 md:h-[72px] lg:block lg:h-auto ${
           scrolled
             ? "bg-[#11100E]/92 backdrop-blur-md lg:py-3.5"
@@ -49,31 +73,20 @@ export function Navbar() {
           <Link
             href="/"
             aria-label={companyData.brand.logo.alt}
-            className="relative z-50 order-2 lg:order-1 mr-auto lg:mr-0 inline-flex items-center focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#D8C29B]"
+            tabIndex={showBrand ? undefined : -1}
+            aria-hidden={!showBrand}
+            className={`relative z-50 inline-flex items-center transition-all duration-300 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#D8C29B] ${
+              showBrand
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 -translate-y-1 pointer-events-none"
+            }`}
           >
-            <span className="font-editorial tracking-[0.22em] text-[#F2EBDD] uppercase whitespace-nowrap text-lg sm:text-xl md:text-[1.35rem] lg:text-2xl leading-none">
-              {companyData.brand.logo.wordmark}
-            </span>
-          </Link>
-
-          <Link
-            href="/"
-            aria-label={`${companyData.brand.logo.wordmark} home`}
-            className="relative z-50 order-1 lg:order-2 inline-flex shrink-0 items-center justify-center focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#D8C29B]"
-          >
-            <Image
-              src="/images/brand-logo.png"
-              alt={companyData.brand.logo.alt}
-              width={357}
-              height={499}
-              priority
-              className="h-9 sm:h-10 md:h-11 lg:h-12 w-auto shrink-0 object-contain"
-            />
+            <BrandLogo compact />
           </Link>
 
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex order-3 items-center gap-6 lg:gap-9"
+            className="hidden md:flex ml-auto items-center gap-6 lg:gap-9"
           >
             {items.map((item) => {
               const isActive =
@@ -109,7 +122,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? mobileCloseLabel : mobileOpenLabel}
-            className="relative z-50 order-3 inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center border border-[#B18A52]/30 bg-[#1B1814]/70 text-[#F2EBDD] md:hidden cursor-pointer"
+            className="relative z-50 ml-auto inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center border border-[#B18A52]/30 bg-[#1B1814]/70 text-[#F2EBDD] md:hidden cursor-pointer"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />

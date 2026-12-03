@@ -15,7 +15,6 @@ export function HeroSection() {
   const mediaParallaxRef = useRef<HTMLDivElement | null>(null);
   const mediaLayerRef = useRef<HTMLDivElement | null>(null);
   const crestRef = useRef<HTMLDivElement | null>(null);
-  const brandRef = useRef<HTMLParagraphElement | null>(null);
   const eyebrowRef = useRef<HTMLParagraphElement | null>(null);
   const lineRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const supportingRef = useRef<HTMLParagraphElement | null>(null);
@@ -50,15 +49,6 @@ export function HeroSection() {
           { autoAlpha: 0, y: 12 },
           { autoAlpha: 1, y: 0, duration: 0.55 },
           0.06
-        );
-      }
-
-      if (brandRef.current) {
-        tl.fromTo(
-          brandRef.current,
-          { autoAlpha: 0, y: 12 },
-          { autoAlpha: 1, y: 0, duration: 0.55 },
-          0.1
         );
       }
 
@@ -149,7 +139,7 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       aria-label={hero.eyebrow}
-      className="relative mt-14 sm:mt-16 md:mt-[72px] lg:mt-0 min-h-[calc(100svh-3.5rem)] sm:min-h-[calc(100svh-4rem)] md:min-h-[calc(100svh-72px)] lg:min-h-[100svh] flex items-end md:items-center overflow-hidden bg-[#11100E] pt-20 pb-9 sm:pt-24 sm:pb-12 md:py-16 lg:pt-24 lg:pb-16"
+      className="relative mt-14 sm:mt-16 md:mt-[72px] lg:mt-0 min-h-[calc(100svh-3.5rem)] sm:min-h-[calc(100svh-4rem)] md:min-h-[calc(100svh-72px)] lg:min-h-[100svh] flex items-end md:items-center overflow-hidden bg-[#11100E] pt-36 pb-9 sm:pt-40 sm:pb-12 md:pt-40 md:pb-16 lg:pt-40 lg:pb-12 xl:pt-44 xl:pb-16"
     >
       {/* Full-Screen Right-Aligned Bottle Campaign Layer */}
       <div
@@ -179,40 +169,37 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Centered Brand Crest above Left-Aligned Editorial Copy */}
-      <Container size="wide" className="relative z-10">
-        <div className="w-fit max-w-full md:max-w-md lg:max-w-xl text-left">
-          <div className="w-full mb-3 sm:mb-3.5 lg:mb-4 text-center">
-            <div
-              ref={crestRef}
-              className="flex items-center justify-center gap-3 sm:gap-4"
-            >
-              <span
-                aria-hidden="true"
-                className="h-px flex-1 max-w-[72px] sm:max-w-[110px] lg:max-w-[130px] bg-gradient-to-r from-transparent via-[#B18A52]/65 to-[#D8C29B]/90"
-              />
-              <Image
-                src="/images/brand-logo.png"
-                alt={companyData.brand.logo.alt}
-                width={357}
-                height={499}
-                priority
-                className="h-14 sm:h-16 md:h-[72px] lg:h-[84px] w-auto shrink-0 object-contain drop-shadow-[0_6px_22px_rgba(177,138,82,0.22)]"
-              />
-              <span
-                aria-hidden="true"
-                className="h-px flex-1 max-w-[72px] sm:max-w-[110px] lg:max-w-[130px] bg-gradient-to-l from-transparent via-[#B18A52]/65 to-[#D8C29B]/90"
-              />
-            </div>
-
-            <p
-              ref={brandRef}
-              className="mt-2 sm:mt-2.5 font-editorial font-normal uppercase tracking-[0.14em] leading-none text-[1.6rem] sm:text-[2rem] md:text-[2.15rem] lg:text-[2.6rem] bg-gradient-to-b from-[#F3E2BA] via-[#D9B675] to-[#B18A52] bg-clip-text text-transparent"
-            >
-              {companyData.brand.logo.wordmark}
-            </p>
+      {/* Top-Left Hero Brand Crest */}
+      <div className="pointer-events-none absolute inset-x-0 top-4 sm:top-5 md:top-6 lg:top-5 z-20">
+        <Container size="wide">
+          <div
+            id="home-hero-crest"
+            ref={crestRef}
+            className="inline-flex items-center justify-center gap-3 sm:gap-3.5"
+          >
+            <span
+              aria-hidden="true"
+              className="h-px w-7 sm:w-10 lg:w-12 bg-gradient-to-r from-transparent via-[#B18A52]/65 to-[#D8C29B]/90"
+            />
+            <Image
+              src="/images/brand-logo.png"
+              alt={companyData.brand.logo.alt}
+              width={357}
+              height={499}
+              priority
+              className="h-16 sm:h-20 md:h-24 xl:h-28 w-auto shrink-0 object-contain drop-shadow-[0_6px_22px_rgba(177,138,82,0.25)]"
+            />
+            <span
+              aria-hidden="true"
+              className="h-px w-7 sm:w-10 lg:w-12 bg-gradient-to-l from-transparent via-[#B18A52]/65 to-[#D8C29B]/90"
+            />
           </div>
+        </Container>
+      </div>
 
+      {/* Left-Aligned Editorial Copy */}
+      <Container size="wide" className="relative z-10">
+        <div className="max-w-lg md:max-w-md lg:max-w-2xl text-left">
           <p
             ref={eyebrowRef}
             className="text-[11px] sm:text-xs lg:text-eyebrow tracking-[0.22em] sm:tracking-[0.24em] uppercase font-medium text-[#B18A52] mb-2.5 sm:mb-3.5 lg:mb-5 inline-flex items-center gap-2.5 sm:gap-3"
