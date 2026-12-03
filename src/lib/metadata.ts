@@ -30,6 +30,7 @@ export function buildPageMetadata(pageKey: PageKey): Metadata {
       images: [
         {
           url: ogImageUrl,
+          secureUrl: ogImageUrl,
           width: 1200,
           height: 630,
           alt: pageSeo.ogTitle,
@@ -48,6 +49,7 @@ export function buildPageMetadata(pageKey: PageKey): Metadata {
 
 export function buildRootMetadata(): Metadata {
   const { seo, brand } = companyData;
+  const defaultOgImageUrl = new URL(seo.defaultOgImage, seo.canonicalBaseUrl).toString();
 
   return {
     metadataBase: new URL(seo.canonicalBaseUrl),
@@ -58,9 +60,12 @@ export function buildRootMetadata(): Metadata {
     description: seo.defaultDescription,
     applicationName: brand.name,
     icons: {
-      icon: [{ url: brand.favicon, type: "image/png" }],
-      shortcut: brand.favicon,
-      apple: brand.favicon,
+      icon: [
+        { url: "/favicon.ico" },
+        { url: brand.favicon, type: "image/png" },
+      ],
+      shortcut: "/favicon.ico",
+      apple: "/apple-icon.png",
     },
     openGraph: {
       type: "website",
@@ -70,7 +75,8 @@ export function buildRootMetadata(): Metadata {
       description: seo.defaultDescription,
       images: [
         {
-          url: seo.defaultOgImage,
+          url: defaultOgImageUrl,
+          secureUrl: defaultOgImageUrl,
           width: 1200,
           height: 630,
           alt: brand.logo.alt,
@@ -82,7 +88,7 @@ export function buildRootMetadata(): Metadata {
       site: seo.twitterHandle,
       title: seo.siteTitle,
       description: seo.defaultDescription,
-      images: [seo.defaultOgImage],
+      images: [defaultOgImageUrl],
     },
   };
 }

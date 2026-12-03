@@ -1,6 +1,14 @@
 import type { CompanyData } from "@/types/company";
 import { brandConfig } from "@/data/brandConfig";
 
+const derivedSiteBaseUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "https://asili-aqua.vercel.app");
+
 const {
   name: brandName,
   wordmark: brandWordmark,
@@ -550,8 +558,8 @@ export const companyData: CompanyData = {
     siteTitle: `${brandWordmark} | The Art of Time — Luxury Scotch Whisky Showcase`,
     titleTemplate: `%s | ${brandWordmark}`,
     defaultDescription: `Explore ${brandName}, a fictional luxury Scotch whisky house defined by patient maturation, copper distillation, and quiet Highland character.`,
-    canonicalBaseUrl: `https://${brandDomainSlug}.example`,
-    defaultOgImage: "/images/hero-bottle.webp",
+    canonicalBaseUrl: derivedSiteBaseUrl,
+    defaultOgImage: "/images/og-home.jpg",
     twitterHandle: `@${brandDomainSlug}_house`,
     twitterCard: "summary_large_image",
     locale: "en_GB",
@@ -562,7 +570,7 @@ export const companyData: CompanyData = {
         ogTitle: `${brandWordmark} — The Art of Time`,
         ogDescription:
           "A cinematic luxury Scotch whisky brand showcase celebrating patient maturation, copper stills, and amber craft.",
-        ogImage: "/images/hero-bottle.webp",
+        ogImage: "/images/og-home.jpg",
         canonicalPath: "/",
       },
       about: {
