@@ -70,19 +70,29 @@ export function Navbar() {
         }`}
       >
         <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-2.5 sm:gap-3 lg:gap-4 px-5 sm:px-8 lg:px-12">
-          <Link
-            href="/"
-            aria-label={companyData.brand.logo.alt}
-            tabIndex={showBrand ? undefined : -1}
-            aria-hidden={!showBrand}
-            className={`relative z-50 inline-flex items-center transition-all duration-300 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#D8C29B] ${
-              showBrand
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 -translate-y-1 pointer-events-none"
-            }`}
+          <motion.div
+            initial={false}
+            animate={{
+              opacity: showBrand ? 1 : 0,
+              y: showBrand ? 0 : -6,
+              scale: showBrand ? 1 : 0.96,
+            }}
+            transition={{
+              duration: showBrand ? 0.65 : 0.35,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className={`relative z-50 ${showBrand ? "" : "pointer-events-none"}`}
           >
-            <BrandLogo compact />
-          </Link>
+            <Link
+              href="/"
+              aria-label={companyData.brand.logo.alt}
+              tabIndex={showBrand ? undefined : -1}
+              aria-hidden={!showBrand}
+              className="inline-flex items-center focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#D8C29B]"
+            >
+              <BrandLogo compact />
+            </Link>
+          </motion.div>
 
           <nav
             aria-label="Primary navigation"

@@ -187,7 +187,7 @@ export function HeroSection() {
               width={357}
               height={499}
               priority
-              className="h-16 sm:h-20 md:h-24 xl:h-28 w-auto shrink-0 object-contain drop-shadow-[0_6px_22px_rgba(177,138,82,0.25)]"
+              className="h-14 sm:h-16 md:h-20 xl:h-24 w-auto shrink-0 object-contain drop-shadow-[0_6px_22px_rgba(177,138,82,0.25)]"
             />
             <span
               aria-hidden="true"
